@@ -353,8 +353,8 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 .top-cat-sep{width:1px;height:24px;background:rgba(255,255,255,.28);margin:0 4px;flex:none}
 .top-banners{padding:24px 0 2px}
 .banner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.top-banner{position:relative;display:block;border-radius:22px;overflow:hidden;background:#050b18;color:#fff;aspect-ratio:4/5;border:1px solid rgba(122,176,255,.4);box-shadow:0 20px 44px rgba(5,11,24,.32);transition:transform .22s ease,box-shadow .22s ease}
-.top-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.top-banner{position:relative;display:block;border-radius:22px;overflow:hidden;background:#0a1628;color:#fff;aspect-ratio:1/1;border:1px solid rgba(122,176,255,.4);box-shadow:0 20px 44px rgba(5,11,24,.32);transition:transform .22s ease,box-shadow .22s ease}
+.top-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .45s ease}
 .top-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,18,.94) 8%,rgba(3,8,18,.55) 34%,rgba(3,8,18,0) 58%);pointer-events:none}
 .top-banner:hover{transform:translateY(-5px);box-shadow:0 28px 56px rgba(5,11,24,.42),0 0 0 1px rgba(0,102,255,.45)}
 .top-banner:hover img{transform:scale(1.045)}
@@ -364,8 +364,8 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 .top-banner-text b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1.05;letter-spacing:-.01em;text-shadow:0 2px 10px rgba(0,0,0,.65)}
 .top-banner-text span{display:block;color:#d9e7f8;font-weight:700;font-size:13.5px;margin-top:5px;line-height:1.35;min-height:2.7em}
 .top-banner-text .top-banner-cta{display:inline-flex;white-space:nowrap;margin-top:11px;background:linear-gradient(135deg,#0b7bff,#0052cc);color:#fff;font-weight:900;font-size:13.5px;padding:9px 15px;border-radius:999px;box-shadow:0 10px 22px rgba(0,102,255,.45)}
-.banner-hero{position:relative;border-radius:26px;overflow:hidden;background:#050b18;min-height:368px;margin:16px 0 6px;border:1px solid rgba(122,176,255,.4);box-shadow:0 28px 60px rgba(5,11,24,.4)}
-.banner-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.banner-hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#0a1628,#0b3d91);min-height:368px;margin:16px 0 6px;border:1px solid rgba(122,176,255,.4);box-shadow:0 28px 60px rgba(5,11,24,.4)}
+.banner-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .banner-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,18,.94) 6%,rgba(3,8,18,.5) 36%,rgba(3,8,18,0) 62%);pointer-events:none}
 .banner-hero em{position:absolute;top:12px;right:12px;z-index:2;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;background:rgba(0,0,0,.45);color:#fff;padding:3px 8px;border-radius:99px}
 .banner-hero-text{position:absolute;left:0;bottom:0;z-index:2;padding:28px;color:#fff;max-width:600px}
@@ -888,12 +888,12 @@ function posterHTML(name,features,compat,p){
 function entryPoster(i){
   const feats=/^Covers - /.test(i.sub)?["Exact model fit","Cover only \u2014 phone not included"]
     :[i.sub,i.series?i.brandShort+" "+i.series:i.variant];
-  return posterHTML(i.name,feats,"Quality: Budget \u00B7 Mid \u00B7 Premium",priceFor(i.dept,i.sub,i.name,"Mid-range"));
+  return posterHTML(i.name,feats,"Cash on Delivery \u00B7 Pakistan",priceFor(i.dept,i.sub,i.name,"Mid-range"));
 }
 function typePoster(t){
   const clean=v=>v.replace(/ basis/g,"").replace(/ included or not/g,"").replace(/ or not/g,"");
   return posterHTML(t.name,[t.sub].concat((t.verify||[]).slice(0,2).map(clean)),
-    "Quality: Budget \u00B7 Mid \u00B7 Premium",priceFor(t.dept,t.sub,t.name,"Mid-range"));
+    "Cash on Delivery \u00B7 Pakistan",priceFor(t.dept,t.sub,t.name,"Mid-range"));
 }
 function card(t,tag){
   const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
@@ -991,7 +991,7 @@ function modelCard(e,quality){const i=entryInfo(e),p=priceFor(i.dept,i.sub,i.nam
   +'<span class="card-name2">'+esc(i.name)+"</span>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<span class="cod">Cash on Delivery \u00B7 Confirm on WhatsApp</span>'
-  +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e,quality)+'">View &amp; Choose Quality</button>'
+  +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e,quality)+'">View Product</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp Order</button></div></div></article>';
 }
 function methodPanels(){
@@ -1011,16 +1011,8 @@ function deliveryLine(){
 }
 function gallery(dept,name,sub,poster){
   const art=artFor(dept,sub,name);
-  const views=[["Front",artFile(art,name,0,true)],["Detail",artFile(art,name,1,true)],["In the Box","bundle"]];
-  return '<div class="viewer3d"><div class="product-img" id="gal-main" data-dept="'+dept+'" style="'+grad(dept)+'">'+iconFile(views[0][1])+'<span class="glare"></span><em>DEMO IMAGE</em>'+(poster||"")+'</div>'
-  +'<div class="view3d-bar" role="group" aria-label="3D view controls">'
-  +'<button type="button" id="v3d-toggle" class="on" aria-pressed="true">3D View: On</button>'
-  +'<button type="button" id="v3d-zoom" aria-pressed="false">Zoom In</button>'
-  +'<button type="button" id="v3d-reset">Reset View</button></div>'
-  +'<p class="view3d-hint">Drag the image left / right to rotate it in 3D.</p>'
-  +'<div class="thumbs" role="group" aria-label="Product images (demo)">'
-  +views.map((v,ix)=>'<button type="button" class="'+(ix===0?"on":"")+'" data-thumb="'+v[1]+'" data-dept="'+dept+'" aria-label="'+v[0]+' view of '+esc(name)+'"><span class="thumb-art" style="'+grad(dept)+'">'+iconFile(v[1])+'</span><span class="lbl2">'+v[0]+"</span></button>").join("")
-  +'</div><p class="sel-note">Demo images \u2014 real product photos at launch.</p></div>';
+  const img=artFile(art,name,0,true);
+  return '<div class="product-img" id="gal-main" data-dept="'+dept+'" style="'+grad(dept)+'">'+iconFile(img)+'<em>DEMO IMAGE</em>'+(poster||"")+"</div>";
 }
 function initViewer3D(){
   const main=document.getElementById("gal-main"); if(!main)return;
@@ -1061,14 +1053,13 @@ function initViewer3D(){
 }
 let modelCtx=null;
 let sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:"",qty:1};
-function selSummary(){return "Quality: "+sel.quality+" \u00B7 "+sel.auth+(sel.variant?" \u00B7 Variant: "+sel.variant:"")+" \u00B7 Qty: "+sel.qty;}
+function selSummary(){return "Qty: "+sel.qty;}
 function modelWaMessage(i){
+  const p=priceFor(i.dept,i.sub,i.name,"Mid-range");
   return "Hello! I want to order:\nProduct: "+i.name+"\nBrand: "+i.brand+"\nModel: "+i.model
   +(i.series?"\nSeries: "+i.series:"")+"\nCategory: "+deptName(i.dept)+" / "+i.sub
-  +"\nQuality: "+sel.quality+"\nAuthenticity: "+sel.auth
-  +(sel.variant?"\nVariant: "+sel.variant:"")+"\nQuantity: "+sel.qty
-  +(/^Covers - /.test(i.sub)?"\nNote: I want the cover only, not the phone.":"")
-  +"\nPrice: TO_BE_VERIFIED. Please confirm price, availability (UNVERIFIED), delivery time and COD advance deposit, if any.";
+  +"\nPrice: "+fmtRs(p)+"\nQuantity: "+sel.qty
+  +(/^Covers - /.test(i.sub)?"\nNote: I want the cover only, not the phone.":"");
 }
 
 /* ---------- Auto-rotating carousels (clockwise loop) ---------- */
@@ -1363,47 +1354,29 @@ function viewBanner(key){
 }
 
 function viewHome(){
-  const podcastStudio=[
-    {dept:"D09",si:0,bi:0,seri:0,mi:0},{dept:"D09",si:0,bi:1,seri:0,mi:0},
-    {dept:"D09",si:1,bi:0,seri:-1,mi:0},{dept:"D09",si:1,bi:3,seri:-1,mi:0},
-    {dept:"D09",si:2,bi:0,seri:-1,mi:0},{dept:"D09",si:2,bi:0,seri:-1,mi:2},
-    {dept:"D09",si:3,bi:0,seri:-1,mi:0},{dept:"D09",si:3,bi:1,seri:-1,mi:1}
-  ].concat(brandEntries("D08",0,0,5));
-  const lightsMicsStands=[]
-    .concat([{dept:"D08",si:0,bi:0,seri:1,mi:0},{dept:"D08",si:0,bi:0,seri:1,mi:1},
-             {dept:"D08",si:0,bi:4,seri:0,mi:0},{dept:"D08",si:0,bi:1,seri:0,mi:0}])
-    .concat(brandEntries("D09",0,0,4))
-    .concat([{dept:"D08",si:1,bi:0,seri:-1,mi:0},{dept:"D08",si:1,bi:1,seri:-1,mi:0},
-             {dept:"D08",si:2,bi:0,seri:-1,mi:0},{dept:"D08",si:2,bi:1,seri:-1,mi:1},
-             {dept:"D08",si:3,bi:0,seri:-1,mi:0},{dept:"D08",si:4,bi:0,seri:-1,mi:2},
-             {dept:"D09",si:2,bi:0,seri:-1,mi:0},{dept:"D09",si:2,bi:0,seri:-1,mi:2},
-             {dept:"D09",si:3,bi:0,seri:-1,mi:0},{dept:"D09",si:3,bi:1,seri:-1,mi:1}]);
   const section=(title,link,linkLabel,cls,items)=>
     '<section class="block"><div class="wrap"><div class="sec-head"><h2>'+title+'</h2><a href="'+link+'">'+linkLabel+'</a></div>'
     +carouselHTML(cls,title,items)+"</div></section>";
   const heroTile=(cls,file,label)=>'<div class="tile '+cls+'"><img src="assets/art-'+file+'.jpg" alt="" width="560" height="560" decoding="async"></div>';
-  const mobileProducts=latestCoverEntries().slice(0,8).concat(chargingEntries().slice(0,8));
-  const coverBrandChips=catSubs("D02").map((s,si)=>({si,name:s[0].replace(/^Covers - /,"")})).filter(x=>x.name!==catSubs("D02")[x.si][0]).slice(0,8);
   return topBannersHTML()
   +'<div class="hero" id="hero"><div class="wrap"><div class="hero-inner"><div>'
   +'<h1>Covers, Cables &amp;<br><span class="grad-text">Power Banks</span></h1>'
-  +"<p>We do not sell phones \u2014 we sell accessories for your phone. Select your model, choose quality, and order in one tap. iPhone, Samsung and all latest models covered.</p>"
+  +"<p>We do not sell phones \u2014 we sell accessories for your phone. Select your model and order in one tap. iPhone, Samsung and all latest models covered.</p>"
   +'<form class="hero-search" id="hero-search" role="search"><label class="sr" for="hero-q">Search accessories by model</label><input id="hero-q" type="search" placeholder="Search your model: iPhone 17 cover, Samsung S25 Ultra\u2026" autocomplete="off"><button type="submit">Search</button></form>'
   +'<div class="hero-quick"><a href="#/category/D01">Phone Covers</a><a href="#/sub/D02/16">Cables</a><a href="#/sub/D02/17">Chargers</a><a href="#/sub/D02/19">Power Banks</a><a href="#/category/D10">Headphones</a><a href="#/category/D20">Creator Kits</a></div>'
   +'</div><div class="hero-collage" id="hero-collage" aria-hidden="true">'
   +heroTile("t1","cover-3","Premium phone cover")+heroTile("t2","headphones","Headphones")+heroTile("t3","powerbank","Power bank")
   +"</div></div></div></div>"
   +'<div class="wrap">'
-  +'<div class="trust"><div>Cash on Delivery<span>Pay at your door</span></div><div>Nationwide Dispatch<span>2\u20135 working days</span></div><div>7-Day Check Policy<span>Faulty / wrong item</span></div><div>WhatsApp Fit Check<span>Confirm model first</span></div></div>'
-  +'<div style="margin:14px 0 0"><div class="sec-head" style="margin-bottom:6px"><h2 style="font-size:18px">Find Cover by Phone Brand</h2><a href="#/category/D01">All brands \u2192</a></div>'
-  +'<div class="chips">'+coverBrandChips.map(b=>'<a class="chip" href="#/brand/D02/'+b.si+'/0">'+esc(b.name)+'</a>').join("")+'</div></div></div>'
-  +section("Popular Categories","#/categories","See all categories \u2192","car-cats",accessoryDepts().map(catTile).join(""))
-  +section("Mobile Products","#/category/D02","All mobile accessories \u2192","car-prods",mobileProducts.map(e=>miniCard(e)).join(""))
-  +section("Podcast & Studio","#/banner/podcast","Podcast page \u2192","car-prods",podcastStudio.map(e=>miniCard(e)).join(""))
-  +section("Lights, Mics &amp; Stands","#/banner/lights","Lights page \u2192","car-prods",lightsMicsStands.map(e=>miniCard(e)).join(""))
-  +'<div class="wrap" style="padding:18px 16px 6px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">'
-  +'<a class="btn btn-blue btn-big" style="max-width:340px" href="#/shop">Shop All Accessories</a>'
-  +'<a class="btn btn-ghost btn-big" style="max-width:260px" href="#/deals">Hot Sales (Demo)</a></div>'
+  +'<div class="trust"><div>Cash on Delivery<span>Pay at your door</span></div><div>Nationwide Dispatch<span>2\u20135 working days</span></div><div>7-Day Check Policy<span>Faulty / wrong item</span></div><div>WhatsApp Fit Check<span>Confirm model first</span></div></div></div>'
+  +'<section class="block" id="hot-sales" style="padding-top:16px"><div class="wrap"><div class="hot-sec">'
+  +'<div class="sec-head"><h2>'+FLAME_SVG+'Hot Sales</h2><a href="#/deals">All hot sales \u2192</a></div>'
+  +carouselHTML("car-prods","Hot Sales",hotEntries().slice(0,8).map(e=>miniCard(e,"HOT")).join("")+DEALS.slice(0,4).map(id=>miniTypeCard(byId(id),"HOT")).join(""))
+  +"</div></div></section>"
+  +section("Categories","#/categories","All categories \u2192","car-cats",accessoryDepts().map(catTile).join(""))
+  +'<section class="block"><div class="wrap"><div class="sec-head"><h2>Best Sellers</h2><a href="#/shop">Shop all \u2192</a></div>'
+  +'<div class="prod-grid">'+BEST.map(id=>card(byId(id),"TOP")).join("")+"</div>"
+  +'<a class="btn btn-blue btn-big view-all" href="#/shop">Shop All Accessories</a></div></section>'
   +socialHTML();
 }
 
@@ -1624,70 +1597,27 @@ function viewModel(dept,si,bi,seri,mi,params){
   const i=entryInfo(e);
   if(!i.model)return viewCategory(dept);
   modelCtx=i;
-  sel={quality:(params&&QUALITY_TIERS.indexOf(params.get("quality"))>=0)?params.get("quality"):"Mid-range",
-       auth:AUTH_TIERS[0],variant:e.seri<0?i.variant:(i.variants[0]||""),qty:1};
-  const related=allEntries(dept,+si,+bi).filter(x=>!(x.seri===e.seri&&x.mi===e.mi)).slice(0,4);
-  const rel=related.length?related:allEntries(dept,+si).filter(x=>x.bi!==+bi).slice(0,4);
-  const chip=(group,val,label)=>'<button type="button" class="chip'+(sel[group]===val?" on":"")+'" data-chip="'+group+'" data-val="'+esc(val)+'" aria-pressed="'+(sel[group]===val)+'">'+label+"</button>";
-  const authOpts=(dept==="D02")?AUTH_TIERS.slice(0,4):AUTH_TIERS;
+  sel={quality:"Mid-range",auth:"",variant:"",qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
   +gallery(dept,i.name,i.sub,entryPoster(i))
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
-  +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(priceFor(i.dept,i.sub,i.name,sel.quality),"Save vs market")+'</p>'
+  +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(priceFor(i.dept,i.sub,i.name,"Mid-range"),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery \u00B7 Confirmed on WhatsApp before dispatch</p>'
-  +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included and not sold here. Select cover type and quality below.</p>':"")
-  +deliveryLine()
-  +'<p class="sel-label">1. Choose Quality</p><div class="chips">'
-  +QUALITY_TIERS.map(q=>chip("quality",q,esc(q))).join("")+"</div>"
-  +'<p class="sel-label">2. Original or Copy?</p><div class="chips">'
-  +authOpts.map(a=>chip("auth",a,esc(a)+(/Copy/.test(a)?' <span class="copy-badge">COPY</span>':""))).join("")+"</div>"
-  +'<p class="sel-note">Copy items are always labeled COPY \u2014 never sold as original. Exact model fit and warranty are verified before dispatch.</p>'
-  +(i.variants.length?'<p class="sel-label">3. Choose Variant / Type</p><div class="chips">'
-    +i.variants.map(v=>chip("variant",v,esc(v))).join("")+"</div>":"")
+  +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(i.model)+'.</p>':"")
+  +'<ul style="margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px">'
+  +"<li><b>Brand &amp; Model:</b> "+esc(i.brand)+" \u2014 "+esc(i.model)+(i.series?" ("+esc(i.series)+")":"")+"</li>"
+  +(i.variants.length?"<li><b>Options:</b> "+esc(i.variants.slice(0,5).join(" \u00B7 "))+"</li>":"")
+  +"<li><b>Delivery:</b> Nationwide COD (2\u20135 working days)</li></ul>"
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
-  +'<p class="sel-note" id="sel-summary" style="margin-top:12px;font-weight:800;color:var(--ink)">'+esc(selSummary())+"</p>"
   +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
-  +methodPanels()
   +"</div></div>"
-  +(/^Covers - /.test(i.sub)?'<div class="panel"><h2>More Accessories for This Model</h2><div class="sub-grid">'
-    +subTileLink("D02",20,"Screen Protector & Holder","Tempered glass for your model")
-    +subTileLink("D02",16,"Charging Cable","USB-C / Lightning fast charge")
-    +subTileLink("D02",17,"Charger / Adapter","20W / 25W / 45W")
-    +subTileLink("D02",19,"Power Bank","10000 / 20000mAh")
-    +subTileLink("D02",18,"Headphones & Earbuds","TWS and wired")
-    +"</div></div>":"")
-  +((i.dept==="D08"||i.dept==="D09")?'<div class="panel"><h2>Studio Detail</h2><ul>'
-    +"<li><b>Type:</b> "+esc(i.sub)+"</li>"
-    +"<li><b>Options:</b> "+esc(i.variants.slice(0,8).join(" \u00B7 ")||i.model)+"</li>"
-    +"<li><b>Use:</b> "+(/Green|Chroma|Backdrop/.test(i.sub)?"Video background, chroma key, product photos and live streaming"
-      :/Softbox|Modifier/.test(i.sub)?"Soft, even light for video, podcast and product photography"
-      :/Stand|Tripod/.test(i.sub)?"Stable support for lights, camera, phone or backdrop"
-      :/Boom|Pop|Mic Stand/.test(i.sub)?"Cleaner voice recording with flexible mic placement"
-      :/Interface|Mixer/.test(i.sub)?"Connect XLR/USB microphones and headphones for recording"
-      :/Headphone|Cable/.test(i.sub)?"Monitoring and clean audio connection for studio recording"
-      :/Microphone/.test(i.sub)?"Podcast, voice-over, streaming and online classes"
-      :"Studio video, podcast, streaming and product photography")+"</li>"
-    +"<li><b>Confirm before dispatch:</b> exact size, mount/connector, included accessories and compatibility on WhatsApp</li>"
-    +"<li><b>Price:</b> TO_BE_VERIFIED \u00B7 <b>Availability:</b> UNVERIFIED</li></ul></div>"
-    :"")
-  +'<div class="panel"><h2>Key Features</h2><ul>'
-  +"<li><b>Brand &amp; model:</b> "+esc(i.brand)+" \u2014 "+esc(i.model)+(i.series?" ("+esc(i.series)+")":"")+"</li>"
-  +"<li><b>Quality options:</b> Budget / Mid-range / Premium \u2014 pick above</li>"
-  +"<li><b>Authenticity:</b> Original, Compatible, Copy (labeled COPY), Refurbished or Used \u2014 pick above</li>"
-  +"<li><b>Compatibility:</b> send your exact device model on WhatsApp; we confirm before you pay</li>"
-  +"<li>Exact specifications, warranty and box contents are confirmed before dispatch</li></ul></div>"
-  +'<div class="panel"><h2>What\u2019s in the Box</h2><ul><li>'+esc(i.name)+"</li><li>Accessories as confirmed on WhatsApp before ordering</li></ul></div>"
-  +'<details class="faq"><summary>How does WhatsApp confirmation work?</summary><p>Tap <b>Order on WhatsApp</b> \u2014 the message already includes brand, model, quality and variant. We reply with price, availability, delivery time and any COD advance deposit. Nothing is dispatched before your confirmation.</p></details>'
-  +'<details class="faq"><summary>Check warranty &amp; unboxing video</summary><p>A check-warranty window (7 days, owner to confirm) and a complete unboxing video for claims are planned. See the <a href="#/policy/warranty">warranty &amp; returns policy</a>.</p></details>'
-  +(rel.length?'<section class="block"><div class="sec-head"><h2>Related Products</h2></div><div class="prod-grid">'
-    +rel.map(x=>modelCard(x)).join("")+"</div></section>":"")
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+icon(entryArt(i),i.dept+"|"+i.brand+"|"+i.name,true)+'</span>'
-  +'<span class="sticky-title"><b>'+esc(i.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(i.dept,i.sub,i.name,sel.quality),"")+'</span></span>'
+  +'<span class="sticky-title"><b>'+esc(i.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(i.dept,i.sub,i.name,"Mid-range"),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa>WhatsApp</button></div></div>';
 }
@@ -1776,36 +1706,22 @@ function viewProduct(id){
   if(isDeviceDept(t.dept))return viewCategory(t.dept);
   if(isHiddenDept(t.dept)||EXCLUDED_TYPES.indexOf(t.id)>=0)return viewCategories();
   if(t.id==="t60")return viewCategory("D20");
-  sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:"",qty:1};
-  const related=sellableTypes().filter(x=>x.id!==t.id&&x.dept===t.dept&&x.sub===t.sub).concat(sellableTypes().filter(x=>x.id!==t.id&&x.dept===t.dept&&x.sub!==t.sub)).slice(0,4);
-  const inCompare=compare.has(t.id);
+  sel={quality:"Mid-range",auth:"",variant:"",qty:1};
   return head("#/products?dept="+t.dept+"&sub="+encodeURIComponent(t.sub||""),"Back to "+esc(t.sub||"products"),
     '<a href="#/">Home</a> / <a href="#/category/'+t.dept+'">'+esc(deptName(t.dept))+'</a> / '+esc(t.sub||"")+" / Product","","")
   +'<div class="wrap"><div class="product-layout">'
   +gallery(t.dept,t.name,t.sub,typePoster(t))
   +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(t.name)+"</h1>"
-  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,sel.quality),"Save vs market")+'</p>'
-  +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available</p>'
-  +deliveryLine()
-  +'<p class="sel-label">1. Choose Quality</p><div class="chips">'
-  +QUALITY_TIERS.map(q=>'<button type="button" class="chip'+(sel.quality===q?" on":"")+'" data-chip="quality" data-val="'+esc(q)+'" aria-pressed="'+(sel.quality===q)+'">'+esc(q)+"</button>").join("")+"</div>"
-  +'<p class="sel-label">2. Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
-  +'<p class="sel-note" id="sel-summary" style="margin-top:12px;font-weight:800;color:var(--ink)">Quality: Mid-range \u00B7 Qty: 1</p>'
+  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"Save vs market")+'</p>'
+  +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available \u00B7 Nationwide dispatch (2\u20135 working days)</p>'
+  +'<ul style="margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px">'+t.verify.map(v=>"<li>"+esc(v)+"</li>").join("")+"</ul>"
+  +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
   +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-type-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-wa-sel="'+t.id+'">Order on WhatsApp</button></div>'
-  +'<button type="button" class="mini-link" data-compare="'+t.id+'">'+(inCompare?"✓ Added to Compare — tap to remove":"＋ Add to Compare")+'</button>'
-  +methodPanels()
   +"</div></div>"
-  +'<div class="panel"><h2>Key Features</h2><ul>'+t.verify.map(v=>"<li>"+esc(v)+" — confirmed before dispatch</li>").join("")+"<li>Demo product type — exact brand &amp; model at launch</li></ul></div>"
-  +'<div class="panel"><h2>What\u2019s in the Box</h2><ul><li>'+esc(t.name.replace(/\s*\(.*\)\s*/,""))+"</li><li>Accessories as confirmed on WhatsApp before ordering</li></ul></div>"
-  +'<details class="faq"><summary>How do I order?</summary><p>Tap <b>Add to Cart</b> and check out, or tap <b>Order on WhatsApp</b> — the message already names this product.</p></details>'
-  +'<details class="faq"><summary>Is Cash on Delivery available?</summary><p>Yes, COD is planned nationwide. Delivery time and charges are confirmed at launch.</p></details>'
-  +'<details class="faq"><summary>Will it fit my device?</summary><p>Send your exact device model on WhatsApp and we confirm compatibility before you pay.</p></details>'
-  +'<section class="block"><div class="sec-head"><h2>Related Products</h2></div><div class="prod-grid">'
-  +related.map(r=>card(r,"")).join("")+"</div></section>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+icon(artFor(t.dept,t.sub,t.name),t.id+"|"+t.name,true)+'</span>'
-  +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,sel.quality),"")+'</span></span>'
+  +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa-sel="'+t.id+'">WhatsApp</button></div></div>';
 }
@@ -2172,8 +2088,8 @@ document.addEventListener("click",e=>{
     addToCart("demo:"+id,item);showAdded(item);return;}
   const tAdd=e.target.closest("[data-type-add]");
   if(tAdd){const t=byId(tAdd.dataset.typeAdd);if(!t)return;
-    const item={name:t.name,dept:t.dept,sub:t.sub,detail:"Quality: "+sel.quality,qty:sel.qty};
-    addToCart("demo:"+t.id+"|"+sel.quality,item);showAdded(item);return;}
+    const item={name:t.name,dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty};
+    addToCart("demo:"+t.id,item);showAdded(item);return;}
   const chip=e.target.closest("[data-chip]");
   if(chip){sel[chip.dataset.chip]=chip.dataset.val;
     document.querySelectorAll('[data-chip="'+chip.dataset.chip+'"]').forEach(c=>{
@@ -2215,7 +2131,7 @@ document.addEventListener("click",e=>{
   const devWa=e.target.closest("[data-device-wa]");
   if(devWa){openWhatsApp("Hello! I need accessories for my "+devWa.dataset.deviceWa+". Please confirm compatible charger, hub and other accessories, price (TO_BE_VERIFIED) and delivery.");return;}
   const waSel=e.target.closest("[data-wa-sel]");
-  if(waSel){const t=byId(waSel.dataset.waSel);if(t)openWhatsApp(waMessage(t,"Quality: "+sel.quality+"\nQuantity: "+sel.qty));return;}
+  if(waSel){const t=byId(waSel.dataset.waSel);if(t)openWhatsApp(waMessage(t,"Price: "+fmtRs(priceFor(t.dept,t.sub,t.name,"Mid-range"))+"\nQuantity: "+sel.qty));return;}
   const wa=e.target.closest("[data-wa]");
   if(wa){const t=byId(wa.dataset.wa);if(t)openWhatsApp(waMessage(t));return;}
   const cmp=e.target.closest("[data-compare]");
