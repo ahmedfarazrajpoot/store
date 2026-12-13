@@ -59,7 +59,7 @@ section.block{padding:26px 0 6px}
 .card-body{padding:13px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card-cat{color:var(--muted);font-size:12px;font-weight:700}
 .card-name{font-weight:800;font-size:15.5px;line-height:1.35;color:var(--ink);text-align:left;background:none;border:0;padding:0}
-.price{font-weight:900;font-size:16px}.price small{color:var(--amber);font-weight:800;font-size:11.5px}
+.price{font-weight:900;font-size:16px}.price small{color:var(--amber);font-weight:800;font-size:11.5px}.old-price{color:#dc2626;text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:2px;font-weight:700;font-size:.86em;margin-right:6px}.poster .old-price{color:#f87171;text-decoration-color:#ef4444;font-size:10.5px;margin-right:4px}
 .cod{color:var(--green-d);font-size:12px;font-weight:800}
 .card-actions{margin-top:auto;padding-top:10px;display:grid;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:0;padding:14px 18px;font-weight:900;font-size:15.5px;text-align:center}
@@ -103,6 +103,7 @@ details.faq p{color:var(--muted);margin:10px 0 2px}
 .menu-item span{color:var(--muted);font-weight:600;font-size:13.5px;display:block;margin-top:2px}
 .menu-item .arr{color:var(--blue);font-size:22px}
 .cart-item{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;align-items:center}
+@media(max-width:600px){.cart-item{flex-wrap:wrap}.cart-item .qty{margin-left:auto}}
 .cart-thumb{width:70px;height:70px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
 .cart-thumb svg{width:100%;height:100%}
 .qty{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:3px}
@@ -383,7 +384,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </style>
 </head>
 <body>
-<div class="demo-strip">Demo store · Prices Rs 50–100 below market reference · WhatsApp: 0323-3936795</div>
+<div class="demo-strip">Demo store · Prices Rs 100–200 below market (probo.pk ref) · WhatsApp: 0323-3936795</div>
 <header class="site">
   <div class="wrap header-row">
     <button type="button" class="h-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lbl">Menu</span></button>
@@ -668,44 +669,46 @@ let toastTimer=null;
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
 function cartCount(){let n=0;cart.forEach(it=>n+=it.qty);return n;}
 function fmtRs(n){return "Rs "+Number(n||0).toLocaleString("en-PK");}
-/* Market-reference demo prices set Rs 50-100 below observed PK stores (OrderNation, GadgetGrovePK, CreatorHub, CamSham, SkyTech). */
+function oldPrice(p){return p+(p>=10000?500:p>=2000?200:150);}
+function priceHTML(p,tag){return '<del class="old-price">'+fmtRs(oldPrice(p))+'</del>'+fmtRs(p)+(tag?' <small>'+tag+"</small>":"");}
+/* Market-reference demo prices set Rs 100-200 below probo.pk and PK creator/gadget stores. */
 function priceFor(dept,sub,name,quality){
   const t=((sub||"")+" "+(name||"")).toLowerCase();
   const n=(name||"").toLowerCase();
-  let b=899,m=1199,p=1899;
-  if(/^covers - /.test((sub||"").toLowerCase())||/\bcover\b|phone case/.test(t)){b=649;m=899;p=1199;}
-  else if(/protector|tempered glass|privacy glass/.test(t)){b=249;m=449;p=899;}
-  else if(/pop filter/.test(t)){b=549;m=749;p=1099;}
-  else if(/cable|xlr|hdmi|splitter|aux/.test(t)){b=549;m=799;p=1199;}
-  else if(/power ?bank/.test(t)){b=2899;m=4900;p=11900;}
-  else if(/wireless charg|magsafe/.test(t)){b=1899;m=2899;p=4400;}
-  else if(/charger|adapter/.test(t)){b=749;m=1899;p=2799;}
-  else if(/vlogging kit|creator kit|bundle/.test(t)){b=1350;m=4900;p=12900;}
-  else if(/ring light/.test(t)){b=1899;m=2799;p=4899;}
-  else if(/cob|sl200|monolight|strobe/.test(t)){b=14900;m=28900;p=44900;}
-  else if(/softbox|octabox|beauty dish/.test(t)){b=1899;m=3499;p=6900;}
-  else if(/green screen|chroma|backdrop/.test(t)){b=1499;m=2799;p=4899;}
-  else if(/led|fill light|stick light|studio light|panel light|video light/.test(t)){b=1899;m=2799;p=3699;}
-  else if(/neck holder|chest mount/.test(t)){b=1499;m=2499;p=3499;}
-  else if(/tripod|light stand|c-stand|gimbal/.test(t)){b=1399;m=1899;p=10900;}
-  else if(/boom arm|mic stand/.test(t)){b=1899;m=2899;p=4899;}
-  else if(/audio interface|mixer|rodecaster/.test(t)){b=8900;m=18900;p=34900;}
-  else if(/boya|wireless lavalier|dual wireless|hollyland|dji mic/.test(t)){b=3499;m=8900;p=24899;}
-  else if(/microphone|\bmic\b/.test(t)){b=1399;m=4900;p=14900;}
-  else if(/earbud|airpods|buds|handsfree/.test(t)){b=1399;m=2899;p=4899;}
-  else if(/headphone|headset/.test(t)){b=1899;m=3499;p=6900;}
-  else if(/speaker|soundbar/.test(t)){b=2499;m=4900;p=9900;}
-  else if(/holder|mount|stand/.test(t)){b=649;m=1199;p=1899;}
-  else if(/watch strap|band/.test(t)){b=449;m=799;p=1499;}
-  else if(/keyboard/.test(t)){b=1499;m=2899;p=5900;}
-  else if(/mouse/.test(t)){b=799;m=1699;p=3499;}
-  else if(/ssd|nvme|hard drive/.test(t)){b=4900;m=8900;p=16900;}
-  else if(/memory card|sd card|usb drive/.test(t)){b=899;m=1899;p=3900;}
-  else if(/webcam/.test(t)){b=2499;m=4900;p=9900;}
-  else if(/hub|dock/.test(t)){b=1499;m=2899;p=5900;}
-  else if(/controller|capture card|stream deck/.test(t)){b=2499;m=4900;p=11900;}
-  else if(/car /.test(t)||dept==="D17"){b=749;m=1499;p=2899;}
-  else if(/tool|screwdriver|soldering|multimeter/.test(t)||dept==="D18"){b=949;m=2499;p=4900;}
+  let b=799,m=1099,p=1799;
+  if(/^covers - /.test((sub||"").toLowerCase())||/\bcover\b|phone case/.test(t)){b=599;m=849;p=1099;}
+  else if(/protector|tempered glass|privacy glass/.test(t)){b=200;m=399;p=799;}
+  else if(/pop filter/.test(t)){b=450;m=799;p=1350;}
+  else if(/cable|xlr|hdmi|splitter|aux/.test(t)){b=499;m=749;p=1099;}
+  else if(/power ?bank/.test(t)){b=1850;m=3300;p=4800;}
+  else if(/wireless charg|magsafe/.test(t)){b=1799;m=2799;p=4200;}
+  else if(/charger|adapter/.test(t)){b=699;m=1799;p=2700;}
+  else if(/vlogging kit|creator kit|bundle/.test(t)){b=1350;m=3300;p=7800;}
+  else if(/ring light/.test(t)){b=2350;m=3800;p=4800;}
+  else if(/cob|sl200|monolight|strobe/.test(t)){b=14800;m=28800;p=44800;}
+  else if(/softbox|octabox|beauty dish/.test(t)){b=3300;m=4800;p=6800;}
+  else if(/green screen|chroma|backdrop/.test(t)){b=1399;m=2699;p=4799;}
+  else if(/led|fill light|stick light|studio light|panel light|video light/.test(t)){b=1799;m=2700;p=3600;}
+  else if(/neck holder|chest mount/.test(t)){b=1399;m=2399;p=3399;}
+  else if(/tripod|light stand|c-stand|gimbal/.test(t)){b=1350;m=1850;p=10800;}
+  else if(/boom arm|mic stand/.test(t)){b=1450;m=2850;p=4800;}
+  else if(/audio interface|mixer|rodecaster/.test(t)){b=21800;m=34800;p=44800;}
+  else if(/boya|wireless lavalier|dual wireless|hollyland|dji mic/.test(t)){b=1350;m=4300;p=24800;}
+  else if(/microphone|\bmic\b/.test(t)){b=1850;m=2800;p=12800;}
+  else if(/earbud|airpods|buds|handsfree/.test(t)){b=1299;m=2799;p=4799;}
+  else if(/headphone|headset/.test(t)){b=1799;m=3399;p=6800;}
+  else if(/speaker|soundbar/.test(t)){b=2399;m=4800;p=9800;}
+  else if(/holder|mount|stand/.test(t)){b=599;m=1099;p=1799;}
+  else if(/watch strap|band/.test(t)){b=399;m=699;p=1399;}
+  else if(/keyboard/.test(t)){b=1399;m=2799;p=5800;}
+  else if(/mouse/.test(t)){b=699;m=1599;p=3399;}
+  else if(/ssd|nvme|hard drive/.test(t)){b=4800;m=8800;p=16800;}
+  else if(/memory card|sd card|usb drive/.test(t)){b=799;m=1799;p=3800;}
+  else if(/webcam/.test(t)){b=2399;m=4800;p=9800;}
+  else if(/hub|dock/.test(t)){b=1399;m=2799;p=5800;}
+  else if(/controller|capture card|stream deck/.test(t)){b=2399;m=4800;p=11800;}
+  else if(/car /.test(t)||dept==="D17"){b=699;m=1399;p=2799;}
+  else if(/tool|screwdriver|soldering|multimeter/.test(t)||dept==="D18"){b=899;m=2399;p=4800;}
   return quality==="Budget"?b:quality==="Premium"?p:m;
 }
 function cartSubtotal(){let s=0;cart.forEach(it=>s+=(it.price||priceFor(it.dept,it.sub,it.name,"Mid-range"))*it.qty);return s;}
@@ -718,7 +721,7 @@ function showAdded(item){
   const p=item.price||priceFor(item.dept,item.sub,item.name,"Mid-range");
   document.getElementById("added-name").textContent=item.name;
   document.getElementById("added-detail").textContent=(item.detail?item.detail+" \u00B7 ":"")+"Qty in cart: "+cartCount();
-  const ap=document.getElementById("added-price");if(ap)ap.innerHTML=fmtRs(p)+" <small>Market -Rs 50/100</small>";
+  const ap=document.getElementById("added-price");if(ap)ap.innerHTML=priceHTML(p,"Save vs market");
   const th=document.getElementById("added-thumb");
   th.setAttribute("style",grad(item.dept));th.innerHTML=icon(artFor(item.dept,item.sub,item.name),item.name,true);
   m.hidden=false;
@@ -880,7 +883,7 @@ function posterHTML(name,features,compat,p){
   return '<span class="poster"><b>'+esc(clean)+"</b>"
   +(feats.length?'<span class="pf">'+feats.map(esc).join(" \u2022 ")+"</span>":"")
   +(compat?'<span class="pf">'+esc(compat)+"</span>":"")
-  +'<span class="prow"><span class="cod-badge">COD Available</span><span class="pprice">'+(p?fmtRs(p):"Est. Market -50/100")+"</span></span></span>";
+  +'<span class="prow"><span class="cod-badge">COD Available</span><span class="pprice">'+(p?'<del class="old-price">'+fmtRs(oldPrice(p))+"</del>"+fmtRs(p):"Est. Market -100/200")+"</span></span></span>";
 }
 function entryPoster(i){
   const feats=/^Covers - /.test(i.sub)?["Exact model fit","Cover only \u2014 phone not included"]
@@ -898,7 +901,7 @@ function card(t,tag){
   +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag">'+tag+"</span>":"")+icon(artFor(t.dept,t.sub,t.name),t.name)+"<em>DEMO IMAGE</em>"+typePoster(t)+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span>"
   +'<button type="button" class="card-name" data-go="#/product/'+t.id+'">'+esc(t.name)+"</button>"
-  +'<span class="price">'+fmtRs(p)+' <small>Market -Rs 50/100</small></span><span class="cod">✓ Cash on Delivery</span>'
+  +'<span class="price">'+priceHTML(p,"Save")+'</span><span class="cod">✓ Cash on Delivery</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa="'+t.id+'">WhatsApp Order</button></div></div></article>';
 }
@@ -986,7 +989,7 @@ function modelCard(e,quality){const i=entryInfo(e),p=priceFor(i.dept,i.sub,i.nam
   +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e,quality)+'" aria-label="View '+esc(i.name)+'">'+icon(entryArt(i),i.name)+"<em>DEMO IMAGE</em>"+entryPoster(i)+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
   +'<span class="card-name2">'+esc(i.name)+"</span>"
-  +'<span class="price">'+fmtRs(p)+' <small>Market -Rs 50/100</small></span>'
+  +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<span class="cod">Cash on Delivery \u00B7 Confirm on WhatsApp</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e,quality)+'">View &amp; Choose Quality</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp Order</button></div></div></article>';
@@ -1074,7 +1077,7 @@ function miniCard(e,tag){const i=entryInfo(e),p=priceFor(i.dept,i.sub,i.name,"Mi
   +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e)+'" aria-label="View '+esc(i.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+icon(entryArt(i),i.name)+"<em>DEMO IMAGE</em>"+entryPoster(i)+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
   +'<span class="card-name2">'+esc(i.name)+"</span>"
-  +'<span class="price">'+fmtRs(p)+' <small>Market -Rs 50/100</small></span>'
+  +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e)+'">View</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp</button></div></div></article>';
 }
@@ -1083,7 +1086,7 @@ function miniTypeCard(t,tag){const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
   +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+icon(artFor(t.dept,t.sub,t.name),t.name)+"<em>DEMO IMAGE</em>"+typePoster(t)+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(deptName(t.dept))+" \u00B7 "+esc(t.sub||"")+"</span>"
   +'<span class="card-name2">'+esc(t.name)+"</span>"
-  +'<span class="price">'+fmtRs(p)+' <small>Market -Rs 50/100</small></span>'
+  +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="#/product/'+t.id+'">View</button>'
   +'<button type="button" class="btn btn-wa" data-wa="'+t.id+'">WhatsApp</button></div></div></article>';
 }
@@ -1633,7 +1636,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   +'<div class="wrap"><div class="product-layout">'
   +gallery(dept,i.name,i.sub,entryPoster(i))
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
-  +'<p class="price" id="live-price" style="font-size:22px">'+fmtRs(priceFor(i.dept,i.sub,i.name,sel.quality))+' <small>Market -Rs 50/100</small></p>'
+  +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(priceFor(i.dept,i.sub,i.name,sel.quality),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery \u00B7 Confirmed on WhatsApp before dispatch</p>'
   +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included and not sold here. Select cover type and quality below.</p>':"")
   +deliveryLine()
@@ -1684,7 +1687,7 @@ function viewModel(dept,si,bi,seri,mi,params){
     +rel.map(x=>modelCard(x)).join("")+"</div></section>":"")
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+icon(entryArt(i),i.dept+"|"+i.brand+"|"+i.name,true)+'</span>'
-  +'<span class="sticky-title"><b>'+esc(i.name)+'</b><span id="sticky-price">'+fmtRs(priceFor(i.dept,i.sub,i.name,sel.quality))+'</span></span>'
+  +'<span class="sticky-title"><b>'+esc(i.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(i.dept,i.sub,i.name,sel.quality),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa>WhatsApp</button></div></div>';
 }
@@ -1781,7 +1784,7 @@ function viewProduct(id){
   +'<div class="wrap"><div class="product-layout">'
   +gallery(t.dept,t.name,t.sub,typePoster(t))
   +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(t.name)+"</h1>"
-  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+fmtRs(priceFor(t.dept,t.sub,t.name,sel.quality))+' <small>Market -Rs 50/100</small></p>'
+  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,sel.quality),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available</p>'
   +deliveryLine()
   +'<p class="sel-label">1. Choose Quality</p><div class="chips">'
@@ -1802,7 +1805,7 @@ function viewProduct(id){
   +related.map(r=>card(r,"")).join("")+"</div></section>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+icon(artFor(t.dept,t.sub,t.name),t.id+"|"+t.name,true)+'</span>'
-  +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+fmtRs(priceFor(t.dept,t.sub,t.name,sel.quality))+'</span></span>'
+  +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,sel.quality),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa-sel="'+t.id+'">WhatsApp</button></div></div>';
 }
@@ -1829,7 +1832,7 @@ function viewCart(){
       h+='<div class="cart-item"><span class="cart-thumb" style="'+grad(it.dept)+'">'+icon(artFor(it.dept,it.sub,it.name),it.name,true)+'</span>'
       +'<div style="flex:1;min-width:0"><b>'+esc(it.name)+'</b><br><span class="card-cat">'+esc(deptName(it.dept))+(it.sub?" \u00B7 "+esc(it.sub):"")+'</span>'
       +(it.detail?'<br><span class="card-cat">'+esc(it.detail)+"</span>":"")
-      +'<br><span class="price">'+fmtRs(unit)+' <small>Market -Rs 50/100</small></span></div>'
+      +'<br><span class="price">'+priceHTML(unit,"Save")+'</span></div>'
       +'<span class="qty"><button type="button" data-dec="'+encodeURIComponent(key)+'" aria-label="Decrease quantity">\u2212</button><b>'+it.qty+'</b><button type="button" data-inc="'+encodeURIComponent(key)+'" aria-label="Increase quantity">+</button></span>'
       +'<button type="button" class="remove-btn" data-remove="'+encodeURIComponent(key)+'">Remove</button></div>';});
     h+='<div class="steps"><b class="on">1. Cart</b> \u2192 <b>2. Details &amp; Payment</b> \u2192 <b>3. Done</b></div>'
@@ -2178,8 +2181,8 @@ document.addEventListener("click",e=>{
     const s=document.getElementById("sel-summary");if(s)s.textContent=modelCtx?selSummary():"Quality: "+sel.quality+" \u00B7 Qty: "+sel.qty;
     const lp=document.getElementById("live-price");
     if(lp){const p=modelCtx?priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
-      lp.innerHTML=fmtRs(p)+' <small>Market -Rs 50/100</small>';
-      const sp=document.getElementById("sticky-price");if(sp)sp.textContent=fmtRs(p);}
+      lp.innerHTML=priceHTML(p,"Save vs market");
+      const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(p,"");}
     return;}
   const qtyBtn=e.target.closest("[data-qty]");
   if(qtyBtn){sel.qty=Math.min(99,Math.max(1,sel.qty+(+qtyBtn.dataset.qty)));
@@ -2187,8 +2190,8 @@ document.addEventListener("click",e=>{
     const s=document.getElementById("sel-summary");if(s)s.textContent=modelCtx?selSummary():"Quality: "+sel.quality+" \u00B7 Qty: "+sel.qty;
     const lp=document.getElementById("live-price");
     if(lp){const p=modelCtx?priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
-      lp.innerHTML=fmtRs(p)+' <small>Market -Rs 50/100</small>';
-      const sp=document.getElementById("sticky-price");if(sp)sp.textContent=fmtRs(p);}
+      lp.innerHTML=priceHTML(p,"Save vs market");
+      const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(p,"");}
     return;}
   const thumb=e.target.closest("[data-thumb]");
   if(thumb){const main=document.getElementById("gal-main");
