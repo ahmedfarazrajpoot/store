@@ -777,7 +777,10 @@ const ART_VARIANTS={
  reflector:["reflector","beautydish"],
  umbrella:["umbrella","softbox"],
  gelkit:["gelkit","softbox-2"],
- backdrop:["backdrop","backdrop-3","backdrop-2"],
+ cstand:["cstand","tripod-3"],
+ coblight:["coblight","ledlight"],
+ greenscreen:["greenscreen","backdrop","backdrop-2","backdrop-3"],
+ backdrop:["greenscreen","backdrop","backdrop-3","backdrop-2"],
  tripod:["tripod","tripod-2","tripod-3"],
  headphones:["headphones","headphones-2"],
  earbuds:["earbuds","earbuds-2"],
@@ -899,7 +902,10 @@ function variantImg(dept,sub,v,ix,used){
   else if(/wireless|lavalier/.test(n))key="mic";
   else if(/boom/.test(n))key="boom";
   else if(/pop filter/.test(n))key="popfilter";
-  else if(/c-stand|light stand|tripod/.test(n))key="tripod";
+  else if(/c-stand/.test(n))key="cstand";
+  else if(/cob|monolight|strobe|bowens/.test(n))key="coblight";
+  else if(/chroma|green screen/.test(n))key="greenscreen";
+  else if(/light stand|tripod/.test(n))key="tripod";
   const base=ART[key]||key||"cover";
   const pool=ART_VARIANTS[base]||[base];
   let pick=pool[ix%pool.length];
