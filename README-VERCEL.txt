@@ -3,7 +3,7 @@ PROJECT GENESIS STORE - VERCEL DEPLOY (ZIP)
 
 Is ZIP mein hai:
 - index.html        (store ki main file, root mein)
-- assets/           (74 product images)
+- assets/           (verified WebP product photos, placeholder, and photo mapping)
 - vercel.json       (Vercel settings)
 
 VERCEL PAR LAGANE KE STEPS:
