@@ -229,3 +229,80 @@ const PRODUCT_PHOTOS = {
     "variant": ""
   }
 };
+
+const EXAMPLE_PHOTOS = {
+  "types": {
+    "t76": {
+      "src": "assets/product-photos/rgb-ring-light-illustration-8296bd03.webp",
+      "illustration": true
+    },
+    "t104": {
+      "src": "assets/product-photos/magnetic-charging-pad-illustration-a4bfa148.webp",
+      "illustration": true
+    },
+    "t109": {
+      "src": "assets/product-photos/hdmi-4k-cable-illustration-328bfc89.webp",
+      "illustration": true
+    },
+    "t110": {
+      "src": "assets/product-photos/hdmi-8k-cable-illustration-22bae31f.webp",
+      "illustration": true
+    },
+    "t77": {
+      "src": "assets/product-photos/example-rode-wireless-me-8eecf730.webp",
+      "model": "RØDE Wireless ME"
+    },
+    "t78": {
+      "src": "assets/product-photos/example-rode-wireless-micro-a0e7fe92.webp",
+      "model": "RØDE Wireless Micro"
+    },
+    "t79": {
+      "src": "assets/product-photos/example-comica-vimo-q-32a8f2e2.webp",
+      "model": "Comica Vimo Q"
+    },
+    "t80": {
+      "src": "assets/product-photos/example-rode-interview-pro-4f0e8fa1.webp",
+      "model": "RØDE Interview PRO"
+    },
+    "t81": {
+      "src": "assets/product-photos/example-rode-smartlav-plus-574f2693.webp",
+      "model": "RØDE smartLav+"
+    },
+    "t83": {
+      "src": "assets/product-photos/example-rode-videomic-go-ii-08cf261b.webp",
+      "model": "RØDE VideoMic GO II"
+    },
+    "t82": {
+      "src": "assets/product-photos/example-hyperx-quadcast-s-d561a99c.webp",
+      "model": "HyperX QuadCast S"
+    },
+    "t84": {
+      "src": "assets/product-photos/example-fifine-t669-66a8ef3b.webp",
+      "model": "FIFINE T669"
+    }
+  },
+  "models": {
+    "Samsung Galaxy S25 Ultra Cover": {
+      "Clear TPU": {
+        "src": "assets/product-photos/example-s25-ultra-spigen-liquid-crystal-1b6b4dc4.webp",
+        "model": "Spigen Liquid Crystal ACS08948"
+      },
+      "Silicone soft": {
+        "src": "assets/product-photos/example-s25-ultra-samsung-silicone-09ad36a7.webp",
+        "model": "Samsung Silicone Case EF-PS938CREGUS"
+      },
+      "Shockproof armor": {
+        "src": "assets/product-photos/example-s25-ultra-otterbox-defender-4820b083.webp",
+        "model": "OtterBox Defender Series Pro"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/example-s25-ultra-spigen-rugged-magfit-46c1f31c.webp",
+        "model": "Spigen Rugged Armor MagFit ACS08952"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/example-s25-ultra-spigen-optik-0a042b7b.webp",
+        "model": "Spigen Optik Armor ACS08970"
+      }
+    }
+  }
+};

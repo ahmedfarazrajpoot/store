@@ -339,7 +339,12 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 .sub-thumb{height:72px}
 .catalog-photo{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
 .photo-status{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 12px;background:#f3f6fa;color:#334155;text-align:center;font-size:.875rem;line-height:1.35}
-.photo-status[hidden]{display:none}
+.photo-status[hidden],.example-photo-badge[hidden]{display:none}
+.example-photo-badge{position:absolute;right:6px;bottom:6px;z-index:2;padding:3px 6px;border-radius:6px;background:#edf3fa;color:#24415e;font-size:.7rem;font-weight:700;line-height:1.2}
+.var-img,.sticky-thumb{position:relative}
+.var-img .example-photo-badge,.sticky-thumb .example-photo-badge{font-size:9px;right:2px;bottom:2px;padding:2px 3px}
+.sticky-thumb .example-photo-badge{font-size:8px}
+.example-photo-note{display:block;margin-top:4px;color:#435269;font-size:.78rem;line-height:1.35}
 .cat-img .department-icon,.img-tile-img .department-icon,.sub-thumb .department-icon,#viewer .department-icon{width:36%;height:36%}
 .hero-collage .tile{display:grid;place-items:center;color:#fff}
 .hero-collage .department-icon{width:44%;height:44%}
@@ -457,7 +462,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/product-photos.js?v=c9ac7222d43f"></script>
+<script src="assets/product-photos.js?v=cc8664068a65"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -736,7 +741,8 @@ function showAdded(item){
   const m=document.getElementById("cart-modal");if(!m)return;
   const p=item.price||priceFor(item.dept,item.sub,item.name,"Mid-range");
   document.getElementById("added-name").textContent=item.name;
-  document.getElementById("added-detail").textContent=(item.detail?item.detail+" \u00B7 ":"")+"Qty in cart: "+cartCount();
+  document.getElementById("added-detail").textContent=(item.detail?item.detail+" \u00B7 ":"")+"Qty in cart: "+cartCount()
+    +(item.example?" · "+exampleLabel(item.example):"");
   const ap=document.getElementById("added-price");if(ap)ap.innerHTML=priceHTML(p,"Save vs market");
   const th=document.getElementById("added-thumb");
   th.innerHTML=productImage(item.photo);
@@ -753,6 +759,24 @@ function entryPhoto(i,variant){
   const photo=Object.hasOwn(PRODUCT_PHOTOS,i.name)?PRODUCT_PHOTOS[i.name]:null;
   return photo&&(!variant||photo.variant===variant)?photo.src:PLACEHOLDER_PHOTO;
 }
+function typeExample(id){
+  return Object.hasOwn(EXAMPLE_PHOTOS.types,id)?EXAMPLE_PHOTOS.types[id]:null;
+}
+function modelExample(name,variant){
+  if(!Object.hasOwn(EXAMPLE_PHOTOS.models,name))return null;
+  const photos=EXAMPLE_PHOTOS.models[name];
+  if(variant===undefined)return Object.values(photos)[0];
+  return Object.hasOwn(photos,variant)?photos[variant]:null;
+}
+function exampleLabel(example){
+  return example.illustration
+    ?"Illustration only. Ask us to confirm the supplied model."
+    :"Example photo: "+example.model+". Ask us to confirm the supplied model.";
+}
+function exampleBadge(example){
+  return '<span class="example-photo-badge"'+(example?"":" hidden")+'>'
+    +(example?.illustration?"Illustration":"Example photo")+'</span>';
+}
 function productImage(src=PLACEHOLDER_PHOTO,priority=false){
   return '<img class="catalog-photo" src="'+esc(src)+'" alt="" width="640" height="640" loading="'+(priority?"eager":"lazy")+'" decoding="async">';
 }
@@ -760,13 +784,16 @@ document.addEventListener("error",e=>{
   const img=e.target;
   if(img instanceof HTMLImageElement&&img.classList.contains("catalog-photo")&&img.getAttribute("src")!==PLACEHOLDER_PHOTO){
     img.src=PLACEHOLDER_PHOTO;
+    const badge=img.parentElement.querySelector(".example-photo-badge");
+    if(badge)badge.hidden=true;
     if(img.closest("#gal-main"))document.getElementById("photo-status").hidden=true;
   }
 },true);
 function imgTile(href,dept,name,title,note){
   const isProduct=href.startsWith("#/model/");
+  const example=isProduct?modelExample(name):null;
   return '<button type="button" class="img-tile" data-go="'+href+'">'
-  +(isProduct?'<span class="img-tile-img">'+productImage(entryPhoto({name}))+'</span>'
+  +(isProduct?'<span class="img-tile-img">'+productImage(example?.src||entryPhoto({name}))+(example?exampleBadge(example):"")+'</span>'
     :'<span class="img-tile-img" style="'+grad(dept)+'">'+departmentIcon(dept)+'</span>')
   +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(note||"")+"</span></span></button>";
 }
@@ -783,9 +810,10 @@ function openWhatsApp(msg){
   document.getElementById("wa-modal").hidden=false;
 }
 function card(t,tag){
+  const example=typeExample(t.id);
   const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
   return '<article class="card">'
-  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag">'+tag+"</span>":"")+productImage()+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag">'+tag+"</span>":"")+productImage(example?.src)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span>"
   +'<button type="button" class="card-name" data-go="#/product/'+t.id+'">'+esc(t.name)+"</button>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span><span class="cod">✓ Cash on Delivery</span>'
@@ -871,9 +899,9 @@ function searchCatalog(q){
       x.i.sub.toLowerCase().indexOf(phrase)>=0?2:3)}))
     .sort((a,b)=>a.score-b.score||a.ix-b.ix).map(y=>y.x);
 }
-function modelCard(e,quality){const i=entryInfo(e),p=priceFor(i.dept,i.sub,i.name,quality||"Mid-range");
+function modelCard(e,quality){const i=entryInfo(e),example=modelExample(i.name),p=priceFor(i.dept,i.sub,i.name,quality||"Mid-range");
   return '<article class="card">'
-  +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e,quality)+'" aria-label="View '+esc(i.name)+'">'+productImage(entryPhoto(i))+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e,quality)+'" aria-label="View '+esc(i.name)+'">'+productImage(example?.src||entryPhoto(i))+(example?exampleBadge(example):"")+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
   +'<span class="card-name2">'+esc(i.name)+"</span>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span>'
@@ -896,9 +924,9 @@ function methodPanels(){
 function deliveryLine(){
   return '<p class="delivery-line">Nationwide COD (TCS / Leopards / PostEx / M&amp;P at launch) \u00B7 Major cities: 2\u20133 working days \u00B7 Other cities: 3\u20135 working days \u00B7 Confirmed on WhatsApp before dispatch. <a href="#/policy/delivery">Delivery policy \u2192</a></p>';
 }
-function gallery(photo,showModelPhoto=false){
+function gallery(photo,caption=""){
   return '<div class="product-img" id="gal-main">'+productImage(photo,true)
-    +'<p class="photo-status" id="photo-status"'+(showModelPhoto?'':' hidden')+'>Model photo. Photo for the selected type is unavailable.</p></div>';
+    +'<p class="photo-status" id="photo-status"'+(caption?'':' hidden')+'>'+esc(caption)+'</p></div>' ;
 }
 function initViewer3D(){
   const main=document.getElementById("gal-main"); if(!main)return;
@@ -949,18 +977,18 @@ function modelWaMessage(i){
 }
 
 /* ---------- Auto-rotating carousels (clockwise loop) ---------- */
-function miniCard(e,tag){const i=entryInfo(e),p=priceFor(i.dept,i.sub,i.name,"Mid-range");
+function miniCard(e,tag){const i=entryInfo(e),example=modelExample(i.name),p=priceFor(i.dept,i.sub,i.name,"Mid-range");
   return '<article class="mini-card">'
-  +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e)+'" aria-label="View '+esc(i.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(entryPhoto(i))+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e)+'" aria-label="View '+esc(i.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(example?.src||entryPhoto(i))+(example?exampleBadge(example):"")+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
   +'<span class="card-name2">'+esc(i.name)+"</span>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e)+'">View</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp</button></div></div></article>';
 }
-function miniTypeCard(t,tag){const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
+function miniTypeCard(t,tag){const example=typeExample(t.id),p=priceFor(t.dept,t.sub,t.name,"Mid-range");
   return '<article class="mini-card">'
-  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage()+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(example?.src)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(deptName(t.dept))+" \u00B7 "+esc(t.sub||"")+"</span>"
   +'<span class="card-name2">'+esc(t.name)+"</span>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span>'
@@ -1491,21 +1519,24 @@ function viewModel(dept,si,bi,seri,mi,params){
   modelCtx=i;
   const vars=i.variants&&i.variants.length?i.variants:[];
   const varCards=vars.map(v=>{
-    const img=entryPhoto(i,v);
+    const example=modelExample(i.name,v);
+    const img=example?.src||entryPhoto(i,v);
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
-    return {v,img,vp};
+    return {v,img,vp,example};
   });
   const firstVar=varCards[0];
   const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
   const modelPhoto=entryPhoto(i);
   const initImg=firstVar?firstVar.img:modelPhoto;
   const showModelPhoto=initImg===PLACEHOLDER_PHOTO&&modelPhoto!==PLACEHOLDER_PHOTO;
-  sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantPrice:initPrice,qty:1};
+  const example=firstVar?.example;
+  const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable.":"";
+  sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantExample:example,variantPrice:initPrice,qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(showModelPhoto?modelPhoto:initImg,showModelPhoto)
+  +gallery(showModelPhoto?modelPhoto:initImg,caption)
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
   +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
   +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
@@ -1513,7 +1544,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(i.model)+'.</p>':"")
   +(varCards.length?'<p class="sel-label">Choose Variant / Type</p><div class="var-grid" role="group" aria-label="Product variants">'
     +varCards.map((vc,ix)=>'<button type="button" class="var-card'+(ix===0?" on":"")+'" data-var-pick="'+esc(vc.v)+'" data-var-img="'+esc(vc.img)+'" data-var-price="'+vc.vp+'" aria-pressed="'+(ix===0)+'">'
-      +'<span class="var-img" style="'+grad(dept)+'">'+productImage(vc.img)+'</span>'
+      +'<span class="var-img" style="'+grad(dept)+'">'+productImage(vc.img)+(vc.example?exampleBadge(vc.example):"")+'</span>'
       +'<b>'+esc(vc.v)+'</b>'
       +'<span class="vp'+(vc.vp?"":" ask")+'">'+(vc.vp?fmtRs(vc.vp):"Ask on WhatsApp")+"</span></button>").join("")
     +"</div>":"")
@@ -1522,7 +1553,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
-  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+productImage(initImg)+'</span>'
+  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+productImage(initImg)+exampleBadge(example)+'</span>'
   +'<span class="sticky-title"><b id="sticky-name">'+esc(i.name+(firstVar?" \u2014 "+firstVar.v:""))+'</b><span id="sticky-price">'+priceHTML(initPrice,"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa>WhatsApp</button></div></div>';
@@ -1612,11 +1643,12 @@ function viewProduct(id){
   if(isDeviceDept(t.dept))return viewCategory(t.dept);
   if(isHiddenDept(t.dept)||EXCLUDED_TYPES.indexOf(t.id)>=0)return viewCategories();
   if(t.id==="t60")return viewCategory("D20");
+  const example=typeExample(t.id);
   sel={quality:"Mid-range",auth:"",variant:"",qty:1};
   return head("#/products?dept="+t.dept+"&sub="+encodeURIComponent(t.sub||""),"Back to "+esc(t.sub||"products"),
     '<a href="#/">Home</a> / <a href="#/category/'+t.dept+'">'+esc(deptName(t.dept))+'</a> / '+esc(t.sub||"")+" / Product","","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery()
+  +gallery(example?.src,example?exampleLabel(example):"")
   +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(t.name)+"</h1>"
   +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available \u00B7 Nationwide dispatch (2\u20135 working days)</p>'
@@ -1626,7 +1658,7 @@ function viewProduct(id){
   +'<button type="button" class="btn btn-wa btn-big" data-wa-sel="'+t.id+'">Order on WhatsApp</button></div>'
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
-  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+productImage()+'</span>'
+  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+productImage(example?.src)+(example?exampleBadge(example):"")+'</span>'
   +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa-sel="'+t.id+'">WhatsApp</button></div></div>';
@@ -1654,6 +1686,7 @@ function viewCart(){
       h+='<div class="cart-item"><span class="cart-thumb" style="'+grad(it.dept)+'">'+productImage(it.photo)+'</span>'
       +'<div style="flex:1;min-width:0"><b>'+esc(it.name)+'</b><br><span class="card-cat">'+esc(deptName(it.dept))+(it.sub?" \u00B7 "+esc(it.sub):"")+'</span>'
       +(it.detail?'<br><span class="card-cat">'+esc(it.detail)+"</span>":"")
+      +(it.example?'<small class="example-photo-note">'+esc(exampleLabel(it.example))+'</small>':"")
       +'<br><span class="price">'+priceHTML(unit,"Save")+'</span></div>'
       +'<div class="cart-item-actions"><span class="qty"><button type="button" data-dec="'+encodeURIComponent(key)+'" aria-label="Decrease quantity">\u2212</button><b>'+it.qty+'</b><button type="button" data-inc="'+encodeURIComponent(key)+'" aria-label="Increase quantity">+</button></span>'
       +'<button type="button" class="remove-btn" data-remove="'+encodeURIComponent(key)+'">Remove</button></div></div>';});
@@ -1989,11 +2022,13 @@ document.addEventListener("click",e=>{
   if(go){location.hash=go.dataset.go;return;}
   const add=e.target.closest("[data-add]");
   if(add){const id=add.dataset.add;const t=byId(id);
-    const item={name:t?t.name:"Product",dept:t?t.dept:"D02",sub:t?t.sub:"",detail:"Demo product type",qty:1};
+    const example=typeExample(id);
+    const item={name:t?t.name:"Product",dept:t?t.dept:"D02",sub:t?t.sub:"",detail:"Demo product type",qty:1,photo:example?.src,example};
     addToCart("demo:"+id,item);showAdded(item);return;}
   const tAdd=e.target.closest("[data-type-add]");
   if(tAdd){const t=byId(tAdd.dataset.typeAdd);if(!t)return;
-    const item={name:t.name,dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty};
+    const example=typeExample(t.id);
+    const item={name:t.name,dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty,photo:example?.src,example};
     addToCart("demo:"+t.id,item);showAdded(item);return;}
   const chip=e.target.closest("[data-chip]");
   if(chip){sel[chip.dataset.chip]=chip.dataset.val;
@@ -2019,17 +2054,23 @@ document.addEventListener("click",e=>{
     sel.variant=vPick.dataset.varPick;sel.variantImg=vPick.dataset.varImg;sel.variantPrice=+vPick.dataset.varPrice;
     document.querySelectorAll("[data-var-pick]").forEach(c=>{const on=c===vPick;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on);});
     document.querySelector("#gal-main img").src=sel.variantImg;
-    document.getElementById("photo-status").hidden=true;
+    sel.variantExample=modelExample(modelCtx.name,sel.variant);
+    const photoStatus=document.getElementById("photo-status");
+    photoStatus.textContent=sel.variantExample?exampleLabel(sel.variantExample):"";
+    photoStatus.hidden=!sel.variantExample;
     const vn=document.getElementById("sel-variant-name");if(vn)vn.textContent="Selected: "+sel.variant;
     const lp=document.getElementById("live-price");if(lp)lp.innerHTML=priceHTML(sel.variantPrice,"Save vs market");
     const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(sel.variantPrice,"");
     const sn=document.getElementById("sticky-name");if(sn)sn.textContent=modelCtx.name+" \u2014 "+sel.variant;
     document.querySelector(".sticky-thumb img").src=sel.variantImg;
+    const stickyBadge=document.querySelector(".sticky-thumb .example-photo-badge");
+    stickyBadge.textContent=sel.variantExample?.illustration?"Illustration":"Example photo";
+    stickyBadge.hidden=!sel.variantExample;
     return;
   }
   const mAdd=e.target.closest("[data-model-add]");
   if(mAdd&&modelCtx){const i=modelCtx;
-    const item={name:i.name+(sel.variant?" \u2014 "+sel.variant:""),dept:i.dept,sub:i.sub,detail:sel.variant||i.sub,price:sel.variantPrice,qty:sel.qty,photo:sel.variantImg};
+    const item={name:i.name+(sel.variant?" \u2014 "+sel.variant:""),dept:i.dept,sub:i.sub,detail:sel.variant||i.sub,price:sel.variantPrice,qty:sel.qty,photo:sel.variantImg,example:sel.variantExample};
     addToCart("model:"+i.dept+"/"+i.si+"/"+i.bi+"/"+i.seri+"/"+i.mi+"|"+sel.variant,item);
     showAdded(item);return;}
   const mWa=e.target.closest("[data-model-wa]");
