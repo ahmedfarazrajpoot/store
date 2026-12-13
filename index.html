@@ -142,6 +142,15 @@ footer a{color:#fff;font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.var-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin:10px 0 14px}
+.var-card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:5px;transition:border-color .15s,box-shadow .15s;color:var(--ink)}
+.var-card:hover{border-color:var(--blue)}
+.var-card.on{border-color:var(--blue);background:#f0f6ff;box-shadow:0 0 0 1px var(--blue) inset}
+.var-img{height:88px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.var-img img{width:100%;height:100%;object-fit:contain;display:block}
+.var-card b{font-size:13px;line-height:1.25}
+.var-card .vp{font-size:12.5px;font-weight:900;color:var(--blue-d)}
+.var-card .vp.ask{color:var(--amber)}
 .chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 17px;font-weight:800;font-size:15px;color:var(--ink);max-width:100%;overflow-wrap:break-word;text-align:left}
 .chip small{color:var(--muted);font-weight:700}
 .chip:hover{border-color:var(--blue)}
@@ -670,31 +679,48 @@ function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t
 function cartCount(){let n=0;cart.forEach(it=>n+=it.qty);return n;}
 function fmtRs(n){return "Rs "+Number(n||0).toLocaleString("en-PK");}
 function oldPrice(p){return p+(p>=10000?500:p>=2000?200:150);}
-function priceHTML(p,tag){return '<del class="old-price">'+fmtRs(oldPrice(p))+'</del>'+fmtRs(p)+(tag?' <small>'+tag+"</small>":"");}
-/* Market-reference demo prices set Rs 100-200 below probo.pk and PK creator/gadget stores. */
+function priceHTML(p,tag){if(!p)return '<span style="color:var(--amber);font-weight:800">Price: Ask on WhatsApp</span>';return '<del class="old-price">'+fmtRs(oldPrice(p))+'</del>'+fmtRs(p)+(tag?' <small>'+tag+"</small>":"");}
+/* Market-reference demo prices set Rs 100-200 below lowest found PK stores; 0 = Ask on WhatsApp. */
 function priceFor(dept,sub,name,quality){
   const t=((sub||"")+" "+(name||"")).toLowerCase();
-  const n=(name||"").toLowerCase();
+  if(dept==="D18"||dept==="D19"||/\bups\b|inverter|solar panel|printer|scanner|projector|\bgrid\b|gel kit/.test(t))return 0;
   let b=799,m=1099,p=1799;
-  if(/^covers - /.test((sub||"").toLowerCase())||/\bcover\b|phone case/.test(t)){b=599;m=849;p=1099;}
-  else if(/protector|tempered glass|privacy glass/.test(t)){b=200;m=399;p=799;}
+  if(/octabox/.test(t)){b=7350;m=10800;p=21800;}
+  else if(/lantern/.test(t)){b=7350;m=15800;p=23800;}
+  else if(/beauty dish/.test(t)){b=8850;m=13300;p=15800;}
+  else if(/reflector/.test(t)){b=3350;m=5800;p=8300;}
+  else if(/umbrella/.test(t)){b=3300;m=4800;p=6800;}
+  else if(/strip softbox/.test(t)){b=4800;m=6800;p=9800;}
+  else if(/softbox/.test(t)){b=3300;m=4800;p=6800;}
+  else if(/^covers - /.test((sub||"").toLowerCase())||/\bcover\b|phone case/.test(t)){
+    if(/shockproof|armor|magsafe|leather|wallet/.test(t)){b=899;m=1099;p=1299;}
+    else if(/hard pc|camera-protection|carbon/.test(t)){b=699;m=849;p=1099;}
+    else{b=599;m=699;p=899;}
+  }
+  else if(/privacy glass|uv/.test(t)){b=799;m=999;p=1499;}
+  else if(/protector|tempered glass|ceramic matte|lens protector/.test(t)){b=200;m=399;p=799;}
   else if(/pop filter/.test(t)){b=450;m=799;p=1350;}
-  else if(/cable|xlr|hdmi|splitter|aux/.test(t)){b=499;m=749;p=1099;}
+  else if(/xlr/.test(t)){b=749;m=1199;p=1899;}
+  else if(/cable|hdmi|splitter|aux/.test(t)){b=499;m=749;p=1099;}
+  else if(/magsafe.*power|20000|30000/.test(t)){b=4800;m=7800;p=11800;}
   else if(/power ?bank/.test(t)){b=1850;m=3300;p=4800;}
   else if(/wireless charg|magsafe/.test(t)){b=1799;m=2799;p=4200;}
+  else if(/65w|100w|gan/.test(t)){b=3050;m=4400;p=5800;}
+  else if(/20w|25w|30w|33w|45w/.test(t)){b=1850;m=2400;p=2750;}
   else if(/charger|adapter/.test(t)){b=699;m=1799;p=2700;}
   else if(/vlogging kit|creator kit|bundle/.test(t)){b=1350;m=3300;p=7800;}
   else if(/ring light/.test(t)){b=2350;m=3800;p=4800;}
   else if(/cob|sl200|monolight|strobe/.test(t)){b=14800;m=28800;p=44800;}
-  else if(/softbox|octabox|beauty dish/.test(t)){b=3300;m=4800;p=6800;}
   else if(/green screen|chroma|backdrop/.test(t)){b=1399;m=2699;p=4799;}
   else if(/led|fill light|stick light|studio light|panel light|video light/.test(t)){b=1799;m=2700;p=3600;}
+  else if(/c-stand/.test(t)){b=11800;m=16800;p=24800;}
   else if(/neck holder|chest mount/.test(t)){b=1399;m=2399;p=3399;}
-  else if(/tripod|light stand|c-stand|gimbal/.test(t)){b=1350;m=1850;p=10800;}
-  else if(/boom arm|mic stand/.test(t)){b=1450;m=2850;p=4800;}
+  else if(/tripod|light stand|gimbal/.test(t)){b=1350;m=1850;p=10800;}
+  else if(/boom arm|mic stand|boom stand/.test(t)){b=1450;m=2850;p=4800;}
   else if(/audio interface|mixer|rodecaster/.test(t)){b=21800;m=34800;p=44800;}
   else if(/boya|wireless lavalier|dual wireless|hollyland|dji mic/.test(t)){b=1350;m=4300;p=24800;}
   else if(/microphone|\bmic\b/.test(t)){b=1850;m=2800;p=12800;}
+  else if(/neckband/.test(t)){b=1399;m=1899;p=3300;}
   else if(/earbud|airpods|buds|handsfree/.test(t)){b=1299;m=2799;p=4799;}
   else if(/headphone|headset/.test(t)){b=1799;m=3399;p=6800;}
   else if(/speaker|soundbar/.test(t)){b=2399;m=4800;p=9800;}
@@ -708,7 +734,6 @@ function priceFor(dept,sub,name,quality){
   else if(/hub|dock/.test(t)){b=1399;m=2799;p=5800;}
   else if(/controller|capture card|stream deck/.test(t)){b=2399;m=4800;p=11800;}
   else if(/car /.test(t)||dept==="D17"){b=699;m=1399;p=2799;}
-  else if(/tool|screwdriver|soldering|multimeter/.test(t)||dept==="D18"){b=899;m=2399;p=4800;}
   return quality==="Budget"?b:quality==="Premium"?p:m;
 }
 function cartSubtotal(){let s=0;cart.forEach(it=>s+=(it.price||priceFor(it.dept,it.sub,it.name,"Mid-range"))*it.qty);return s;}
@@ -745,7 +770,13 @@ const ART_VARIANTS={
  interface:["interface","interface-2"],
  ledlight:["ledlight","ledlight-3","ledlight-2","softbox-2","ringlight-3"],
  ringlight:["ringlight","ringlight-2","ledlight-2","ringlight-3","ledlight-3","softbox-2"],
- softbox:["softbox","softbox-2"],
+ softbox:["softbox","softbox-2","octabox","lantern","beautydish","reflector","umbrella","gelkit"],
+ octabox:["octabox","softbox-2"],
+ lantern:["lantern","softbox"],
+ beautydish:["beautydish","reflector"],
+ reflector:["reflector","beautydish"],
+ umbrella:["umbrella","softbox"],
+ gelkit:["gelkit","softbox-2"],
  backdrop:["backdrop","backdrop-3","backdrop-2"],
  tripod:["tripod","tripod-2","tripod-3"],
  headphones:["headphones","headphones-2"],
@@ -853,6 +884,30 @@ function artFor(dept,sub,name){
   if(/bundle|outlet|refurbished|accessory pack/.test(t))return "bundle";
   if(/monitor|display|printer|projector/.test(t))return "monitor";
   return dept||"D02";
+}
+function variantImg(dept,sub,v,ix,used){
+  const n=String(v||"").toLowerCase();
+  let key=artFor(dept,sub,v);
+  if(/octabox/.test(n))key="octabox";
+  else if(/lantern/.test(n))key="lantern";
+  else if(/beauty dish/.test(n))key="beautydish";
+  else if(/reflector/.test(n))key="reflector";
+  else if(/umbrella/.test(n))key="umbrella";
+  else if(/grid|gel/.test(n))key="gelkit";
+  else if(/strip softbox/.test(n))return "softbox-2";
+  else if(/softbox/.test(n))return "softbox";
+  else if(/wireless|lavalier/.test(n))key="mic";
+  else if(/boom/.test(n))key="boom";
+  else if(/pop filter/.test(n))key="popfilter";
+  else if(/c-stand|light stand|tripod/.test(n))key="tripod";
+  const base=ART[key]||key||"cover";
+  const pool=ART_VARIANTS[base]||[base];
+  let pick=pool[ix%pool.length];
+  if(used){
+    for(const c of pool){if(!used.has(c)){pick=c;break;}}
+    used.add(pick);
+  }
+  return pick;
 }
 function entryArt(i){return artFor(i.dept,i.sub,i.name);}
 function thumbHTML(dept,sub,name){
@@ -1009,9 +1064,9 @@ function methodPanels(){
 function deliveryLine(){
   return '<p class="delivery-line">Nationwide COD (TCS / Leopards / PostEx / M&amp;P at launch) \u00B7 Major cities: 2\u20133 working days \u00B7 Other cities: 3\u20135 working days \u00B7 Confirmed on WhatsApp before dispatch. <a href="#/policy/delivery">Delivery policy \u2192</a></p>';
 }
-function gallery(dept,name,sub,poster){
+function gallery(dept,name,sub,poster,imgOverride){
   const art=artFor(dept,sub,name);
-  const img=artFile(art,name,0,true);
+  const img=imgOverride||artFile(art,name,0,true);
   return '<div class="product-img" id="gal-main" data-dept="'+dept+'" style="'+grad(dept)+'">'+iconFile(img)+'<em>DEMO IMAGE</em>'+(poster||"")+"</div>";
 }
 function initViewer3D(){
@@ -1055,10 +1110,10 @@ let modelCtx=null;
 let sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:"",qty:1};
 function selSummary(){return "Qty: "+sel.qty;}
 function modelWaMessage(i){
-  const p=priceFor(i.dept,i.sub,i.name,"Mid-range");
+  const p=sel.variantPrice!==undefined?sel.variantPrice:priceFor(i.dept,i.sub,i.name,"Mid-range");
   return "Hello! I want to order:\nProduct: "+i.name+"\nBrand: "+i.brand+"\nModel: "+i.model
-  +(i.series?"\nSeries: "+i.series:"")+"\nCategory: "+deptName(i.dept)+" / "+i.sub
-  +"\nPrice: "+fmtRs(p)+"\nQuantity: "+sel.qty
+  +(i.series?"\nSeries: "+i.series:"")+(sel.variant?"\nSelected Variant: "+sel.variant:"")+"\nCategory: "+deptName(i.dept)+" / "+i.sub
+  +"\nPrice: "+(p?fmtRs(p):"Ask on WhatsApp")+"\nQuantity: "+sel.qty
   +(/^Covers - /.test(i.sub)?"\nNote: I want the cover only, not the phone.":"");
 }
 
@@ -1597,27 +1652,40 @@ function viewModel(dept,si,bi,seri,mi,params){
   const i=entryInfo(e);
   if(!i.model)return viewCategory(dept);
   modelCtx=i;
-  sel={quality:"Mid-range",auth:"",variant:"",qty:1};
+  const vars=i.variants&&i.variants.length?i.variants:[];
+  const usedV=new Set();
+  const varCards=vars.map((v,ix)=>{
+    const img=variantImg(i.dept,i.sub,v,ix,usedV);
+    const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
+    return {v,img,vp};
+  });
+  const firstVar=varCards[0];
+  const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
+  const initImg=firstVar?firstVar.img:artFile(entryArt(i),i.name,0,true);
+  sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantPrice:initPrice,qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(dept,i.name,i.sub,entryPoster(i))
+  +gallery(dept,i.name,i.sub,posterHTML(i.name+(firstVar?" \u2014 "+firstVar.v:""),[i.sub,i.brandShort],"Cash on Delivery \u00B7 Pakistan",initPrice),initImg)
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
-  +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(priceFor(i.dept,i.sub,i.name,"Mid-range"),"Save vs market")+'</p>'
+  +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
+  +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery \u00B7 Confirmed on WhatsApp before dispatch</p>'
   +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(i.model)+'.</p>':"")
-  +'<ul style="margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px">'
-  +"<li><b>Brand &amp; Model:</b> "+esc(i.brand)+" \u2014 "+esc(i.model)+(i.series?" ("+esc(i.series)+")":"")+"</li>"
-  +(i.variants.length?"<li><b>Options:</b> "+esc(i.variants.slice(0,5).join(" \u00B7 "))+"</li>":"")
-  +"<li><b>Delivery:</b> Nationwide COD (2\u20135 working days)</li></ul>"
+  +(varCards.length?'<p class="sel-label">Choose Variant / Type</p><div class="var-grid" role="group" aria-label="Product variants">'
+    +varCards.map((vc,ix)=>'<button type="button" class="var-card'+(ix===0?" on":"")+'" data-var-pick="'+esc(vc.v)+'" data-var-img="'+vc.img+'" data-var-price="'+vc.vp+'" aria-pressed="'+(ix===0)+'">'
+      +'<span class="var-img" style="'+grad(dept)+'">'+iconFile(vc.img)+'</span>'
+      +'<b>'+esc(vc.v)+'</b>'
+      +'<span class="vp'+(vc.vp?"":" ask")+'">'+(vc.vp?fmtRs(vc.vp):"Ask on WhatsApp")+"</span></button>").join("")
+    +"</div>":"")
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
   +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
-  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+icon(entryArt(i),i.dept+"|"+i.brand+"|"+i.name,true)+'</span>'
-  +'<span class="sticky-title"><b>'+esc(i.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(i.dept,i.sub,i.name,"Mid-range"),"")+'</span></span>'
+  +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+iconFile(initImg)+'</span>'
+  +'<span class="sticky-title"><b id="sticky-name">'+esc(i.name+(firstVar?" \u2014 "+firstVar.v:""))+'</b><span id="sticky-price">'+priceHTML(initPrice,"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa>WhatsApp</button></div></div>';
 }
@@ -2116,10 +2184,24 @@ document.addEventListener("click",e=>{
       main.innerHTML=iconFile(thumb.dataset.thumb)+'<span class="glare"></span><em>DEMO IMAGE</em>';
       if(p)main.appendChild(p);}
     document.querySelectorAll("[data-thumb]").forEach(b=>b.classList.toggle("on",b===thumb));return;}
+  const vPick=e.target.closest("[data-var-pick]");
+  if(vPick&&modelCtx){
+    sel.variant=vPick.dataset.varPick;sel.variantImg=vPick.dataset.varImg;sel.variantPrice=+vPick.dataset.varPrice;
+    document.querySelectorAll("[data-var-pick]").forEach(c=>{const on=c===vPick;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on);});
+    const mainImg=document.querySelector("#gal-main img");if(mainImg)mainImg.src="assets/art-"+sel.variantImg+".jpg";
+    const vn=document.getElementById("sel-variant-name");if(vn)vn.textContent="Selected: "+sel.variant;
+    const lp=document.getElementById("live-price");if(lp)lp.innerHTML=priceHTML(sel.variantPrice,"Save vs market");
+    const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(sel.variantPrice,"");
+    const sn=document.getElementById("sticky-name");if(sn)sn.textContent=modelCtx.name+" \u2014 "+sel.variant;
+    const st=document.querySelector(".sticky-thumb img");if(st)st.src="assets/art-"+sel.variantImg+".jpg";
+    const pp=document.querySelector("#gal-main .pprice");if(pp)pp.innerHTML=sel.variantPrice?'<del class="old-price">'+fmtRs(oldPrice(sel.variantPrice))+"</del>"+fmtRs(sel.variantPrice):"Ask on WhatsApp";
+    const pb=document.querySelector("#gal-main .poster b");if(pb)pb.textContent=modelCtx.name.replace(/\s*\([^)]*\)\s*/,"")+" \u2014 "+sel.variant;
+    return;
+  }
   const mAdd=e.target.closest("[data-model-add]");
   if(mAdd&&modelCtx){const i=modelCtx;
-    const item={name:i.name,dept:i.dept,sub:i.sub,detail:selSummary().replace(/ \u00B7 Qty: \d+$/,""),qty:sel.qty};
-    addToCart("model:"+i.dept+"/"+i.si+"/"+i.bi+"/"+i.seri+"/"+i.mi+"|"+sel.quality+"|"+sel.auth+"|"+sel.variant,item);
+    const item={name:i.name+(sel.variant?" \u2014 "+sel.variant:""),dept:i.dept,sub:i.sub,detail:sel.variant||i.sub,price:sel.variantPrice,qty:sel.qty};
+    addToCart("model:"+i.dept+"/"+i.si+"/"+i.bi+"/"+i.seri+"/"+i.mi+"|"+sel.variant,item);
     showAdded(item);return;}
   const mWa=e.target.closest("[data-model-wa]");
   if(mWa&&modelCtx){openWhatsApp(modelWaMessage(modelCtx));return;}
