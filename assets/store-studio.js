@@ -382,7 +382,7 @@
       photo.style.removeProperty("--photo-ry");
     }
     function sync(){
-      button.hidden=photo.hidden||image.getAttribute("src")?.endsWith("/placeholder.webp");
+      button.hidden=photo.hidden||!image.hasAttribute("src");
       if(!button.hidden)return;
       photo.removeAttribute("data-photo-active");
       button.setAttribute("aria-pressed","false");
