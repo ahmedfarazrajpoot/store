@@ -1,7 +1,8 @@
 ORDER: Update ONLY the product images in my store. Do not change anything else.
 
 Files I am giving you:
-1. assets/ folder (369 image files) from store-images-only.zip
+1. assets/ folder (369 image files total, uploaded in 3 parts:
+   part 1 = 208 files, part 2 = 157 files, part 3 = 4 files)
 2. IMAGE_MAP.json — this tells you exactly which image belongs to which product
 
 Do this, in this order:
@@ -19,6 +20,8 @@ Do this, in this order:
    images will shift onto the wrong products.
 7. Do NOT overwrite my index.html with any other copy, and do not remove my
    WhatsApp number or price note if they are already in my copy. Images only.
+   Do NOT change the front view, home page order, font, theme, colours or
+   any setting. Only product images change, nothing else.
 8. The store sells accessories only (covers, cables, power banks, chargers,
    headphones, podcast-studio gear). Phone/laptop models are selectors for
    compatible accessories, not products for sale. Keep the website in English,
