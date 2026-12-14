@@ -723,6 +723,16 @@ const EXAMPLE_PHOTOS = {
     "t128": {
       "src": "assets/product-photos/portable-bluetooth-speaker-with-mic-illustration-4c16be98.webp",
       "illustration": true
+    },
+    "t59": {
+      "src": "assets/product-photos/creator-bundle-illustration-561d8e1d.webp",
+      "illustration": true,
+      "packaging": true
+    },
+    "t61": {
+      "src": "assets/product-photos/outlet-accessory-pack-illustration-e1962b68.webp",
+      "illustration": true,
+      "packaging": true
     }
   },
   "models": {

@@ -455,7 +455,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=1aa73092c89e"></script>
-<script src="assets/product-photos.js?v=e4038638ec38"></script>
+<script src="assets/product-photos.js?v=25af0fe475b0"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -762,6 +762,7 @@ function modelExample(name,variant){
   return Object.hasOwn(photos,variant)?photos[variant]:null;
 }
 function exampleLabel(example){
+  if(example.packaging)return "Packaging illustration only. Ask us what is included.";
   return example.illustration
     ?"Illustration only. Ask us to confirm the supplied model."
     :"Example photo: "+example.model+". Ask us to confirm the supplied model.";
