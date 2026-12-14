@@ -455,7 +455,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=1aa73092c89e"></script>
-<script src="assets/product-photos.js?v=25af0fe475b0"></script>
+<script src="assets/product-photos.js?v=e01f981284a0"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -1491,15 +1491,16 @@ function viewModel(dept,si,bi,seri,mi,params){
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
     return {v,img,vp,example};
   });
-  const firstVar=varCards[0];
+  const firstVar=varCards.find(card=>e.seri<0&&card.v===i.variant&&card.example)||varCards[0];
   const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
   const modelPhoto=entryPhoto(i);
   const initImg=firstVar?firstVar.img:modelPhoto;
   const showModelPhoto=initImg===PLACEHOLDER_PHOTO&&modelPhoto!==PLACEHOLDER_PHOTO;
   const example=firstVar?.example;
   const coverExample=initImg===PLACEHOLDER_PHOTO&&!showModelPhoto?modelExample(i.name):null;
+  const examplePrefix=/^Covers - /.test(i.sub)?"Compatible cover example: ":"Example photo: ";
   const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable."
-    :coverExample?"Compatible cover example: "+coverExample.model+". Photo for the selected type is unavailable.":"";
+    :coverExample?examplePrefix+coverExample.model+". Photo for the selected type is unavailable.":"";
   sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantExample:example,variantPrice:initPrice,qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
@@ -1512,7 +1513,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery \u00B7 Confirmed on WhatsApp before dispatch</p>'
   +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(i.model)+'.</p>':"")
   +(varCards.length?'<p class="sel-label">Choose Variant / Type</p><div class="var-grid" role="group" aria-label="Product variants">'
-    +varCards.map((vc,ix)=>'<button type="button" class="var-card'+(ix===0?" on":"")+'" data-var-pick="'+esc(vc.v)+'" data-var-img="'+esc(vc.img)+'" data-var-price="'+vc.vp+'" aria-pressed="'+(ix===0)+'">'
+    +varCards.map(vc=>'<button type="button" class="var-card'+(vc===firstVar?" on":"")+'" data-var-pick="'+esc(vc.v)+'" data-var-img="'+esc(vc.img)+'" data-var-price="'+vc.vp+'" aria-pressed="'+(vc===firstVar)+'">'
       +'<span class="var-img" style="'+grad(dept)+'">'+productImage(vc.img,false,dept)+(vc.example?exampleBadge(vc.example):"")+'</span>'
       +'<b>'+esc(vc.v)+'</b>'
       +'<span class="vp'+(vc.vp?"":" ask")+'">'+(vc.vp?fmtRs(vc.vp):"Ask on WhatsApp")+"</span></button>").join("")

@@ -116,6 +116,10 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/fifine-k658-0f62c38d.webp",
     "variant": "USB"
   },
+  "Fifine K688": {
+    "src": "assets/product-photos/fifine-k688-3517df28.webp",
+    "variant": "USB+XLR hybrid"
+  },
   "Fifine K690": {
     "src": "assets/product-photos/fifine-k690-7e29a448.webp",
     "variant": "USB"
@@ -135,6 +139,14 @@ const PRODUCT_PHOTOS = {
   "Godox LC500R RGB stick": {
     "src": "assets/product-photos/godox-lc500r-rgb-stick-47b58272.webp",
     "variant": "Tube/wand"
+  },
+  "Godox LR120": {
+    "src": "assets/product-photos/godox-lr120-4a6fe18a.webp",
+    "variant": "Ring light"
+  },
+  "Godox LR150": {
+    "src": "assets/product-photos/godox-lr150-75f78a36.webp",
+    "variant": "Ring light"
   },
   "Godox MG1200Bi": {
     "src": "assets/product-photos/godox-mg1200bi-9c828da3.webp",
@@ -168,6 +180,10 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/godox-vl150-6a789b8e.webp",
     "variant": "Daylight 5600K"
   },
+  "Godox VL300": {
+    "src": "assets/product-photos/godox-vl300-7b0a1208.webp",
+    "variant": "Daylight 5600K"
+  },
   "JBL Live Pro 2": {
     "src": "assets/product-photos/jbl-live-pro-2-6b531f5b.webp",
     "variant": "TWS earbuds"
@@ -199,6 +215,10 @@ const PRODUCT_PHOTOS = {
   "Maono PD200X": {
     "src": "assets/product-photos/maono-pd200x-5eba18af.webp",
     "variant": "USB+XLR hybrid"
+  },
+  "Maono PD300X": {
+    "src": "assets/product-photos/maono-pd300x-ff6a42fd.webp",
+    "variant": "Boom arm kit"
   },
   "Maono PD400X": {
     "src": "assets/product-photos/maono-pd400x-9aeb8b1f.webp",
@@ -254,6 +274,10 @@ const PRODUCT_PHOTOS = {
   },
   "Ronin R-520 Dynasty": {
     "src": "assets/product-photos/ronin-r-520-dynasty-ef0fcf85.webp",
+    "variant": "TWS earbuds"
+  },
+  "Ronin R-7090": {
+    "src": "assets/product-photos/ronin-r-7090-c657a61e.webp",
     "variant": "TWS earbuds"
   },
   "Ronin R-7115 Evolve": {
@@ -786,6 +810,120 @@ const EXAMPLE_PHOTOS = {
       "Shockproof armor": {
         "src": "assets/product-photos/example-ringke-fusion-x-a36-a56-7de7521b.webp",
         "model": "Ringke Fusion-X A36/A56"
+      }
+    },
+    "UGREEN — 45W": {
+      "45W": {
+        "src": "assets/product-photos/ugreen-45w-7ed25395.webp",
+        "model": "UGREEN Nexode Air 45W Charger Space Gray"
+      }
+    },
+    "UGREEN — 100W+ GaN laptop": {
+      "100W+ GaN laptop": {
+        "src": "assets/product-photos/ugreen-100w-gan-laptop-dfd9a319.webp",
+        "model": "UGREEN Nexode Pro 100W 4-Port GaN Charger with Smart Display"
+      }
+    },
+    "UGREEN — Car charger": {
+      "Car charger": {
+        "src": "assets/product-photos/ugreen-car-charger-67e0c831.webp",
+        "model": "UGREEN 150W USB C Car Charger"
+      }
+    },
+    "UGREEN — Wireless charger / MagSafe": {
+      "Wireless charger / MagSafe": {
+        "src": "assets/product-photos/ugreen-wireless-charger-magsafe-153a5c30.webp",
+        "model": "UGREEN MagFlow Pro Magnetic Wireless Charging Pad 25W"
+      }
+    },
+    "UGREEN — 5000/10000/20000/30000mAh": {
+      "5000/10000/20000/30000mAh": {
+        "src": "assets/product-photos/ugreen-5000-10000-20000-30000mah-9a89d1ab.webp",
+        "model": "UGREEN 25000mAh 200W Laptop Power Bank"
+      }
+    },
+    "UGREEN — MagSafe magnetic": {
+      "MagSafe magnetic": {
+        "src": "assets/product-photos/ugreen-magsafe-magnetic-bdc1ae2a.webp",
+        "model": "UGREEN MagFlow Air Magnetic Power Bank 5000mAh 15W"
+      }
+    },
+    "UGREEN — Built-in cable": {
+      "Built-in cable": {
+        "src": "assets/product-photos/ugreen-built-in-cable-108f170a.webp",
+        "model": "UGREEN Nexode Power Bank 10000mAh 30W with Built-in USB-C Cable"
+      }
+    },
+    "UGREEN — 45W/65W PD": {
+      "45W/65W PD": {
+        "src": "assets/product-photos/ugreen-45w-65w-pd-c6e3eac9.webp",
+        "model": "UGREEN Nexode Power Bank 20000mAh 45W with Built-in USB-C Cable Smart Display Silver"
+      }
+    },
+    "Baseus — USB-C to USB-C (60W/100W/240W)": {
+      "USB-C to USB-C (60W/100W/240W)": {
+        "src": "assets/product-photos/baseus-usb-c-to-usb-c-60w-100w-240w-b833db55.webp",
+        "model": "Baseus FrostCore Fast Charging Data Cable USB-C to USB-C 100W"
+      }
+    },
+    "Baseus — 100W+ GaN laptop": {
+      "100W+ GaN laptop": {
+        "src": "assets/product-photos/baseus-100w-gan-laptop-1536afcb.webp",
+        "model": "Baseus PicoGo Pro AH22 Digital Display 3-Port Fast Charger 100W"
+      }
+    },
+    "Baseus — TWS earbuds": {
+      "TWS earbuds": {
+        "src": "assets/product-photos/baseus-tws-earbuds-a32a67d6.webp",
+        "model": "Baseus Bass EP10 Ultra In-Ear True Wireless Earbuds"
+      }
+    },
+    "Baseus — Over-ear Bluetooth": {
+      "Over-ear Bluetooth": {
+        "src": "assets/product-photos/baseus-over-ear-bluetooth-93944b53.webp",
+        "model": "Baseus Bowie MH1 Wireless Noise Cancelling Headphones"
+      }
+    },
+    "Baseus — 22.5W": {
+      "22.5W": {
+        "src": "assets/product-photos/baseus-22-5w-ebb235ff.webp",
+        "model": "Baseus Picogo Air AM71 3C Magnetic Power Bank 5000mAh 22.5W"
+      }
+    },
+    "Baseus — 45W/65W PD": {
+      "45W/65W PD": {
+        "src": "assets/product-photos/baseus-45w-65w-pd-33fc0fda.webp",
+        "model": "Baseus EnerFill FT31 Power Bank with Smartwatch Wireless Charging 10000mAh 45W"
+      }
+    },
+    "Baseus — Built-in cable": {
+      "Built-in cable": {
+        "src": "assets/product-photos/baseus-built-in-cable-9dfaadaf.webp",
+        "model": "Baseus PicoGo AC22 Ultra Mini Power Bank with Built-in Cable 20000mAh 45W"
+      }
+    },
+    "Ronin — 30W": {
+      "30W": {
+        "src": "assets/product-photos/ronin-30w-6603aaf8.webp",
+        "model": "R-6015 30W max Charger"
+      }
+    },
+    "Ronin — Car charger": {
+      "Car charger": {
+        "src": "assets/product-photos/ronin-car-charger-5c2b9820.webp",
+        "model": "Nos | R-2505 Car Charger"
+      }
+    },
+    "Ronin — 3-in-1 cable": {
+      "3-in-1 cable": {
+        "src": "assets/product-photos/ronin-3-in-1-cable-971ef5cf.webp",
+        "model": "SMASH | R-2015 - 3 in 1 Cable"
+      }
+    },
+    "Ronin — 5000/10000/20000/30000mAh": {
+      "5000/10000/20000/30000mAh": {
+        "src": "assets/product-photos/ronin-5000-10000-20000-30000mah-2236a97d.webp",
+        "model": "Aqua Max | R-4085 20000 mAh Power Bank"
       }
     }
   }
