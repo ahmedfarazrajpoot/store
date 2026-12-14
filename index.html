@@ -475,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=1aa73092c89e"></script>
-<script src="assets/product-photos.js?v=7bd9674afeed"></script>
+<script src="assets/product-photos.js?v=edc4a0252d6d"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -1528,7 +1528,10 @@ function viewModel(dept,si,bi,seri,mi,params){
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
     return {v,img,vp,example};
   });
-  const firstVar=varCards.find(card=>e.seri<0&&card.v===i.variant&&card.example)||varCards[0];
+  const matchingType=varCards.find(card=>e.seri<0&&card.v===i.variant&&card.example);
+  const verifiedType=varCards.find(card=>hasProductPhoto(card.img)&&!card.example);
+  const exampleType=varCards.find(card=>card.example);
+  const firstVar=matchingType||verifiedType||exampleType||varCards[0];
   const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
   const modelPhoto=entryPhoto(i);
   const initImg=firstVar?firstVar.img:modelPhoto;

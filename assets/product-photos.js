@@ -36,6 +36,10 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/aputure-1200x-6f97ec47.webp",
     "variant": "COB monolight"
   },
+  "Aputure 120d II": {
+    "src": "assets/product-photos/aputure-120d-ii-5d4d2344.webp",
+    "variant": "Daylight 5600K"
+  },
   "Aputure 200x S": {
     "src": "assets/product-photos/aputure-200x-s-c4ce0918.webp",
     "variant": "COB monolight"
@@ -226,6 +230,10 @@ const PRODUCT_PHOTOS = {
   },
   "Nanlite 500B II": {
     "src": "assets/product-photos/nanlite-500b-ii-30e3af79.webp",
+    "variant": "COB monolight"
+  },
+  "Nanlite Evoke 1200B": {
+    "src": "assets/product-photos/nanlite-evoke-1200b-5fc1ad57.webp",
     "variant": "COB monolight"
   },
   "Nanlite FS-60B": {
@@ -1080,6 +1088,18 @@ const EXAMPLE_PHOTOS = {
       "Studio headphones": {
         "src": "assets/product-photos/r-de-nth-100-92f463c4.webp",
         "model": "RØDE NTH-100"
+      }
+    },
+    "Ronin Ocean/Cord neckbands": {
+      "Neckband": {
+        "src": "assets/product-photos/ronin-ocean-r-3515-40dfe50a.webp",
+        "model": "Ronin Ocean R-3515"
+      }
+    },
+    "Audionic Airbud 425/495/550/595/730/735/740/745/815": {
+      "TWS earbuds": {
+        "src": "assets/product-photos/audionic-airbud-550-slide-7ea70644.webp",
+        "model": "Audionic Airbud 550 Slide"
       }
     }
   },
