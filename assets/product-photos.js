@@ -925,6 +925,486 @@ const EXAMPLE_PHOTOS = {
         "src": "assets/product-photos/ronin-5000-10000-20000-30000mah-2236a97d.webp",
         "model": "Aqua Max | R-4085 20000 mAh Power Bank"
       }
+    },
+    "Focusrite Scarlett — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/focusrite-scarlett-2i2-4th-gen-d82ecd9a.webp",
+        "model": "Focusrite Scarlett 2i2 4th Gen"
+      }
+    },
+    "PreSonus — USB": {
+      "USB": {
+        "src": "assets/product-photos/presonus-audiobox-usb-96-25th-anniversary-66948cc7.webp",
+        "model": "PreSonus AudioBox USB 96 25th Anniversary"
+      }
+    },
+    "Behringer — USB": {
+      "USB": {
+        "src": "assets/product-photos/behringer-u-phoria-umc22-81c96f0a.webp",
+        "model": "Behringer U-Phoria UMC22"
+      }
+    },
+    "Zoom — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/zoom-podtrak-p4-452796be.webp",
+        "model": "Zoom PodTrak P4"
+      }
+    },
+    "Yamaha — USB": {
+      "USB": {
+        "src": "assets/product-photos/yamaha-ag03mk2-a476cb4a.webp",
+        "model": "Yamaha AG03MK2"
+      }
+    },
+    "Tascam — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/tascam-mixcast-4-b9fc99f4.webp",
+        "model": "Tascam Mixcast 4"
+      }
+    },
+    "Maono — USB": {
+      "USB": {
+        "src": "assets/product-photos/maono-p1-bf85ef66.webp",
+        "model": "Maono P1"
+      }
+    },
+    "Maono — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/maonocaster-g1-neo-467c6150.webp",
+        "model": "Maonocaster G1 NEO"
+      }
+    },
+    "Maono — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/maono-ba92-73ff8d35.webp",
+        "model": "Maono BA92"
+      }
+    },
+    "Fifine — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/fifine-bm88-f3d90d26.webp",
+        "model": "FIFINE BM88"
+      }
+    },
+    "Rode — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/r-de-psa1-6cef4306.webp",
+        "model": "RØDE PSA1+"
+      }
+    },
+    "Maono — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/maono-shock-mount-for-pd200x-5a324f03.webp",
+        "model": "Maono shock mount for PD200X"
+      }
+    },
+    "Maono — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/maono-pf150f-b838cf37.webp",
+        "model": "Maono PF150F"
+      }
+    },
+    "Fifine — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/fifine-u1-6763190e.webp",
+        "model": "FIFINE U1"
+      }
+    },
+    "Maono — Desktop mic stand": {
+      "Desktop mic stand": {
+        "src": "assets/product-photos/maono-microphone-desktop-stand-fabf1456.webp",
+        "model": "Maono Microphone Desktop Stand"
+      }
+    },
+    "Maono — Studio headphones": {
+      "Studio headphones": {
+        "src": "assets/product-photos/maono-au-mh601-37cf1db8.webp",
+        "model": "Maono AU-MH601"
+      }
+    },
+    "Audio-Technica — Studio headphones": {
+      "Studio headphones": {
+        "src": "assets/product-photos/audio-technica-ath-m50x-4c785112.webp",
+        "model": "Audio-Technica ATH-M50x"
+      }
+    },
+    "Boya — Studio headphones": {
+      "Studio headphones": {
+        "src": "assets/product-photos/boya-by-hp2-1de83773.webp",
+        "model": "BOYA BY-HP2"
+      }
+    },
+    "Godox — Light stand": {
+      "Light stand": {
+        "src": "assets/product-photos/godox-260t-6337a9e9.webp",
+        "model": "Godox 260T"
+      }
+    },
+    "Generic — Headphone splitter": {
+      "Headphone splitter": {
+        "src": "assets/product-photos/hosa-ymm-261-46da216f.webp",
+        "model": "Hosa YMM-261"
+      }
+    },
+    "Generic — Audio adapter": {
+      "Audio adapter": {
+        "src": "assets/product-photos/hosa-gpm-103-168d8a28.webp",
+        "model": "Hosa GPM-103"
+      }
+    },
+    "Generic — 3.5mm audio cable": {
+      "3.5mm audio cable": {
+        "src": "assets/product-photos/hosa-cmm-100-series-73d344ee.webp",
+        "model": "Hosa CMM-100 series"
+      }
+    },
+    "Generic — USB microphone cable": {
+      "USB microphone cable": {
+        "src": "assets/product-photos/hosa-usb-200ab-series-599b8904.webp",
+        "model": "Hosa USB-200AB series"
+      }
+    },
+    "Boya — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boya-by-ba30-3cffa974.webp",
+        "model": "BOYA BY-BA30"
+      }
+    },
+    "Rode — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/r-decaster-duo-ae2c9340.webp",
+        "model": "RØDECaster Duo"
+      }
+    },
+    "Rode — Studio headphones": {
+      "Studio headphones": {
+        "src": "assets/product-photos/r-de-nth-100-92f463c4.webp",
+        "model": "RØDE NTH-100"
+      }
+    }
+  },
+  "navigation": {
+    "#/banner/podcast": {
+      "src": "assets/product-photos/maono-pd300x-ff6a42fd.webp",
+      "model": "Maono PD300X"
+    },
+    "#/banner/lights": {
+      "src": "assets/product-photos/godox-lr150-75f78a36.webp",
+      "model": "Godox LR150"
+    },
+    "#/banner/microphones": {
+      "src": "assets/product-photos/shure-sm7db-26efd4de.webp",
+      "model": "Shure SM7dB"
+    },
+    "#/banner/tripods": {
+      "src": "assets/product-photos/heavy-duty-aluminium-tripod-stand-5ft-illustration-725a68cb.webp",
+      "illustration": true
+    },
+    "#/category/D08": {
+      "src": "assets/product-photos/godox-sl60ii-d-4668c77b.webp",
+      "model": "Godox SL60II D"
+    },
+    "#/category/D09": {
+      "src": "assets/product-photos/maono-pd400x-9aeb8b1f.webp",
+      "model": "Maono PD400X"
+    },
+    "#/category/D07": {
+      "src": "assets/product-photos/camera-lens-illustration-699c7405.webp",
+      "illustration": true
+    },
+    "#/category/D20": {
+      "src": "assets/product-photos/all-in-one-vlogging-kit-tripod-mic-led-light-and-holder-illustration-15cc3956.webp",
+      "illustration": true
+    },
+    "#/sub/D09/0": {
+      "src": "assets/product-photos/audio-technica-atr2100x-9ccaa1e8.webp",
+      "model": "Audio-Technica ATR2100x"
+    },
+    "#/sub/D09/1": {
+      "src": "assets/product-photos/focusrite-scarlett-2i2-4th-gen-d82ecd9a.webp",
+      "model": "Focusrite Scarlett 2i2 4th Gen",
+      "productSource": "https://focusrite.com/products/scarlett-2i2",
+      "imageSource": "https://cdn11.bigcommerce.com/s-7exlzlf13h/products/307/images/785/scarlett-2i2-top-image-2400-2400__78159.1693324453.386.513.png?c=3"
+    },
+    "#/sub/D09/2": {
+      "src": "assets/product-photos/r-de-psa1-6cef4306.webp",
+      "model": "RØDE PSA1+",
+      "productSource": "https://rode.com/en-us/products/psa1-plus",
+      "imageSource": "https://edge.rode.com/pdf/products/231/PSA1%20_Colours_ds%20V01_FA.pdf#page=1"
+    },
+    "#/sub/D09/3": {
+      "src": "assets/product-photos/audio-technica-ath-m50x-4c785112.webp",
+      "model": "Audio-Technica ATH-M50x",
+      "productSource": "https://www.adorama.com/atathm50x.html",
+      "imageSource": "https://www.adorama.com/images/Large/ATATHM50X.jpg"
+    },
+    "#/sub/D08/0": {
+      "src": "assets/product-photos/aputure-p60x-panel-23a2e9d7.webp",
+      "model": "Aputure P60x panel"
+    },
+    "#/sub/D08/1": {
+      "src": "assets/product-photos/light-stand-illustration-cd17fc46.webp",
+      "illustration": true
+    },
+    "#/sub/D08/2": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/sub/D08/3": {
+      "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+      "illustration": true
+    },
+    "#/sub/D08/4": {
+      "src": "assets/product-photos/tripod-illustration-b1cda44b.webp",
+      "illustration": true
+    },
+    "#/brand/D09/0/0": {
+      "src": "assets/product-photos/shure-mv7-plus-4893839b.webp",
+      "model": "Shure MV7+"
+    },
+    "#/brand/D09/0/1": {
+      "src": "assets/product-photos/rode-podmic-c0edd0ad.webp",
+      "model": "Rode PodMic"
+    },
+    "#/brand/D09/0/2": {
+      "src": "assets/product-photos/maono-pd200x-5eba18af.webp",
+      "model": "Maono PD200X"
+    },
+    "#/brand/D09/0/3": {
+      "src": "assets/product-photos/fifine-k688-3517df28.webp",
+      "model": "Fifine K688"
+    },
+    "#/brand/D09/0/4": {
+      "src": "assets/product-photos/audio-technica-at2020-d5ca8b43.webp",
+      "model": "Audio-Technica AT2020"
+    },
+    "#/brand/D09/0/5": {
+      "src": "assets/product-photos/boya-by-pm700-310e157f.webp",
+      "model": "Boya BY-PM700"
+    },
+    "#/brand/D09/0/6": {
+      "src": "assets/product-photos/dji-mic-2-86d5caca.webp",
+      "model": "DJI Mic 2"
+    },
+    "#/brand/D09/0/7": {
+      "src": "assets/product-photos/samson-q2u-b2cda084.webp",
+      "model": "Samson Q2U",
+      "productSource": "https://www.samsontech.com/products/microphones/usb-microphones/q2u/",
+      "imageSource": "https://storage.googleapis.com/samson-production/uploads/original_images/Q2U-on-Stand-1.jpg"
+    },
+    "#/brand/D09/1/0": {
+      "src": "assets/product-photos/focusrite-scarlett-2i2-4th-gen-d82ecd9a.webp",
+      "model": "Focusrite Scarlett 2i2 4th Gen",
+      "productSource": "https://focusrite.com/products/scarlett-2i2",
+      "imageSource": "https://cdn11.bigcommerce.com/s-7exlzlf13h/products/307/images/785/scarlett-2i2-top-image-2400-2400__78159.1693324453.386.513.png?c=3"
+    },
+    "#/brand/D09/1/1": {
+      "src": "assets/product-photos/presonus-audiobox-usb-96-25th-anniversary-66948cc7.webp",
+      "model": "PreSonus AudioBox USB 96 25th Anniversary",
+      "productSource": "https://www.presonus.com/collections/under-200/products/audiobox-usb-96-25th-anniversary",
+      "imageSource": "https://www.presonus.com/cdn/shop/files/2777700105_pre_int_frt_1_nr.png?v=1729317675&width=1445"
+    },
+    "#/brand/D09/1/2": {
+      "src": "assets/product-photos/behringer-u-phoria-umc22-81c96f0a.webp",
+      "model": "Behringer U-Phoria UMC22",
+      "productSource": "https://www.adorama.com/beumc22.html",
+      "imageSource": "https://www.adorama.com/images/Large/BEUMC22.JPG"
+    },
+    "#/brand/D09/1/3": {
+      "src": "assets/product-photos/maono-p1-bf85ef66.webp",
+      "model": "Maono P1",
+      "productSource": "https://www.maono.com/products/maono-p1-usb-hybrid-audio-interface",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0025/5934/4686/files/maonop1audiointerface.webp?v=1789090798&width=720"
+    },
+    "#/brand/D09/1/4": {
+      "src": "assets/product-photos/r-decaster-duo-ae2c9340.webp",
+      "model": "RØDECaster Duo",
+      "productSource": "https://rode.com/en-us/products/rodecaster-duo",
+      "imageSource": "https://edge.rode.com/pdf/products/1187/RODECaster_Duo_ds_V03.pdf#page=2"
+    },
+    "#/brand/D09/1/5": {
+      "src": "assets/product-photos/zoom-podtrak-p4-452796be.webp",
+      "model": "Zoom PodTrak P4",
+      "productSource": "https://zoomcorp.com/en/us/podtrak-recorders/podcast-recorders/podtrak-p4/",
+      "imageSource": "https://zoomcorp.com/media/original_images/P4_hero_1.png.768x0_q60_focal_area-837%2C814%2C1542%2C1589.png"
+    },
+    "#/brand/D09/1/6": {
+      "src": "assets/product-photos/yamaha-ag03mk2-a476cb4a.webp",
+      "model": "Yamaha AG03MK2",
+      "productSource": "https://asia-oceania.yamaha.com/en/business/audio/products/mixers/ag/ag03mk2/",
+      "imageSource": "https://asia-oceania.yamaha.com/en/files/AG03MK2-black-angle_tcm116-1691574.jpg?impolicy=resize&imwid=79&imhei=60"
+    },
+    "#/brand/D09/1/7": {
+      "src": "assets/product-photos/tascam-mixcast-4-b9fc99f4.webp",
+      "model": "Tascam Mixcast 4",
+      "productSource": "https://www.tascam.eu/en/mixcast4",
+      "imageSource": "https://www.tascam.eu/img/mixcast4/mixcast4_left_angle.jpg"
+    },
+    "#/brand/D09/2/0": {
+      "src": "assets/product-photos/maono-ba92-73ff8d35.webp",
+      "model": "Maono BA92",
+      "productSource": "https://www.maono.com/products/maono-ba92-microphone-boom-arm-stand",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0025/5934/4686/files/MaonoBA92MicrophoneSuspensionBoomArmStand_600-600.png?v=1694757177&width=720"
+    },
+    "#/brand/D09/2/1": {
+      "src": "assets/product-photos/r-de-psa1-6cef4306.webp",
+      "model": "RØDE PSA1+",
+      "productSource": "https://rode.com/en-us/products/psa1-plus",
+      "imageSource": "https://edge.rode.com/pdf/products/231/PSA1%20_Colours_ds%20V01_FA.pdf#page=1"
+    },
+    "#/brand/D09/2/2": {
+      "src": "assets/product-photos/fifine-bm88-f3d90d26.webp",
+      "model": "FIFINE BM88",
+      "productSource": "https://fifinemicrophone.com/products/fifine-bm88-microphone-boom-arm-stand-official",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0064/7557/9457/files/FIFINE-BM88-microphone-boom-arm-low_profile-adjustment-black-04.png?v=1767497895&width=720"
+    },
+    "#/brand/D09/2/3": {
+      "src": "assets/product-photos/boya-by-ba30-3cffa974.webp",
+      "model": "BOYA BY-BA30",
+      "productSource": "https://www.boyamic.com/product/microphone-boom-arm-ba30",
+      "imageSource": "https://oss.boyamic.com/uploads/images/20250217/20250217170946335.webp"
+    },
+    "#/brand/D09/2/4": {
+      "src": "assets/product-photos/boom-arm-mic-stand-illustration-7d0a26e2.webp",
+      "illustration": true
+    },
+    "#/brand/D09/3/0": {
+      "src": "assets/product-photos/audio-technica-ath-m50x-4c785112.webp",
+      "model": "Audio-Technica ATH-M50x",
+      "productSource": "https://www.adorama.com/atathm50x.html",
+      "imageSource": "https://www.adorama.com/images/Large/ATATHM50X.jpg"
+    },
+    "#/brand/D09/3/1": {
+      "src": "assets/product-photos/r-de-nth-100-92f463c4.webp",
+      "model": "RØDE NTH-100",
+      "productSource": "https://www.adorama.com/rode-nth-100-professional-over-ear-studio-headphones/p/rdnth100",
+      "imageSource": "https://www.adorama.com/images/Large/RDNTH100.jpg"
+    },
+    "#/brand/D09/3/2": {
+      "src": "assets/product-photos/maono-au-mh601-37cf1db8.webp",
+      "model": "Maono AU-MH601",
+      "productSource": "https://www.maono.com/products/studio-monitor-headphones-maono-au-mh601",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0025/5934/4686/files/mh601_b455c3b7-4a9e-49aa-834f-a2c97bafb1e9.webp?v=1780918124&width=720"
+    },
+    "#/brand/D09/3/3": {
+      "src": "assets/product-photos/boya-by-hp2-1de83773.webp",
+      "model": "BOYA BY-HP2",
+      "productSource": "https://www.boyamic.com/product/by-hp2-professional-monitor-headphone",
+      "imageSource": "https://oss.boyamic.com/uploads/images/20250211/20250211103730108.webp"
+    },
+    "#/brand/D09/3/4": {
+      "src": "assets/product-photos/hosa-cmm-100-series-73d344ee.webp",
+      "model": "Hosa CMM-100 series",
+      "productSource": "https://hosatech.com/products/analog-audio/interconnect-cables/single-interconnects/cmm-100/",
+      "imageSource": "https://hosatech.com/wp-content/uploads/2020/10/CMM-100-Full_RGB_1800.jpg"
+    },
+    "#/brand/D08/4/0": {
+      "src": "assets/product-photos/godox-260t-6337a9e9.webp",
+      "model": "Godox 260T",
+      "productSource": "https://www.adorama.com/godox-260t-air-cushioned-light-stand/p/go260t",
+      "imageSource": "https://www.adorama.com/images/Large/GO260T.jpg"
+    },
+    "#/brand/D08/4/1": {
+      "src": "assets/product-photos/tripod-illustration-b1cda44b.webp",
+      "illustration": true
+    },
+    "#/brand/D08/4/2": {
+      "src": "assets/product-photos/ai-face-tracking-selfie-stick-tripod-illustration-3f698aa7.webp",
+      "illustration": true
+    },
+    "#/brand/D08/4/3": {
+      "src": "assets/product-photos/mini-tripod-with-detachable-phone-holder-illustration-95ce35fa.webp",
+      "illustration": true
+    },
+    "#/brand/D08/4/4": {
+      "src": "assets/product-photos/7ft-adjustable-stand-for-ring-light-and-fill-light-illustration-e599a13e.webp",
+      "illustration": true
+    },
+    "#/brand/D08/1/0": {
+      "src": "assets/product-photos/godox-260t-6337a9e9.webp",
+      "model": "Godox 260T",
+      "productSource": "https://www.adorama.com/godox-260t-air-cushioned-light-stand/p/go260t",
+      "imageSource": "https://www.adorama.com/images/Large/GO260T.jpg"
+    },
+    "#/brand/D08/1/1": {
+      "src": "assets/product-photos/tripod-illustration-b1cda44b.webp",
+      "illustration": true
+    },
+    "#/brand/D08/1/2": {
+      "src": "assets/product-photos/tripod-light-stand-illustration-70769ddd.webp",
+      "illustration": true
+    },
+    "#/brand/D08/1/3": {
+      "src": "assets/product-photos/mini-tripod-with-detachable-phone-holder-illustration-95ce35fa.webp",
+      "illustration": true
+    },
+    "#/brand/D08/1/4": {
+      "src": "assets/product-photos/7ft-adjustable-stand-for-ring-light-and-fill-light-illustration-e599a13e.webp",
+      "illustration": true
+    },
+    "#/brand/D08/2/0": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/brand/D08/2/1": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/brand/D08/2/2": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/brand/D08/2/3": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/brand/D08/2/4": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "#/brand/D08/3/0": {
+      "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+      "illustration": true
+    },
+    "#/brand/D08/3/1": {
+      "src": "assets/product-photos/softbox-lighting-kit-with-stand-illustration-2db5351e.webp",
+      "illustration": true
+    },
+    "#/brand/D08/3/2": {
+      "src": "assets/product-photos/softbox-light-illustration-21d478bd.webp",
+      "illustration": true
+    },
+    "#/brand/D08/3/3": {
+      "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+      "illustration": true
+    },
+    "#/brand/D08/0/0": {
+      "src": "assets/product-photos/godox-mg1200bi-9c828da3.webp",
+      "model": "Godox MG1200Bi"
+    },
+    "#/brand/D08/0/1": {
+      "src": "assets/product-photos/aputure-300x-617f993b.webp",
+      "model": "Aputure 300x"
+    },
+    "#/brand/D08/0/2": {
+      "src": "assets/product-photos/nanlite-forza-60b-dad7cf46.webp",
+      "model": "Nanlite Forza 60B"
+    },
+    "#/brand/D08/0/3": {
+      "src": "assets/product-photos/zhiyun-x100-77d876bb.webp",
+      "model": "Zhiyun X100"
+    },
+    "#/brand/D08/0/4": {
+      "src": "assets/product-photos/rgb-ring-light-illustration-8296bd03.webp",
+      "illustration": true
+    },
+    "audioTypes": {
+      "Studio headphones": "assets/product-photos/studio-headphones-illustration-96b5533a.webp",
+      "XLR cable": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+      "USB microphone cable": "assets/product-photos/hosa-usb-200ab-series-599b8904.webp",
+      "Headphone splitter": "assets/product-photos/hosa-ymm-261-46da216f.webp",
+      "Audio adapter": "assets/product-photos/hosa-gpm-103-168d8a28.webp",
+      "3.5mm audio cable": "assets/product-photos/hosa-cmm-100-series-73d344ee.webp"
     }
   }
 };

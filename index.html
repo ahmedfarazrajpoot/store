@@ -378,6 +378,26 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 @media(max-width:380px){.top-cat-nav a{padding:8px 7px;font-size:12.5px}}
 @media(max-width:760px){.top-banners{padding-top:18px}.top-banners .sec-head h2{font-size:23px}.top-banners .sec-head a{font-size:14px}.banner-grid{grid-template-columns:1fr 1fr;gap:10px}.top-banner{border-radius:18px}.top-banner-text{padding:38px 12px 12px}.top-banner-text b{font-size:21px}.top-banner-text span{font-size:12px}.top-banner-text .top-banner-cta{font-size:11.5px;padding:8px 11px;margin-top:9px}.banner-hero{min-height:308px;border-radius:20px}.banner-hero-text{padding:20px}.banner-hero-text span{font-size:14px}.banner-tiles{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){.top-banner,.top-banner img{transition:none}.top-banner:hover{transform:none}.top-banner:hover img{transform:none}}
+
+/* Catalog photography for category navigation and headers. */
+.banner-grid .top-banner:has(.banner-photo){display:flex;flex-direction:column;aspect-ratio:auto}
+.top-banner:has(.banner-photo)::after,.banner-hero:has(.banner-photo)::after{display:none}
+.banner-photo{position:relative;display:block;overflow:hidden;background:#fff}
+.top-banner .banner-photo{height:clamp(122px,14vw,195px)}
+.banner-photo .catalog-photo{padding:7px}
+.top-banner .top-banner-text{position:relative;padding:13px 15px 15px}
+.banner-hero:has(.banner-photo){display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch;min-height:0}
+.banner-hero .banner-photo{grid-column:2;grid-row:1;min-height:240px}
+.banner-hero .banner-hero-text{position:relative;grid-column:1;grid-row:1;align-self:center}
+.banner-hero .banner-photo .catalog-photo{height:100%;position:absolute;inset:0;padding:16px}
+.sub-thumb .example-photo-badge,.cat-img .example-photo-badge{font-size:.58rem}
+@media(max-width:760px){
+  .top-banner .top-banner-text{padding:10px}
+  .top-banner .top-banner-text span{min-height:0}
+  .banner-hero:has(.banner-photo){grid-template-columns:1fr}
+  .banner-hero .banner-photo{grid-column:1;min-height:210px}
+  .banner-hero .banner-hero-text{grid-row:2}
+}
 </style>
 <link rel="stylesheet" href="assets/store-studio.css?v=e3d867e5ea">
 </head>
@@ -455,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=1aa73092c89e"></script>
-<script src="assets/product-photos.js?v=e01f981284a0"></script>
+<script src="assets/product-photos.js?v=7bd9674afeed"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -800,12 +820,26 @@ document.addEventListener("error",e=>{
     if(status){status.textContent=MISSING_PHOTO_MESSAGE;status.hidden=false;}
   }
 },true);
-function imgTile(href,dept,name,title,note){
+function navigationPhoto(href){
+  return EXAMPLE_PHOTOS.navigation?.[href];
+}
+function navigationMedia(href,dept){
+  const photo=navigationPhoto(href);
+  return photo?productImage(photo.src,false,dept)+(photo.illustration?exampleBadge(photo):""):departmentIcon(dept);
+}
+function productTileMedia(href,dept,name,title){
+  const example=modelExample(name);
+  const src=example?.src||entryPhoto({name});
+  const reference=!hasProductPhoto(src)&&href.startsWith("#/model/D09/3/")
+    ?EXAMPLE_PHOTOS.navigation?.audioTypes?.[title]:null;
+  const badge=example?exampleBadge(example):reference?'<span class="example-photo-badge">Type reference</span>':"";
+  return productImage(reference||src,false,dept)+badge;
+}
+function imgTile(href,dept,name,title,note,brandName){
   const isProduct=href.startsWith("#/model/");
-  const example=isProduct?modelExample(name):null;
-  return '<button type="button" class="img-tile" data-go="'+href+'">'
-  +(isProduct?'<span class="img-tile-img">'+productImage(example?.src||entryPhoto({name}),false,dept)+(example?exampleBadge(example):"")+'</span>'
-    :'<span class="img-tile-img" style="'+grad(dept)+'">'+departmentIcon(dept)+'</span>')
+  return '<button type="button" class="img-tile" data-go="'+href+'"'+(brandName?' data-brand-name="'+esc(brandName.toLowerCase())+'"':'')+'>'
+  +(isProduct?'<span class="img-tile-img">'+productTileMedia(href,dept,name,title)+'</span>'
+    :'<span class="img-tile-img" style="'+grad(dept)+'">'+navigationMedia(href,dept)+'</span>')
   +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(note||"")+"</span></span></button>";
 }
 function grad(dept){const g=GRAD[dept]||GRAD.D02;return "background:radial-gradient(ellipse 90% 65% at 50% 30%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),linear-gradient(160deg,"+g[0]+" 30%,"+g[1]+")";}
@@ -835,7 +869,7 @@ function catTile(d){
   const c=deptCounts(d.id);
   const meta=isDeviceDept(d.id)?esc(SUB_LABEL[d.id]||"")+" \u00B7 device not sold here"
     :esc(SUB_LABEL[d.id]||"")+" \u00B7 "+c.brands+" brands"+(c.models?" \u00B7 "+c.models+" models":"");
-  return '<button type="button" class="cat-tile" data-go="#/category/'+d.id+'"><span class="cat-img" style="'+grad(d.id)+'">'+departmentIcon(d.id)+"</span><b>"+esc(d.name)+"</b><span>"+meta+"</span></button>";
+  return '<button type="button" class="cat-tile" data-go="#/category/'+d.id+'"><span class="cat-img" style="'+grad(d.id)+'">'+navigationMedia("#/category/"+d.id,d.id)+"</span><b>"+esc(d.name)+"</b><span>"+meta+"</span></button>";
 }
 function head(backHref,backLabel,crumb,title,sub){
   return '<div class="wrap page-head"><button type="button" class="back-btn" data-go="'+backHref+'">← '+backLabel+'</button>'
@@ -1086,7 +1120,7 @@ function socialHTML(){
 }
 function subTileLink(dept,si,label,note){
   const sub=catSubs(dept)[si]; if(!sub)return "";
-  return '<button type="button" class="sub-tile" data-go="#/sub/'+dept+"/"+si+'"><span class="sub-thumb" style="'+grad(dept)+'">'+departmentIcon(dept)+'</span><span style="flex:1"><b>'+esc(label||sub[0])+"</b><span>"+esc(note||"")+'</span></span><span class="arr">\u2192</span></button>';
+  return '<button type="button" class="sub-tile" data-go="#/sub/'+dept+"/"+si+'"><span class="sub-thumb" style="'+grad(dept)+'">'+navigationMedia("#/sub/"+dept+"/"+si,dept)+'</span><span style="flex:1"><b>'+esc(label||sub[0])+"</b><span>"+esc(note||"")+'</span></span><span class="arr">\u2192</span></button>';
 }
 function searchDevices(q){
   /* Laptop models are selectors only: match returns accessories page, never a laptop for sale. */
@@ -1179,7 +1213,7 @@ function topBannersHTML(){
   +'<div class="sec-head"><h2>Podcast, Lights, Microphones &amp; Tripods</h2><a href="#/categories">All categories \u2192</a></div>'
   +'<div class="banner-grid">'
   +TOP_BANNERS.map(b=>'<a class="top-banner" href="#/banner/'+b.key+'" aria-label="Open '+b.title+' page \u2014 '+esc(b.tagline)+'">'
-    +departmentIcon(b.dept)
+    +'<span class="banner-photo">'+navigationMedia("#/banner/"+b.key,b.dept)+'</span>'
     +'<span class="top-banner-text"><b>'+b.title+'</b><span>'+esc(b.tagline)+'</span>'
     +'<span class="top-banner-cta">Shop '+b.title+' \u2192</span></span></a>').join("")
   +"</div></div></section>";
@@ -1225,7 +1259,7 @@ function viewBanner(key){
   const featured=b.key==="microphones"?featuredMicrophones():"";
   return head("#/","Back to Home",'<a href="#/">Home</a> / '+b.title,b.title,esc(b.desc))
   +'<div class="wrap">'
-  +'<div class="banner-hero">'+departmentIcon(b.dept)
+  +'<div class="banner-hero"><span class="banner-photo">'+navigationMedia("#/banner/"+b.key,b.dept)+'</span>'
   +'<div class="banner-hero-text"><b>'+b.title+'</b><span>'+esc(b.tagline)+'</span><span>'+esc(b.features)+'</span>'
   +'<span class="cod-badge">COD Available</span></div></div>'
   +'<h2 class="series-head">'+(b.key==="microphones"||b.key==="tripods"?"Shop by Brand":"Shop by Type")+'</h2>'
@@ -1326,7 +1360,7 @@ function viewCategory(dept){
     const isCover=/^Covers - /.test(s[0]);
     const href=isCover?"#/brand/"+dept+"/"+si+"/0":"#/sub/"+dept+"/"+si;
     const label=isCover?s[0].replace(/^Covers - /,"")+" Covers":s[0];
-    return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad(dept)+'">'+departmentIcon(dept)+'</span><span style="flex:1"><b>'+esc(label)+"</b><span>"+(isCover?c.models+" models \u00B7 select your model":c.brands+" brands"+(c.models?" \u00B7 "+c.models+" models":" \u00B7 types &amp; qualities"))+'</span></span><span class="arr">\u2192</span></button>';};
+    return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad(dept)+'">'+navigationMedia(href,dept)+'</span><span style="flex:1"><b>'+esc(label)+"</b><span>"+(isCover?c.models+" models \u00B7 select your model":c.brands+" brands"+(c.models?" \u00B7 "+c.models+" models":" \u00B7 types &amp; qualities"))+'</span></span><span class="arr">\u2192</span></button>';};
   let body="";
   const coverIdx=subs.map((s,si)=>si).filter(si=>/^Covers - /.test(subs[si][0]));
   if(coverIdx.length>3){
@@ -1358,7 +1392,7 @@ function viewSub(dept,si){
   +brands.map((b,bi)=>{const n=brandModels(b);
     return imgTile("#/brand/"+dept+"/"+si+"/"+bi,dept,b[0]+" "+s[0],b[0],
       n?n+" models \u00B7 tap to select":"Types & qualities \u00B7 tap to select",
-      'data-brand-name="'+esc(b[0].toLowerCase())+'"');}).join("")
+      b[0]);}).join("")
   +'</div><a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+"&sub="+si+'">View All with Filters</a>'
   +'<p class="sel-note" style="text-align:center">Every product page has Budget / Mid-range / Premium and Original / Compatible / Copy (labeled COPY) options.</p></div>';
 }
@@ -1381,7 +1415,10 @@ function viewBrand(dept,si,bi){
       +"</div>").join("");
   }else{
     body='<h2 class="series-head">Choose a Type</h2><div class="tile-grid">'
-      +(s[1]||[]).map((v,vi)=>imgTile(modelHref({dept,si,bi,seri:-1,mi:vi}),dept,v,v,b[0]+" \u00B7 "+s[0])).join("")
+      +(s[1]||[]).map((v,vi)=>{
+        const entry={dept,si,bi,seri:-1,mi:vi};
+        return imgTile(modelHref(entry),dept,entryInfo(entry).name,v,b[0]+" \u00B7 "+s[0]);
+      }).join("")
       +"</div>";
   }
   return head(isCover?"#/category/D01":"#/sub/"+dept+"/"+si,isCover?"All Phone Brands":"All Brands",
