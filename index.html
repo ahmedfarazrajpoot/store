@@ -475,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=1aa73092c89e"></script>
-<script src="assets/product-photos.js?v=edc4a0252d6d"></script>
+<script src="assets/product-photos.js?v=f39955ca33e7"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -825,7 +825,7 @@ function navigationPhoto(href){
 }
 function navigationMedia(href,dept){
   const photo=navigationPhoto(href);
-  return photo?productImage(photo.src,false,dept)+(photo.illustration?exampleBadge(photo):""):departmentIcon(dept);
+  return photo?productImage(photo.src,false,dept)+((photo.illustration||photo.example)?exampleBadge(photo):""):departmentIcon(dept);
 }
 function productTileMedia(href,dept,name,title){
   const example=modelExample(name);

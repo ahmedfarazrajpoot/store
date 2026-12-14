@@ -1425,6 +1425,44 @@ const EXAMPLE_PHOTOS = {
       "Headphone splitter": "assets/product-photos/hosa-ymm-261-46da216f.webp",
       "Audio adapter": "assets/product-photos/hosa-gpm-103-168d8a28.webp",
       "3.5mm audio cable": "assets/product-photos/hosa-cmm-100-series-73d344ee.webp"
+    },
+    "#/category/D02": {
+      "src": "assets/product-photos/phone-case-illustration-b7c3df9c.webp",
+      "illustration": true
+    },
+    "#/category/D04": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true
+    },
+    "#/category/D06": {
+      "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+      "illustration": true
+    },
+    "#/category/D11": {
+      "src": "assets/product-photos/game-controller-illustration-dbe60734.webp",
+      "illustration": true
+    },
+    "#/category/D12": {
+      "src": "assets/product-photos/smartwatch-strap-case-and-magnetic-charger-set-illustration-9dedba9d.webp",
+      "illustration": true
+    },
+    "#/category/D18": {
+      "src": "assets/product-photos/screwdriver-kit-illustration-67d2d170.webp",
+      "illustration": true
+    },
+    "#/category/D16": {
+      "src": "assets/product-photos/baseus-100w-gan-laptop-1536afcb.webp",
+      "model": "Baseus PicoGo Pro AH22 Digital Display 3-Port Fast Charger 100W",
+      "example": true
+    },
+    "#/category/D17": {
+      "src": "assets/product-photos/ugreen-car-charger-67e0c831.webp",
+      "model": "UGREEN 150W USB C Car Charger",
+      "example": true
+    },
+    "#/category/D10": {
+      "src": "assets/product-photos/sony-wh-1000xm5-5e560936.webp",
+      "model": "Sony WH-1000XM5"
     }
   }
 };
