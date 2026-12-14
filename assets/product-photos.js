@@ -116,20 +116,56 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/fifine-k658-0f62c38d.webp",
     "variant": "USB"
   },
+  "Fifine K690": {
+    "src": "assets/product-photos/fifine-k690-7e29a448.webp",
+    "variant": "USB"
+  },
   "Fifine Tank3": {
     "src": "assets/product-photos/fifine-tank3-aadd7a62.webp",
     "variant": "USB+XLR hybrid"
+  },
+  "Godox AD400 Pro": {
+    "src": "assets/product-photos/godox-ad400-pro-38352122.webp",
+    "variant": "Strobe/flash"
   },
   "Godox AD600BM": {
     "src": "assets/product-photos/godox-ad600bm-eda5f34c.webp",
     "variant": "Strobe/flash"
   },
+  "Godox LC500R RGB stick": {
+    "src": "assets/product-photos/godox-lc500r-rgb-stick-47b58272.webp",
+    "variant": "Tube/wand"
+  },
+  "Godox MG1200Bi": {
+    "src": "assets/product-photos/godox-mg1200bi-9c828da3.webp",
+    "variant": "COB monolight"
+  },
   "Godox SK300II": {
     "src": "assets/product-photos/godox-sk300ii-9c3dbecc.webp",
     "variant": "Strobe/flash"
   },
+  "Godox SK400II": {
+    "src": "assets/product-photos/godox-sk400ii-115fb493.webp",
+    "variant": "Strobe/flash"
+  },
+  "Godox SL100D": {
+    "src": "assets/product-photos/godox-sl100d-3c01ecc8.webp",
+    "variant": "Daylight 5600K"
+  },
+  "Godox SL200II": {
+    "src": "assets/product-photos/godox-sl200ii-e20777c9.webp",
+    "variant": "Daylight 5600K"
+  },
+  "Godox SL60II D": {
+    "src": "assets/product-photos/godox-sl60ii-d-4668c77b.webp",
+    "variant": "Daylight 5600K"
+  },
   "Godox SL60W": {
     "src": "assets/product-photos/godox-sl60w-c41dd66c.webp",
+    "variant": "Daylight 5600K"
+  },
+  "Godox VL150": {
+    "src": "assets/product-photos/godox-vl150-6a789b8e.webp",
     "variant": "Daylight 5600K"
   },
   "JBL Live Pro 2": {
@@ -164,12 +200,20 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/maono-pd200x-5eba18af.webp",
     "variant": "USB+XLR hybrid"
   },
+  "Maono PD400X": {
+    "src": "assets/product-photos/maono-pd400x-9aeb8b1f.webp",
+    "variant": "USB+XLR hybrid"
+  },
   "Nanlite 500B II": {
     "src": "assets/product-photos/nanlite-500b-ii-30e3af79.webp",
     "variant": "COB monolight"
   },
   "Nanlite FS-60B": {
     "src": "assets/product-photos/nanlite-fs-60b-9511de38.webp",
+    "variant": "COB monolight"
+  },
+  "Nanlite Forza 60B": {
+    "src": "assets/product-photos/nanlite-forza-60b-dad7cf46.webp",
     "variant": "COB monolight"
   },
   "Oraimo BoomPop Pro ANC": {
@@ -398,6 +442,286 @@ const EXAMPLE_PHOTOS = {
     },
     "t34": {
       "src": "assets/product-photos/headphones-illustration-2e8f3e9e.webp",
+      "illustration": true
+    },
+    "t03": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true
+    },
+    "t04": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true
+    },
+    "t05": {
+      "src": "assets/product-photos/wireless-mouse-illustration-e9efdd69.webp",
+      "illustration": true
+    },
+    "t06": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true
+    },
+    "t07": {
+      "src": "assets/product-photos/webcam-illustration-32f6d2a6.webp",
+      "illustration": true
+    },
+    "t08": {
+      "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+      "illustration": true
+    },
+    "t09": {
+      "src": "assets/product-photos/memory-card-illustration-f7161335.webp",
+      "illustration": true
+    },
+    "t10": {
+      "src": "assets/product-photos/usb-flash-drive-illustration-77a8dbcc.webp",
+      "illustration": true
+    },
+    "t11": {
+      "src": "assets/product-photos/usb-condenser-microphone-illustration-3e300526.webp",
+      "illustration": true
+    },
+    "t12": {
+      "src": "assets/product-photos/audio-interface-illustration-ea4b8393.webp",
+      "illustration": true
+    },
+    "t13": {
+      "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+      "illustration": true
+    },
+    "t14": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true
+    },
+    "t16": {
+      "src": "assets/product-photos/extension-board-illustration-2896969e.webp",
+      "illustration": true
+    },
+    "t27": {
+      "src": "assets/product-photos/camera-lens-illustration-699c7405.webp",
+      "illustration": true
+    },
+    "t28": {
+      "src": "assets/product-photos/tripod-illustration-b1cda44b.webp",
+      "illustration": true
+    },
+    "t29": {
+      "src": "assets/product-photos/ring-light-illustration-dd2b7b22.webp",
+      "illustration": true
+    },
+    "t30": {
+      "src": "assets/product-photos/softbox-light-illustration-21d478bd.webp",
+      "illustration": true
+    },
+    "t31": {
+      "src": "assets/product-photos/light-stand-illustration-cd17fc46.webp",
+      "illustration": true
+    },
+    "t32": {
+      "src": "assets/product-photos/wireless-earbuds-illustration-ca13a049.webp",
+      "illustration": true
+    },
+    "t33": {
+      "src": "assets/product-photos/bluetooth-speaker-illustration-e5b64a87.webp",
+      "illustration": true
+    },
+    "t36": {
+      "src": "assets/product-photos/game-controller-illustration-dbe60734.webp",
+      "illustration": true
+    },
+    "t37": {
+      "src": "assets/product-photos/capture-card-illustration-f04c04d6.webp",
+      "illustration": true
+    },
+    "t51": {
+      "src": "assets/product-photos/car-charger-illustration-9d836b65.webp",
+      "illustration": true
+    },
+    "t52": {
+      "src": "assets/product-photos/car-mount-illustration-c38d9900.webp",
+      "illustration": true
+    },
+    "t53": {
+      "src": "assets/product-photos/screwdriver-kit-illustration-67d2d170.webp",
+      "illustration": true
+    },
+    "t54": {
+      "src": "assets/product-photos/soldering-iron-illustration-53a07973.webp",
+      "illustration": true
+    },
+    "t55": {
+      "src": "assets/product-photos/multimeter-illustration-ce40dfb5.webp",
+      "illustration": true
+    },
+    "t62": {
+      "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+      "illustration": true
+    },
+    "t63": {
+      "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+      "illustration": true
+    },
+    "t64": {
+      "src": "assets/product-photos/tripod-light-stand-illustration-70769ddd.webp",
+      "illustration": true
+    },
+    "t65": {
+      "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+      "illustration": true
+    },
+    "t66": {
+      "src": "assets/product-photos/boom-arm-mic-stand-illustration-7d0a26e2.webp",
+      "illustration": true
+    },
+    "t67": {
+      "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+      "illustration": true
+    },
+    "t68": {
+      "src": "assets/product-photos/studio-headphones-illustration-96b5533a.webp",
+      "illustration": true
+    },
+    "t73": {
+      "src": "assets/product-photos/studio-light-package-combo-set-illustration-40553459.webp",
+      "illustration": true
+    },
+    "t74": {
+      "src": "assets/product-photos/ring-light-video-rig-rechargeable-illustration-d58bf38a.webp",
+      "illustration": true
+    },
+    "t75": {
+      "src": "assets/product-photos/mini-clip-on-led-video-light-illustration-12b690db.webp",
+      "illustration": true
+    },
+    "t86": {
+      "src": "assets/product-photos/ai-face-tracking-selfie-stick-tripod-illustration-3f698aa7.webp",
+      "illustration": true
+    },
+    "t87": {
+      "src": "assets/product-photos/chest-mount-harness-for-phone-and-action-camera-illustration-6ff6941f.webp",
+      "illustration": true
+    },
+    "t88": {
+      "src": "assets/product-photos/neck-holder-mount-for-phone-illustration-0ff9274a.webp",
+      "illustration": true
+    },
+    "t91": {
+      "src": "assets/product-photos/heavy-duty-aluminium-tripod-stand-5ft-illustration-725a68cb.webp",
+      "illustration": true
+    },
+    "t92": {
+      "src": "assets/product-photos/all-in-one-vlogging-kit-tripod-mic-led-light-and-holder-illustration-15cc3956.webp",
+      "illustration": true
+    },
+    "t93": {
+      "src": "assets/product-photos/gimbal-stabilizer-for-phone-illustration-3bdef768.webp",
+      "illustration": true
+    },
+    "t94": {
+      "src": "assets/product-photos/rotary-phone-clip-holder-for-tripod-illustration-14bc01d7.webp",
+      "illustration": true
+    },
+    "t95": {
+      "src": "assets/product-photos/alloy-foldable-phone-and-tablet-stand-360-rotating-illustration-81c814a7.webp",
+      "illustration": true
+    },
+    "t96": {
+      "src": "assets/product-photos/flexible-silicone-bendable-phone-stand-illustration-f224d41f.webp",
+      "illustration": true
+    },
+    "t98": {
+      "src": "assets/product-photos/20w-pd-fast-charger-with-cable-combo-illustration-a2fed0bd.webp",
+      "illustration": true
+    },
+    "t99": {
+      "src": "assets/product-photos/dual-usb-wall-charger-illustration-6f2c1f1b.webp",
+      "illustration": true
+    },
+    "t100": {
+      "src": "assets/product-photos/usb-c-to-lightning-fast-charging-cable-illustration-8f6be662.webp",
+      "illustration": true
+    },
+    "t102": {
+      "src": "assets/product-photos/wired-handsfree-earphones-with-mic-3-5mm-illustration-50f17757.webp",
+      "illustration": true
+    },
+    "t105": {
+      "src": "assets/product-photos/universal-travel-adapter-with-pd-fast-charging-illustration-bed0edf9.webp",
+      "illustration": true
+    },
+    "t106": {
+      "src": "assets/product-photos/multi-socket-extension-strip-with-usb-and-type-c-illustration-7753c5ea.webp",
+      "illustration": true
+    },
+    "t107": {
+      "src": "assets/product-photos/portable-travel-power-strip-illustration-aea58dd4.webp",
+      "illustration": true
+    },
+    "t108": {
+      "src": "assets/product-photos/pc-and-printer-power-cable-3-pin-illustration-92930d78.webp",
+      "illustration": true
+    },
+    "t111": {
+      "src": "assets/product-photos/displayport-cable-4k-illustration-3984584f.webp",
+      "illustration": true
+    },
+    "t112": {
+      "src": "assets/product-photos/mini-displayport-to-hdmi-vga-adapter-illustration-d0505ad5.webp",
+      "illustration": true
+    },
+    "t113": {
+      "src": "assets/product-photos/usb-3-0-extension-cable-illustration-5f8b1928.webp",
+      "illustration": true
+    },
+    "t114": {
+      "src": "assets/product-photos/usb-lan-gigabit-adapter-hub-illustration-805cbad6.webp",
+      "illustration": true
+    },
+    "t115": {
+      "src": "assets/product-photos/3-5mm-aux-audio-cable-illustration-576472bc.webp",
+      "illustration": true
+    },
+    "t116": {
+      "src": "assets/product-photos/headset-splitter-cable-mic-and-headphone-illustration-232cef6a.webp",
+      "illustration": true
+    },
+    "t117": {
+      "src": "assets/product-photos/wireless-keyboard-and-mouse-combo-illustration-90d998aa.webp",
+      "illustration": true
+    },
+    "t118": {
+      "src": "assets/product-photos/wireless-optical-mouse-illustration-f3d40bf7.webp",
+      "illustration": true
+    },
+    "t119": {
+      "src": "assets/product-photos/wired-gaming-mouse-with-rgb-illustration-9235e91b.webp",
+      "illustration": true
+    },
+    "t121": {
+      "src": "assets/product-photos/sata-power-splitter-cable-for-hdd-and-ssd-illustration-6d72e0c1.webp",
+      "illustration": true
+    },
+    "t122": {
+      "src": "assets/product-photos/12v-dc-power-adapter-for-router-and-cctv-illustration-8e794161.webp",
+      "illustration": true
+    },
+    "t123": {
+      "src": "assets/product-photos/mini-ups-for-wifi-router-illustration-ec0c4851.webp",
+      "illustration": true
+    },
+    "t124": {
+      "src": "assets/product-photos/voltage-protector-socket-with-digital-display-illustration-2d015ec4.webp",
+      "illustration": true
+    },
+    "t125": {
+      "src": "assets/product-photos/heat-shrink-tube-assorted-kit-illustration-23e984ed.webp",
+      "illustration": true
+    },
+    "t126": {
+      "src": "assets/product-photos/smartwatch-strap-case-and-magnetic-charger-set-illustration-9dedba9d.webp",
+      "illustration": true
+    },
+    "t128": {
+      "src": "assets/product-photos/portable-bluetooth-speaker-with-mic-illustration-4c16be98.webp",
       "illustration": true
     }
   },
