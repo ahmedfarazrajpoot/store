@@ -200,6 +200,10 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/jbl-tune-770nc-01c5bc41.webp",
     "variant": "Over-ear Bluetooth"
   },
+  "Maono AU-A03": {
+    "src": "assets/product-photos/maono-au-a03-4e7e22a2.webp",
+    "variant": "Boom arm kit"
+  },
   "Maono DM30": {
     "src": "assets/product-photos/maono-dm30-7f617f2d.webp",
     "variant": "RGB gaming"
@@ -214,6 +218,10 @@ const PRODUCT_PHOTOS = {
   },
   "Maono PD100X": {
     "src": "assets/product-photos/maono-pd100x-ede08ef3.webp",
+    "variant": "USB+XLR hybrid"
+  },
+  "Maono PD200W": {
+    "src": "assets/product-photos/maono-pd200w-c1f951a5.webp",
     "variant": "USB+XLR hybrid"
   },
   "Maono PD200X": {
@@ -1100,6 +1108,18 @@ const EXAMPLE_PHOTOS = {
       "TWS earbuds": {
         "src": "assets/product-photos/audionic-airbud-550-slide-7ea70644.webp",
         "model": "Audionic Airbud 550 Slide"
+      }
+    },
+    "Rode NT1": {
+      "Condenser": {
+        "src": "assets/product-photos/rode-nt1-c5fc0883.webp",
+        "model": "RØDE NT1 from the NT1 Kit"
+      }
+    },
+    "Rode Wireless ME/Pro": {
+      "Wireless lavalier": {
+        "src": "assets/product-photos/rode-wireless-me-pro-12922257.webp",
+        "model": "RØDE Wireless ME (White)"
       }
     }
   },
