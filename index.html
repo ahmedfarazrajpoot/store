@@ -448,7 +448,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=23e8de092a"></script>
-<script src="assets/product-photos.js?v=cc8664068a65"></script>
+<script src="assets/product-photos.js?v=e3ac3bff3208"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -1471,13 +1471,15 @@ function viewModel(dept,si,bi,seri,mi,params){
   const initImg=firstVar?firstVar.img:modelPhoto;
   const showModelPhoto=initImg===PLACEHOLDER_PHOTO&&modelPhoto!==PLACEHOLDER_PHOTO;
   const example=firstVar?.example;
-  const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable.":"";
+  const coverExample=initImg===PLACEHOLDER_PHOTO&&!showModelPhoto?modelExample(i.name):null;
+  const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable."
+    :coverExample?"Compatible cover example: "+coverExample.model+". Photo for the selected type is unavailable.":"";
   sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantExample:example,variantPrice:initPrice,qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(showModelPhoto?modelPhoto:initImg,caption)
+  +gallery(showModelPhoto?modelPhoto:coverExample?.src||initImg,caption)
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
   +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
   +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
