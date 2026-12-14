@@ -1,0 +1,35 @@
+ORDER: Update ONLY the product images in my store. Do not change anything else.
+
+Files I am giving you:
+1. assets/ folder (369 image files) from store-images-only.zip
+2. IMAGE_MAP.json — this tells you exactly which image belongs to which product
+
+Do this, in this order:
+1. First make a backup copy of my current assets folder (rename it assets-old-backup). Do not delete it.
+2. Put the new assets folder in the store root, next to index.html.
+3. Do NOT rename any image file. Keep every filename exactly as it is.
+4. Open IMAGE_MAP.json and wire each product to the image file listed for that product name. Do not guess the matching from filenames alone — use the map.
+5. exact-* files are real product photos: badge "REAL PHOTO".
+   gen-* files are AI images: badge "AI IMAGE". Never call them real photos.
+   illus-* files are illustrative coming-soon images: badge "ILLUSTRATIVE". Never call them real photos.
+6. sprite-1.jpg to sprite-7.jpg are sprite sheets holding 426 generic type photos.
+   Their position depends on the ORDER in IMAGE_MAP.json under
+   generic_image_pools_in_packing_order. Do not reorder, rename, add or remove
+   entries in that order without rebuilding the sprite sheets, or the generic
+   images will shift onto the wrong products.
+7. Do NOT overwrite my index.html with any other copy, and do not remove my
+   WhatsApp number or price note if they are already in my copy. Images only.
+8. The store sells accessories only (covers, cables, power banks, chargers,
+   headphones, podcast-studio gear). Phone/laptop models are selectors for
+   compatible accessories, not products for sale. Keep the website in English,
+   simple and clean, one-click easy.
+9. After wiring, test the store: home page, categories, one product page,
+   cart and checkout. Check that no image is broken and no image repeats
+   side by side on the home page.
+
+Report back to me in simple Roman Urdu:
+- How many products got their exact image from the map
+- Which products in my store are NOT in the map (list them, do not invent images for them)
+- Which image files in assets/ were not used
+- Confirm the WhatsApp number and price note in my copy are still there
+- Show me the updated store preview
