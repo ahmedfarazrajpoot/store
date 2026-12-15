@@ -475,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=10fb1ce26171"></script>
-<script src="assets/product-photos.js?v=8906e5a5d64f"></script>
+<script src="assets/product-photos.js?v=8265627d3791"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -781,10 +781,22 @@ function modelExample(name,variant){
   if(variant===undefined)return Object.values(photos)[0];
   return Object.hasOwn(photos,variant)?photos[variant]:null;
 }
+function catalogTypeIllustration(info,variant){
+  if(info.seri>=0)return null;
+  const catalog=EXAMPLE_PHOTOS.catalogTypeIllustrations;
+  const image=catalog?.scopes[info.dept+"/"+info.si]?.[variant];
+  return image?catalog.images[image]:null;
+}
+function listingModelExample(info){
+  const example=modelExample(info.name);
+  if(example||hasProductPhoto(entryPhoto(info)))return example;
+  return catalogTypeIllustration(info,info.variant);
+}
 function modelVariantExample(info,variant){
   const example=modelExample(info.name,variant);
-  if(example||info.dept!=="D09"||![1,2].includes(info.si)||hasProductPhoto(entryPhoto(info,variant)))return example;
-  return EXAMPLE_PHOTOS.audioTypeIllustrations?.[variant]||null;
+  if(example||hasProductPhoto(entryPhoto(info,variant)))return example;
+  if(info.dept==="D09"&&[1,2].includes(info.si))return EXAMPLE_PHOTOS.audioTypeIllustrations?.[variant]||null;
+  return catalogTypeIllustration(info,variant);
 }
 function exampleLabel(example){
   if(example.typeIllustration)return "Type illustration: "+example.model+". Ask us to confirm the supplied brand and model.";
@@ -837,7 +849,9 @@ function navigationMedia(href,dept){
   return photo?productImage(photo.src,false,dept)+((photo.illustration||photo.example)?exampleBadge(photo):""):departmentIcon(dept);
 }
 function productTileMedia(href,dept,name,title){
-  const example=modelExample(name);
+  const [,,,si,bi,seri,mi]=href.split("?")[0].split("/");
+  const info=entryInfo({dept,si:+si,bi:+bi,seri:+seri,mi:+mi});
+  const example=listingModelExample({...info,name});
   const src=example?.src||entryPhoto({name});
   const reference=!hasProductPhoto(src)&&href.startsWith("#/model/D09/3/")
     ?EXAMPLE_PHOTOS.navigation?.audioTypes?.[title]:null;
@@ -953,7 +967,7 @@ function searchCatalog(q){
       x.i.sub.toLowerCase().indexOf(phrase)>=0?2:3)}))
     .sort((a,b)=>a.score-b.score||a.ix-b.ix).map(y=>y.x);
 }
-function modelCard(e,quality){const i=entryInfo(e),example=modelExample(i.name),p=priceFor(i.dept,i.sub,i.name,quality||"Mid-range");
+function modelCard(e,quality){const i=entryInfo(e),example=listingModelExample(i),p=priceFor(i.dept,i.sub,i.name,quality||"Mid-range");
   return '<article class="card">'
   +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e,quality)+'" aria-label="View '+esc(i.name)+'">'+productImage(example?.src||entryPhoto(i),false,i.dept)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
@@ -1000,7 +1014,7 @@ function modelWaMessage(i){
 }
 
 /* ---------- Auto-rotating carousels (clockwise loop) ---------- */
-function miniCard(e,tag){const i=entryInfo(e),example=modelExample(i.name),p=priceFor(i.dept,i.sub,i.name,"Mid-range");
+function miniCard(e,tag){const i=entryInfo(e),example=listingModelExample(i),p=priceFor(i.dept,i.sub,i.name,"Mid-range");
   return '<article class="mini-card">'
   +'<button type="button" class="card-img" style="'+grad(i.dept)+'" data-go="'+modelHref(e)+'" aria-label="View '+esc(i.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(example?.src||entryPhoto(i),false,i.dept)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(i.brandShort)+" \u00B7 "+esc(i.series||i.sub)+"</span>"
@@ -1539,7 +1553,7 @@ function viewModel(dept,si,bi,seri,mi,params){
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
     return {v,img,vp,example};
   });
-  const matchingType=varCards.find(card=>e.seri<0&&card.v===i.variant&&card.example);
+  const matchingType=varCards.find(card=>e.seri<0&&card.v===i.variant);
   const verifiedType=varCards.find(card=>hasProductPhoto(card.img)&&!card.example);
   const exampleType=varCards.find(card=>card.example);
   const firstVar=matchingType||verifiedType||exampleType||varCards[0];

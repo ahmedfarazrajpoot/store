@@ -2146,5 +2146,840 @@ const EXAMPLE_PHOTOS = {
       "illustration": true,
       "typeIllustration": true
     }
+  },
+  "catalogTypeIllustrations": {
+    "scopes": {
+      "D02/16": {
+        "USB-C to USB-C (60W/100W/240W)": "t02",
+        "USB-A to USB-C": "usbAtoC",
+        "USB-A to Lightning": "aLightning",
+        "USB-C to Lightning (MFi verify)": "t100",
+        "Micro-USB": "micro",
+        "3-in-1 cable": "threeCable",
+        "Braided nylon": "t101",
+        "Silicone soft": "nightCable"
+      },
+      "D02/17": {
+        "10W": "wall",
+        "18W QC": "wall",
+        "20W PD": "wall",
+        "25W Samsung Super Fast": "wall",
+        "30W": "wall",
+        "33W": "wall",
+        "45W": "wall",
+        "Dual port": "dual",
+        "Triple port": "triple",
+        "65W GaN multi-port": "triple",
+        "100W+ GaN laptop": "triple",
+        "Car charger": "t51",
+        "Wireless charger / MagSafe": "t104",
+        "Charging station": "station"
+      },
+      "D16/0": {
+        "10W": "wall",
+        "18W QC": "wall",
+        "20W PD": "wall",
+        "25W Samsung Super Fast": "wall",
+        "30W": "wall",
+        "33W": "wall",
+        "45W": "wall",
+        "Dual port": "dual",
+        "Triple port": "triple",
+        "65W GaN multi-port": "triple",
+        "100W+ GaN laptop": "triple",
+        "Car charger": "t51",
+        "Wireless charger / MagSafe": "t104",
+        "Charging station": "station"
+      },
+      "D02/18": {
+        "TWS earbuds": "t32",
+        "ENC mic": "t32",
+        "Neckband": "neckband",
+        "Over-ear wired": "t68",
+        "Over-ear Bluetooth": "t34",
+        "ANC": "t34",
+        "Gaming low-latency": "headset",
+        "Wired Type-C": "earC",
+        "Wired 3.5mm": "t102"
+      },
+      "D10/0": {
+        "TWS earbuds": "t32",
+        "ENC mic": "t32",
+        "Neckband": "neckband",
+        "Over-ear wired": "t68",
+        "Over-ear Bluetooth": "t34",
+        "ANC": "t34",
+        "Gaming low-latency": "headset",
+        "Wired Type-C": "earC",
+        "Wired 3.5mm": "t102"
+      },
+      "D02/19": {
+        "5000/10000/20000/30000mAh": "t15",
+        "22.5W": "t15",
+        "45W/65W PD": "t15",
+        "MagSafe magnetic": "magBank",
+        "Built-in cable": "t103"
+      },
+      "D02/20": {
+        "Tempered glass 9H": "t03",
+        "Privacy glass": "privacy",
+        "Ceramic matte": "siliconemat",
+        "Camera lens protector": "lensguard",
+        "Car holder": "t52",
+        "Desk stand": "t97",
+        "MagSafe wallet": "magWallet"
+      },
+      "D10/1": {
+        "Portable Bluetooth": "t33",
+        "Soundbar": "soundbar",
+        "Home theatre": "theatre",
+        "Party speaker": "party"
+      },
+      "D04/0": {
+        "Wired": "keyWired",
+        "Wireless": "t117",
+        "Bluetooth": "t117",
+        "Mechanical": "t04",
+        "Gaming RGB": "t119",
+        "Ergonomic": "ergonomic"
+      },
+      "D04/1": {
+        "22/24/27/32 inch": "monitor",
+        "FHD/QHD/4K": "monitor",
+        "60/100/144/165Hz": "monitor",
+        "USB-C dock": "hub",
+        "Webcam 720p/1080p/4K": "t127"
+      },
+      "D06/0": {
+        "NVMe Gen3/Gen4": "t08",
+        "SATA SSD": "sata",
+        "HDD 1TB-8TB": "hdd",
+        "microSD 64/128/256/512GB": "minisd",
+        "USB 3.0/3.2/Type-C": "usbdriveC"
+      },
+      "D07/0": {
+        "Camera lens": "t27",
+        "Tripod": "t28",
+        "Camera bag": "cameraBag",
+        "Filter": "lensfilter",
+        "Battery & charger": "cameraBattery",
+        "Memory card": "t09"
+      },
+      "D08/1": {
+        "Light stand": "t31",
+        "C-stand": "cstand",
+        "Backdrop cloth/paper": "t62",
+        "Reflector 5-in-1": "reflector",
+        "Umbrella": "umbrella",
+        "Grid": "grid",
+        "Gel kit": "gel"
+      },
+      "D08/2": {
+        "Green screen cloth": "greencloth",
+        "Chroma green paper roll": "t62",
+        "Blue chroma paper": "bluepaper",
+        "White backdrop paper": "whitepaper",
+        "Black backdrop cloth": "blackcloth",
+        "Grey backdrop cloth": "graycloth",
+        "Backdrop stand kit": "backstand",
+        "Green screen with stand": "screenstand"
+      },
+      "D08/3": {
+        "Softbox": "t63",
+        "Octabox softbox": "octa",
+        "Strip softbox": "softboxStrip",
+        "Lantern softbox": "lantern",
+        "Beauty dish": "beauty",
+        "Reflector 5-in-1": "reflector",
+        "Umbrella softbox": "umbrellabox",
+        "Grid": "grid",
+        "Gel kit": "gel"
+      },
+      "D08/4": {
+        "Light stand": "t31",
+        "C-stand": "cstand",
+        "Camera tripod": "t28",
+        "Phone tripod stand": "t85",
+        "Boom stand": "floorBoom",
+        "Table tripod": "t89",
+        "Backdrop stand": "backstand",
+        "Ring light stand": "t90"
+      },
+      "D09/3": {
+        "Studio headphones": "t68",
+        "XLR cable": "t67",
+        "USB microphone cable": "micUSB",
+        "Headphone splitter": "splitter",
+        "Audio adapter": "jack",
+        "3.5mm audio cable": "t115"
+      },
+      "D11/0": {
+        "Controller wired/wireless": "t36",
+        "Gaming headset": "headset",
+        "Capture card": "t37",
+        "Stream deck": "streamkeys",
+        "Gaming chair": "gchair",
+        "Controller charging dock": "controllerDock"
+      },
+      "D12/0": {
+        "Watch straps": "watchStrap",
+        "Watch case/cover": "watchCase",
+        "Screen protector": "watchGlass",
+        "Charging cable/dock": "watchDock",
+        "Band loops": "watchLoop"
+      },
+      "D16/1": {
+        "UPS VA ratings": "ups",
+        "Inverter": "inverter",
+        "Solar panel": "solar",
+        "Battery - verify specs/warranty": "battery"
+      },
+      "D17/0": {
+        "Car charger": "t51",
+        "Phone holder": "t52",
+        "FM transmitter": "carfm",
+        "Vacuum": "carvac",
+        "Inflator": "inflator"
+      },
+      "D18/0": {
+        "Screwdriver set": "t53",
+        "Soldering station": "solderStation",
+        "Heat gun": "heatgun",
+        "Multimeter": "t55",
+        "Opening tools": "opening"
+      }
+    },
+    "images": {
+      "t02": {
+        "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+        "model": "USB-C to USB-C charging cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "usbAtoC": {
+        "src": "assets/product-photos/catalog-type-usbatoc-07de7fa3.webp",
+        "model": "USB-A to USB-C cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "aLightning": {
+        "src": "assets/product-photos/catalog-type-alightning-452ddbc6.webp",
+        "model": "USB-A to Lightning cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t100": {
+        "src": "assets/product-photos/usb-c-to-lightning-fast-charging-cable-illustration-8f6be662.webp",
+        "model": "USB-C to Lightning cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "micro": {
+        "src": "assets/product-photos/catalog-type-micro-5df0788a.webp",
+        "model": "Micro-USB cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "threeCable": {
+        "src": "assets/product-photos/catalog-type-threecable-96ab1530.webp",
+        "model": "Three-in-one charging cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t101": {
+        "src": "assets/product-photos/60w-usb-c-to-usb-c-braided-fast-cable-illustration-0d6c3edf.webp",
+        "model": "Braided charging cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "nightCable": {
+        "src": "assets/product-photos/catalog-type-nightcable-ef8047ed.webp",
+        "model": "Silicone charging cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "wall": {
+        "src": "assets/product-photos/catalog-type-wall-fb788953.webp",
+        "model": "Single-port wall charger",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "dual": {
+        "src": "assets/product-photos/catalog-type-dual-e70ab331.webp",
+        "model": "Dual-port wall charger",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "triple": {
+        "src": "assets/product-photos/catalog-type-triple-3f847ec3.webp",
+        "model": "Triple-port wall charger",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t51": {
+        "src": "assets/product-photos/car-charger-illustration-9d836b65.webp",
+        "model": "Vehicle charger",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t104": {
+        "src": "assets/product-photos/magnetic-charging-pad-illustration-a4bfa148.webp",
+        "model": "Magnetic wireless charging puck",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "station": {
+        "src": "assets/product-photos/catalog-type-station-63efaab6.webp",
+        "model": "Desktop charging station",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t32": {
+        "src": "assets/product-photos/wireless-earbuds-illustration-ca13a049.webp",
+        "model": "Wireless earbuds",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "neckband": {
+        "src": "assets/product-photos/catalog-type-neckband-b510fe47.webp",
+        "model": "Bluetooth neckband earphones",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t68": {
+        "src": "assets/product-photos/studio-headphones-illustration-96b5533a.webp",
+        "model": "Wired over-ear headphones",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t34": {
+        "src": "assets/product-photos/headphones-illustration-2e8f3e9e.webp",
+        "model": "Over-ear headphones",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "headset": {
+        "src": "assets/product-photos/catalog-type-headset-b7cf9d60.webp",
+        "model": "Gaming headset",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "earC": {
+        "src": "assets/product-photos/catalog-type-earc-ed4f0915.webp",
+        "model": "USB-C wired earphones",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t102": {
+        "src": "assets/product-photos/wired-handsfree-earphones-with-mic-3-5mm-illustration-50f17757.webp",
+        "model": "3.5 mm wired earphones",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t15": {
+        "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+        "model": "USB power bank",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "magBank": {
+        "src": "assets/product-photos/catalog-type-magbank-6194b708.webp",
+        "model": "Magnetic power bank",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t103": {
+        "src": "assets/product-photos/power-bank-with-built-in-cables-and-digital-display-illustration-c5924ce2.webp",
+        "model": "Power bank with built-in cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t03": {
+        "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+        "model": "Tempered-glass screen protector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "privacy": {
+        "src": "assets/product-photos/catalog-type-privacy-c0f795f5.webp",
+        "model": "Darkened privacy screen protector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "siliconemat": {
+        "src": "assets/product-photos/catalog-type-siliconemat-909d71dc.webp",
+        "model": "Matte screen protector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "lensguard": {
+        "src": "assets/product-photos/catalog-type-lensguard-119838a8.webp",
+        "model": "Phone camera lens protectors",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t52": {
+        "src": "assets/product-photos/car-mount-illustration-c38d9900.webp",
+        "model": "Dashboard phone holder",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t97": {
+        "src": "assets/product-photos/folding-metal-desktop-phone-stand-illustration-2943fc85.webp",
+        "model": "Folding desk phone stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "magWallet": {
+        "src": "assets/product-photos/catalog-type-magwallet-a75ae15c.webp",
+        "model": "Magnetic phone wallet",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t33": {
+        "src": "assets/product-photos/bluetooth-speaker-illustration-e5b64a87.webp",
+        "model": "Portable Bluetooth speaker",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "soundbar": {
+        "src": "assets/product-photos/catalog-type-soundbar-88f7deb9.webp",
+        "model": "Soundbar speaker",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "theatre": {
+        "src": "assets/product-photos/catalog-type-theatre-7c024552.webp",
+        "model": "Home theatre speaker set",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "party": {
+        "src": "assets/product-photos/catalog-type-party-3c2dddfd.webp",
+        "model": "Party speaker",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "keyWired": {
+        "src": "assets/product-photos/catalog-type-keywired-875ab61e.webp",
+        "model": "Wired keyboard",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t117": {
+        "src": "assets/product-photos/wireless-keyboard-and-mouse-combo-illustration-90d998aa.webp",
+        "model": "Wireless keyboard and mouse",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t04": {
+        "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+        "model": "Mechanical keyboard",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t119": {
+        "src": "assets/product-photos/wired-gaming-mouse-with-rgb-illustration-9235e91b.webp",
+        "model": "RGB gaming mouse",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "ergonomic": {
+        "src": "assets/product-photos/catalog-type-ergonomic-2ddb12d1.webp",
+        "model": "Ergonomic mouse",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "monitor": {
+        "src": "assets/product-photos/catalog-type-monitor-80234941.webp",
+        "model": "Desktop monitor",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "hub": {
+        "src": "assets/product-photos/catalog-type-hub-df81b3d9.webp",
+        "model": "USB-C docking station",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t127": {
+        "src": "assets/product-photos/1080p-webcam-with-built-in-microphone-illustration-cdcb9a31.webp",
+        "model": "Webcam",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t08": {
+        "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+        "model": "NVMe solid-state drive",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "sata": {
+        "src": "assets/product-photos/catalog-type-sata-d911110d.webp",
+        "model": "SATA solid-state drive",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "hdd": {
+        "src": "assets/product-photos/catalog-type-hdd-bd989943.webp",
+        "model": "Internal hard drive",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "minisd": {
+        "src": "assets/product-photos/catalog-type-minisd-f1c25683.webp",
+        "model": "microSD memory card",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "usbdriveC": {
+        "src": "assets/product-photos/catalog-type-usbdrivec-873f1120.webp",
+        "model": "USB flash drive",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t27": {
+        "src": "assets/product-photos/camera-lens-illustration-699c7405.webp",
+        "model": "Camera lens",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t28": {
+        "src": "assets/product-photos/tripod-illustration-b1cda44b.webp",
+        "model": "Camera tripod",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "cameraBag": {
+        "src": "assets/product-photos/catalog-type-camerabag-2e566c4e.webp",
+        "model": "Camera shoulder bag",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "lensfilter": {
+        "src": "assets/product-photos/catalog-type-lensfilter-0656626a.webp",
+        "model": "Circular camera lens filter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "cameraBattery": {
+        "src": "assets/product-photos/catalog-type-camerabattery-ad94194e.webp",
+        "model": "Camera battery and charger",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t09": {
+        "src": "assets/product-photos/memory-card-illustration-f7161335.webp",
+        "model": "SD memory card",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t31": {
+        "src": "assets/product-photos/light-stand-illustration-cd17fc46.webp",
+        "model": "Photography light stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "cstand": {
+        "src": "assets/product-photos/catalog-type-cstand-bc05f53e.webp",
+        "model": "Photography C-stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t62": {
+        "src": "assets/product-photos/green-screen-chroma-paper-illustration-4efd8d7d.webp",
+        "model": "Studio backdrop paper roll",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "reflector": {
+        "src": "assets/product-photos/catalog-type-reflector-1d325ab3.webp",
+        "model": "Collapsible photo reflector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "umbrella": {
+        "src": "assets/product-photos/catalog-type-umbrella-7d83d74e.webp",
+        "model": "Photography umbrella",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "grid": {
+        "src": "assets/product-photos/catalog-type-grid-066600f5.webp",
+        "model": "Softbox grid",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "gel": {
+        "src": "assets/product-photos/catalog-type-gel-f9b643a1.webp",
+        "model": "Lighting gel sheets",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "greencloth": {
+        "src": "assets/product-photos/catalog-type-greencloth-8a160852.webp",
+        "model": "Green-screen backdrop fabric",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "bluepaper": {
+        "src": "assets/product-photos/catalog-type-bluepaper-f6dbc854.webp",
+        "model": "Chroma-blue paper roll",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "whitepaper": {
+        "src": "assets/product-photos/catalog-type-whitepaper-f5967362.webp",
+        "model": "White backdrop paper roll",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "blackcloth": {
+        "src": "assets/product-photos/catalog-type-blackcloth-a3cb2279.webp",
+        "model": "Black fabric backdrop",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "graycloth": {
+        "src": "assets/product-photos/catalog-type-graycloth-9b54030f.webp",
+        "model": "Grey fabric backdrop",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "backstand": {
+        "src": "assets/product-photos/catalog-type-backstand-78904bca.webp",
+        "model": "Backdrop support stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "screenstand": {
+        "src": "assets/product-photos/catalog-type-screenstand-f1455de4.webp",
+        "model": "Green screen and support stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t63": {
+        "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+        "model": "Softbox modifier",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "octa": {
+        "src": "assets/product-photos/catalog-type-octa-1c3d6d4f.webp",
+        "model": "Octagonal softbox",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "softboxStrip": {
+        "src": "assets/product-photos/catalog-type-softboxstrip-bec6e800.webp",
+        "model": "Strip softbox",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "lantern": {
+        "src": "assets/product-photos/catalog-type-lantern-8ff2d550.webp",
+        "model": "Lantern softbox",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "beauty": {
+        "src": "assets/product-photos/catalog-type-beauty-27396278.webp",
+        "model": "Beauty dish reflector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "umbrellabox": {
+        "src": "assets/product-photos/catalog-type-umbrellabox-7050e977.webp",
+        "model": "Umbrella softbox",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t85": {
+        "src": "assets/product-photos/selfie-stick-tripod-with-led-fill-light-and-remote-illustration-88d36cb7.webp",
+        "model": "Phone tripod stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "floorBoom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Mic stand with boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t89": {
+        "src": "assets/product-photos/mini-tripod-with-detachable-phone-holder-illustration-95ce35fa.webp",
+        "model": "Mini tabletop tripod",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t90": {
+        "src": "assets/product-photos/7ft-adjustable-stand-for-ring-light-and-fill-light-illustration-e599a13e.webp",
+        "model": "Ring light stand",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t67": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR microphone cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "micUSB": {
+        "src": "assets/product-photos/catalog-type-micusb-807816fa.webp",
+        "model": "USB microphone cable example",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "splitter": {
+        "src": "assets/product-photos/catalog-type-splitter-66fc54f3.webp",
+        "model": "Stereo headphone splitter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "jack": {
+        "src": "assets/product-photos/catalog-type-jack-45dcf6de.webp",
+        "model": "Headphone jack adapter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t115": {
+        "src": "assets/product-photos/3-5mm-aux-audio-cable-illustration-576472bc.webp",
+        "model": "3.5 mm auxiliary audio cable",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t36": {
+        "src": "assets/product-photos/game-controller-illustration-dbe60734.webp",
+        "model": "Game controller",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t37": {
+        "src": "assets/product-photos/capture-card-illustration-f04c04d6.webp",
+        "model": "USB video capture card",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "streamkeys": {
+        "src": "assets/product-photos/catalog-type-streamkeys-18a9839c.webp",
+        "model": "Streaming control pad",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "gchair": {
+        "src": "assets/product-photos/catalog-type-gchair-c26e5a7e.webp",
+        "model": "Gaming chair",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "controllerDock": {
+        "src": "assets/product-photos/catalog-type-controllerdock-16591d18.webp",
+        "model": "Game controller charging dock",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "watchStrap": {
+        "src": "assets/product-photos/catalog-type-watchstrap-3aaca671.webp",
+        "model": "Smartwatch strap",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "watchCase": {
+        "src": "assets/product-photos/catalog-type-watchcase-92a4603a.webp",
+        "model": "Smartwatch bumper case",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "watchGlass": {
+        "src": "assets/product-photos/catalog-type-watchglass-53370909.webp",
+        "model": "Smartwatch screen protector",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "watchDock": {
+        "src": "assets/product-photos/catalog-type-watchdock-28592a55.webp",
+        "model": "Smartwatch charging puck",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "watchLoop": {
+        "src": "assets/product-photos/catalog-type-watchloop-a1ace120.webp",
+        "model": "Watch strap keeper loops",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "ups": {
+        "src": "assets/product-photos/catalog-type-ups-6fc2e094.webp",
+        "model": "UPS battery backup",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "inverter": {
+        "src": "assets/product-photos/catalog-type-inverter-6357c128.webp",
+        "model": "Power inverter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "solar": {
+        "src": "assets/product-photos/catalog-type-solar-65494211.webp",
+        "model": "Photovoltaic solar panel",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "battery": {
+        "src": "assets/product-photos/catalog-type-battery-f3b233a3.webp",
+        "model": "Backup power battery",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "carfm": {
+        "src": "assets/product-photos/catalog-type-carfm-222e2c8d.webp",
+        "model": "Car FM transmitter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "carvac": {
+        "src": "assets/product-photos/catalog-type-carvac-845bf95f.webp",
+        "model": "Handheld car vacuum",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "inflator": {
+        "src": "assets/product-photos/catalog-type-inflator-38105a7b.webp",
+        "model": "Car tire inflator",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t53": {
+        "src": "assets/product-photos/screwdriver-kit-illustration-67d2d170.webp",
+        "model": "Precision screwdriver set",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "solderStation": {
+        "src": "assets/product-photos/catalog-type-solderstation-35d2176c.webp",
+        "model": "Soldering station",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "heatgun": {
+        "src": "assets/product-photos/catalog-type-heatgun-89b7ce39.webp",
+        "model": "Electric heat gun",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "t55": {
+        "src": "assets/product-photos/multimeter-illustration-ce40dfb5.webp",
+        "model": "Digital multimeter",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "opening": {
+        "src": "assets/product-photos/catalog-type-opening-ff22882c.webp",
+        "model": "Electronics opening tools",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    }
   }
 };
