@@ -79,8 +79,8 @@ const PK_REFERENCE = {
       "src": "assets/product-photos/pk-ref-laptop-1-1-2-9a7f2e3acb.webp"
     },
     "#/device-model/D03/0/1/2/0": {
-      "label": "Dell XPS 13 DX13260",
-      "details": "Dell XPS 13 DX13260 - Intel Core 5 320 6-Core (Series 3) Processor 8-GB 512-GB SSD Intel Graphics 13.4\" 2.5K 1600p Touch Display Backlit KB W11 TPM (Sky, NEW)",
+      "label": "Dell XPS 13 DX13620",
+      "details": "Dell XPS 13 DX13620 - Intel Core 5 320 6-Core (Series 3) Processor 8-GB 512-GB SSD Intel Graphics 13.4\" 2.5K 1600p Touch Display Backlit KB W11 TPM (Sky, NEW)",
       "price": 215000,
       "url": "https://www.paklap.pk/dell-xps-13-dx13620-core-5-touch-laptop-pakistan.html",
       "imageSource": "https://www.paklap.pk/media/catalog/product/cache/e69c5bc88462f32861d6382fc6f0b081/d/e/dell_xps_13_dx13620_2026.jpg",
@@ -220,10 +220,13 @@ const PK_REFERENCE = {
       "src": "assets/product-photos/pk-ref-laptop-3-0-1-84bce9208e.webp"
     },
     "#/device-model/D03/0/3/0/2": {
-      "label": "Apple MacBook Air M3",
-      "url": "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+      "label": "Apple MacBook Air M3 13-inch (MC8K4)",
+      "url": "https://www.shophive.com/apple-macbook-air-2024-m3-13-6-16gb-256gb-ssd-midnight-mc8k4/",
       "src": "assets/product-photos/laptop-nav-mac-889923bd.webp",
-      "imageSource": "https://www.apple.com/newsroom/images/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/article/Apple-MacBook-Air-2-up-front-240304_big.jpg.medium_2x.jpg"
+      "imageSource": "https://www.apple.com/newsroom/images/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/article/Apple-MacBook-Air-2-up-front-240304_big.jpg.medium_2x.jpg",
+      "details": "Apple MacBook Air M3 13-inch (MC8K4) · M3, 16GB unified memory, 256GB SSD, 13.6-inch Liquid Retina display, Midnight",
+      "price": 294999,
+      "status": "OutOfStock"
     },
     "#/device-model/D03/0/3/1/0": {
       "label": "Apple MacBook Pro 14″ M1 Pro MKGQ3 2021 16GB RAM 512GB SSD Liquid Retina XDR",
@@ -758,8 +761,12 @@ const PK_REFERENCE = {
     },
     "#/device-model/D03/0/1/2/1": {
       "label": "Dell XPS 14 9440",
-      "details": "Intel Core Ultra 7 155H · 32 GB RAM · 512 GB PCIe Gen 4 SSD",
-      "url": "https://victorycomputer.pk/product/dell-xps-14-9440-price-in-pakistan"
+      "details": "Core Ultra 7 155H, 32GB RAM, 512GB SSD, 14-inch 3200 × 2000 touchscreen",
+      "url": "https://www.shophive.com/dell-xps-14-9440-intel-core-ultra-7-155h-32gb-512gb-ssd/",
+      "price": 588499,
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-device-model-d03-0-1-2-1-ebc635e33f.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/d/e/dell_xps_14_9440_intel_core_ultra_7_155h_32gb_512gb_ssd_2.jpg"
     },
     "#/device-model/D03/0/1/2/2": {
       "label": "Dell XPS 15 9530",
@@ -770,8 +777,12 @@ const PK_REFERENCE = {
     },
     "#/device-model/D03/0/1/2/3": {
       "label": "Dell XPS 16 9640",
-      "details": "Dell XPS 16 series configuration. Details on the seller page.",
-      "url": "https://satlaptop.com/laptops/brand/dell"
+      "details": "Core Ultra 7 155H, 16GB RAM, 1TB SSD, RTX 4050 6GB, 16.2-inch 1920 × 1200 display",
+      "url": "https://www.shophive.com/dell-xps-16-9640-intel-core-ultra-7-155h-16gb-1tb-ssd/",
+      "price": 590999,
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-device-model-d03-0-1-2-3-a97370c0b6.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/l/a/laptop_85_7.jpg"
     },
     "#/device-model/D03/0/0/2/1": {
       "label": "HP Envy x360 14-fc0023dx",
@@ -839,6 +850,97 @@ const PK_REFERENCE = {
       "price": 4899,
       "url": "https://priceoye.pk/wireless-earbuds/realme/realme-buds-t110",
       "status": "OutOfStock"
+    },
+    "#/device-model/D03/0/0/0/1": {
+      "label": "HP Pavilion 15-eg3002tx",
+      "details": "Core i5-1335U, 8GB RAM, 512GB SSD, GeForce MX550 2GB, 15.6-inch FHD",
+      "url": "https://www.shophive.com/hp-pavilion-15-eg3002tx-i5-1335u-8gb-512gb-ssd/",
+      "price": 269999,
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-device-model-d03-0-0-0-1-1e788b90cf.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/h/p/hp_11_6.jpg"
+    },
+    "#/device-model/D03/0/0/3/1": {
+      "label": "HP Victus 16-s1023dx",
+      "details": "Ryzen 7 8845HS, 16GB RAM, 512GB SSD, RTX 4070 8GB, 16-inch FHD",
+      "url": "https://www.shophive.com/hp-victus-16-s1023dx-amd-ryzen-7-8845hs-16gb-512gb-ssd/",
+      "price": 333999,
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-device-model-d03-0-0-3-1-f36d588a07.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/l/a/laptop_75_5.jpg"
+    },
+    "#/device-model/D03/0/5/0/1": {
+      "label": "Acer Aspire 5 A515-57-74Q9",
+      "details": "Core i7-1255U, 8GB RAM, 512GB SSD, 15.6-inch FHD",
+      "url": "https://www.shophive.com/acer-aspire-5-a515-57-74q9-i7-1255u-8gb-512gb-ssd/",
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-device-model-d03-0-5-0-1-e8011c131f.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/i/m/image-removebg-preview---2022-12-30t151150.481.jpg"
+    },
+    "#/brand/D02/16/1": {
+      "label": "Baseus Crystal Shine USB-C to USB-C 100W (1.2 m)",
+      "details": "20V/5A, up to 480 Mbps, 1.2 m",
+      "url": "https://www.baseus.pk/products/baseus-crystal-shine-series-fast-charging-data-cable-type-c-to-type-c-100w-1-2m-black",
+      "price": 2599
+    },
+    "#/brand/D02/16/4": {
+      "label": "Ronin Strike R-2075 (Grey)",
+      "details": "Braided USB-A to USB-C cable, up to 60W with compatible VOOC devices",
+      "url": "https://ronin.pk/products/strike-r-2075?variant=67718935675193",
+      "price": 1295
+    },
+    "#/brand/D02/16/8": {
+      "label": "Xiaomi 3A USB-A to USB-C Cable (White, 1 m)",
+      "details": "USB 2.0, up to 480 Mbps, 3A, 1 m",
+      "url": "https://mistore.pk/products/xiaomi-3a-usb-a-to-usb-c-cable",
+      "price": 1349,
+      "src": "assets/product-photos/pk-ref-brand-d02-16-8-874d74130b.webp",
+      "imageSource": "https://mistore.pk/cdn/shop/files/Xiaomi3AUSB-AtoUSB-CCable_1m..jpg?v=1756209037&width=720"
+    },
+    "#/brand/D04/0/8": {
+      "label": "Corsair K70 CORE TKL RGB (Black)",
+      "details": "Wired tenkeyless mechanical keyboard, MLX Red v2 linear switches, per-key RGB",
+      "url": "https://www.czone.com.pk/keyboard-corsair-keyboards-corsair-k70-core-tkl-rgb-mechanical-wired-gaming-keyboard-tenkeyless-layout-mlx-red-v2-switches-per-key-rgb-black-pakistan-p.19769.aspx",
+      "price": 25900,
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-brand-d04-0-8-1ef10181e8.webp",
+      "imageSource": "https://static.webx.pk/files/87161/Images/czone.com.pk-6-1540-19769-251125105524-87161-2509183-231225063005.webp"
+    },
+    "#/brand/D04/0/1": {
+      "label": "HP 230 Wireless Mouse and Keyboard Combo (18H24AA#ABA)",
+      "details": "2.4 GHz wireless, full-size keyboard, three-button mouse",
+      "url": "https://www.tejar.pk/hp-230-wireless-mouse-and-keyboard-combo",
+      "status": "OutOfStock",
+      "src": "assets/product-photos/pk-ref-brand-d04-0-1-77970d6fa3.webp",
+      "imageSource": "https://www.tejar.pk/media/catalog/product/cache/3/image/450x298/9df78eab33525d08d6e5fb8d27136e95/h/p/hp_230_wireless_mouse_and_keyboard_combo1_-_tejar.jpg"
+    },
+    "#/brand/D10/0/0": {
+      "label": "Apple AirPods 4 (standard, white)",
+      "details": "Bluetooth 5.3, USB-C charging case, IP54, standard model",
+      "url": "https://priceoye.pk/wireless-earbuds/apple/apple-airpods-4",
+      "price": 33295,
+      "src": "assets/product-photos/pk-ref-brand-d10-0-0-2eccd34284.webp",
+      "imageSource": "https://www.apple.com/newsroom/images/2024/09/apple-introduces-airpods-4/article/Apple-AirPods-4-with-case-240909_big.jpg.large.jpg"
+    },
+    "#/brand/D02/17/9": {
+      "label": "Apple 20W USB-C Power Adapter (3-pin)",
+      "details": "20W USB-C wall adapter, three-pin plug. Charging cable sold separately.",
+      "url": "https://www.shophive.com/apple-20w-usb-c-3-pin-power-adapter/",
+      "price": 7499,
+      "src": "assets/product-photos/pk-ref-brand-d02-17-9-a69ad8559c.webp",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/a/p/apple_20w_usb-c_3_pin_power_adapter_mhjf3.jpg"
+    },
+    "#/brand/D02/17/5": {
+      "label": "Oraimo PowerCube 202 EU Type 20W Charger Kit",
+      "details": "20W, EU plug, USB Power Delivery 3.0 and Quick Charge 3.0.",
+      "url": "https://pk.oraimo.com/collections/power",
+      "price": 1100
+    },
+    "#/brand/D02/16/5": {
+      "label": "Oraimo RobustLine 60W USB-C to USB-C Cable",
+      "details": "USB-C to USB-C, up to 60W.",
+      "url": "https://pk.oraimo.com/collections/cables",
+      "price": 550
     }
   }
 };
