@@ -398,6 +398,17 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
   .banner-hero .banner-photo{grid-column:1;min-height:210px}
   .banner-hero .banner-hero-text{grid-row:2}
 }
+  .ion-product{margin:0;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+  .ion-product h2{font-size:1rem;margin:0}
+  .ion-product p{margin:0;font-size:.86rem;color:var(--muted)}
+  .ion-product .product-media-actions{margin-top:auto;padding-top:6px}
+  .ion-model-specs p{margin:0 0 6px}
+  .market-ref{display:block;margin-top:7px;font-size:.73rem;line-height:1.35;color:var(--muted)}
+  .market-ref strong{display:block;color:var(--ink)}
+  .market-source{overflow-wrap:anywhere}
+  .market-device{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+  .market-device .catalog-photo{width:128px;height:96px;border-radius:10px}
+  @media(max-width:500px){.market-device{align-items:flex-start}.market-device .catalog-photo{width:88px;height:70px}}
 </style>
 <link rel="stylesheet" href="assets/store-studio.css?v=2a3f0985b58e">
 </head>
@@ -476,6 +487,8 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 
 <script src="assets/store-studio.js?v=829edbd5c345"></script>
 <script src="assets/product-photos.js?v=323c49e98fc8"></script>
+<script src="assets/ion-reference.js?v=f99ec146f8f4"></script>
+<script src="assets/pk-reference.js?v=9764aab26cb6"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -858,12 +871,27 @@ function productTileMedia(href,dept,name,title){
   const badge=example?exampleBadge(example):reference?'<span class="example-photo-badge">Type reference</span>':"";
   return productImage(reference||src,false,dept)+badge;
 }
+function marketReference(ref){
+  const rate=ref.price?"PKR "+Number(ref.price).toLocaleString("en-PK"):"PKR rate unavailable";
+  const stock=ref.status==="OutOfStock"?" · Listed out of stock":ref.status==="InStock"?" · Listed in stock":"";
+  return '<span class="market-ref"><strong>'+esc(rate)+'</strong>'+esc(ref.condition?ref.condition+stock:stock.replace(/^ · /,""))+'</span>';
+}
+function marketSource(ref){
+  const domain=new URL(ref.url).hostname.replace(/^www\./,"");
+  return '<div><span class="card-cat">PK market reference · '+esc(PK_REFERENCE.checked)+'</span><strong class="market-source">'+esc(ref.label)+'</strong>'
+    +(ref.details&&ref.details!==ref.label?'<p class="market-source">'+esc(ref.details)+'</p>':"")
+    +marketReference(ref)+'<a class="mini-link" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">View specs and listed price on '+esc(domain)+' ↗</a></div>';
+}
 function imgTile(href,dept,name,title,note,brandName){
   const isProduct=href.startsWith("#/model/");
+  const ref=PK_REFERENCE.items[href];
+  const inMarketReview=/^#\/(?:device-model\/D03\/|brand\/(?:D02\/(?:16|17)|D04\/[01]|D06\/0|D10\/0)\/)/.test(href);
+  const media=ref?.src&&!navigationPhoto(href)?productImage(ref.src,false,dept):navigationMedia(href,dept);
   return '<button type="button" class="img-tile" data-go="'+href+'"'+(brandName?' data-brand-name="'+esc(brandName.toLowerCase())+'"':'')+'>'
   +(isProduct?'<span class="img-tile-img">'+productTileMedia(href,dept,name,title)+'</span>'
-    :'<span class="img-tile-img" style="'+grad(dept)+'">'+navigationMedia(href,dept)+'</span>')
-  +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(note||"")+"</span></span></button>";
+    :'<span class="img-tile-img" style="'+grad(dept)+'">'+media+'</span>')
+  +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(ref?ref.label:note||"")+"</span>"
+  +(ref?marketReference(ref):inMarketReview?'<span class="market-ref">PKR rate pending</span>':"")+"</span></button>";
 }
 function grad(dept){const g=GRAD[dept]||GRAD.D02;return "background:radial-gradient(ellipse 90% 65% at 50% 30%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),linear-gradient(160deg,"+g[0]+" 30%,"+g[1]+")";}
 function waMessage(t,extra){return "Hello! I want to order:\nProduct: "+t.name+"\nCategory: "+deptName(t.dept)+" / "+(t.sub||"")+(extra?"\n"+extra:"")+"\nPrice: TO_BE_VERIFIED. Please confirm price, availability (UNVERIFIED) and delivery. My device model is: ____ (for compatibility check).";}
@@ -1182,6 +1210,7 @@ function viewDeviceModel(dept,si,bi,seri,mi){
   const model=ser?String(ser[1][mi]||"").replace(/\s*\((index-observed|verify)\)\s*/g,""):"";
   if(!b||!model)return viewCategory(dept);
   const brandShort=b[0].split(" / ")[0].replace(/\s*\(.*\)\s*$/,"");
+  const reference=PK_REFERENCE.items["#/device-model/"+[dept,si,bi,seri,mi].join("/")];
   const deviceName=(model.toLowerCase().indexOf(brandShort.toLowerCase())===0?model:brandShort+" "+model);
   const picks=[
     {dept:"D02",si:17,bi:0,seri:-1,mi:7},   /* 65W GaN charger */
@@ -1197,7 +1226,9 @@ function viewDeviceModel(dept,si,bi,seri,mi){
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / Accessories',
     "Accessories for "+esc(deviceName),
     "We do not sell this laptop \u2014 these are accessories for it. Confirm exact compatibility on WhatsApp before you pay. Prices TO_BE_VERIFIED.")
-  +'<div class="wrap"><div class="prod-grid">'+picks.map(e=>modelCard(e)).join("")+"</div>"
+  +'<div class="wrap">'
+  +(reference?'<div class="panel market-device">'+(reference.src?productImage(reference.src,false,dept):"")+marketSource(reference)+'</div>':"")
+  +'<div class="prod-grid">'+picks.map(e=>modelCard(e)).join("")+"</div>"
   +'<div style="display:grid;gap:10px;margin:18px 0"><button type="button" class="btn btn-wa btn-big" data-device-wa="'+esc(deviceName)+'">Ask on WhatsApp for '+esc(deviceName)+' Accessories</button>'
   +'<a class="btn btn-ghost" href="#/shop">Shop All Accessories</a></div></div>';
 }
@@ -1278,10 +1309,75 @@ function featuredMicrophones(){
     return entry&&entryPhoto({name})!==PLACEHOLDER_PHOTO?[modelCard(entry)]:[];
   }).join("");
 }
+const ION_SITE="https://www.ion.com.pk";
+const ION_GROUPS=["Microphones","Microphone Accessories","Headphones","Lights","Tripods & Camera Support","Accessories"];
+function ionHref(group="",q="",page=1){
+  const params=new URLSearchParams();
+  if(group)params.set("group",group);
+  if(q)params.set("q",q);
+  if(page>1)params.set("page",page);
+  return "#/ion"+(params.size?"?"+params:"");
+}
+function ionModelName(info){
+  return Object.hasOwn(ION_REFERENCE.matches,info.name)?info.name:info.model;
+}
+function ionModelSpecs(info){
+  const match=ION_REFERENCE.matches[ionModelName(info)];
+  if(!match)return "";
+  return '<div class="method-panel ion-model-specs"><h3>Model specifications</h3><p>'+esc(match.specs)+'</p>'
+    +'<a class="mini-link" target="_blank" rel="noopener noreferrer" href="'+ION_SITE+esc(match.path)+'">Source on ION ↗</a></div>';
+}
+function viewIonCatalog(params){
+  const group=params.get("group")||"";
+  const q=params.get("q")||"";
+  const words=tokens(q);
+  const pageSize=24;
+  const products=ION_REFERENCE.products.filter(item=>{
+    if(group&&!item.groups.includes(group))return false;
+    if(!words.length)return true;
+    const searchable=tokens(item.title+" "+(item.sku||"")+" "+item.groups.join(" "));
+    return words.every(word=>searchable.some(term=>term.startsWith(word)));
+  });
+  const totalPages=Math.max(1,Math.ceil(products.length/pageSize));
+  const page=Math.min(totalPages,Math.max(1,parseInt(params.get("page"),10)||1));
+  const start=(page-1)*pageSize;
+  const batch=products.slice(start,start+pageSize);
+  const routes=new Map(allEntries().flatMap(entry=>{
+    const model=ionModelName(entryInfo(entry));
+    return Object.hasOwn(ION_REFERENCE.matches,model)?[[model,modelHref(entry)]]:[];
+  }));
+  const options=ION_GROUPS.map(value=>'<option value="'+esc(value)+'"'+(group===value?" selected":"")+'>'+esc(value)+'</option>').join("");
+  return head("#/categories","All Categories",'<a href="#/">Home</a> / ION Catalog Reference',"ION Catalog Reference",
+    "Browse public ION product models and PKR reference rates checked 16 Dec 2026.")
+    +'<div class="wrap"><form class="showroom-search" id="ion-search"><label>Search ION models<input name="q" type="search" value="'+esc(q)+'" placeholder="Model or supplier SKU"></label>'
+    +'<label>Category<select name="group"><option value="">All ION categories</option>'+options+'</select></label>'
+    +'<button type="submit" class="btn btn-blue">Show products</button></form>'
+    +'<p class="count-line">'+(products.length?(start+1)+"–"+(start+batch.length)+" of "+products.length+" ION listings":"No matching ION listings")+'</p>'
+    +'<div class="prod-grid">'+batch.map(item=>{
+      const modelRoute=item.model&&routes.get(item.model);
+      return '<article class="panel ion-product"><span class="card-cat">'+esc(item.groups.join(" · "))+'</span>'
+        +'<h2>'+esc(item.title)+'</h2>'
+        +(item.sku?'<p>ION SKU '+esc(item.sku)+'</p>':"")
+        +(item.specs?'<p>'+esc(item.specs)+'</p>':"")
+        +(item.price?'<p>ION reference · PKR '+Number(item.price).toLocaleString("en-PK")
+          +(item.maxPrice?'–'+Number(item.maxPrice).toLocaleString("en-PK"):"")
+          +(item.stock==="outofstock"?' · Listed out of stock':"")+'</p>':"")
+        +'<div class="product-media-actions">'
+        +(modelRoute?'<a class="btn btn-blue" href="'+esc(modelRoute)+'">View in our store</a>':"")
+        +'<a class="btn btn-ghost" href="'+ION_SITE+esc(item.path)+'" target="_blank" rel="noopener noreferrer">View on ION ↗</a>'
+        +'</div></article>';
+    }).join("")+'</div>'
+    +(totalPages>1?'<nav class="showroom-pages" aria-label="ION results pages">'
+      +(page>1?'<a class="btn btn-ghost" href="'+esc(ionHref(group,q,page-1))+'">Previous</a>':"")
+      +'<span>Page '+page+' of '+totalPages+'</span>'
+      +(page<totalPages?'<a class="btn btn-blue" href="'+esc(ionHref(group,q,page+1))+'">Next</a>':"")+'</nav>':"")
+    +'</div>';
+}
 function viewBanner(key){
   const b=TOP_BANNERS.find(x=>x.key===key)||TOP_BANNERS[0];
   const others=TOP_BANNERS.filter(x=>x.key!==b.key);
   const featured=b.key==="microphones"?featuredMicrophones():"";
+  const ionGroup={podcast:"Microphone Accessories",microphones:"Microphones",lights:"Lights",tripods:"Tripods & Camera Support"}[b.key];
   return head("#/","Back to Home",'<a href="#/">Home</a> / '+b.title,b.title,esc(b.desc))
   +'<div class="wrap">'
   +'<div class="banner-hero"><span class="banner-photo">'+navigationMedia("#/banner/"+b.key,b.dept)+'</span>'
@@ -1297,7 +1393,8 @@ function viewBanner(key){
   +'<button type="button" class="btn btn-wa btn-big" data-banner-wa="'+b.title+'">Ask on WhatsApp for '+b.title+'</button></div>'
   +'<h2 class="series-head">Explore More</h2><div class="explore-row">'
   +others.map(o=>'<a href="#/banner/'+o.key+'">'+o.title+' \u2192</a>').join("")
-  +'<a href="#/categories">All Categories \u2192</a></div>'
+  +'<a href="#/categories">All Categories \u2192</a>'
+  +'<a href="'+esc(ionHref(ionGroup))+'">ION catalog reference \u2192</a></div>'
   +"</div>";
 }
 
@@ -1409,6 +1506,7 @@ function viewCategory(dept){
     "Tap a type below, then your brand and model. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.")
   +'<div class="wrap">'+body
   +'<a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+'">Shop All in '+esc(d.name)+'</a>'
+  +(dept==="D10"?'<p style="text-align:center"><a class="mini-link" href="'+esc(ionHref("Headphones"))+'">ION headphone catalog reference</a></p>':"")
   +'<p style="text-align:center"><a class="mini-link" href="#/products?dept='+dept+'">See demo accessory types in this category \u2192</a></p></div>';
 }
 
@@ -1436,6 +1534,7 @@ function viewBrand(dept,si,bi){
   const s=catSubs(dept)[si]; const b=catBrands(dept,si)[bi];
   if(!s||!b)return viewCategory(dept);
   const isCover=/^Covers - /.test(s[0]);
+  const market=PK_REFERENCE.items["#/brand/"+dept+"/"+si+"/"+bi];
   let body="";
   if(b[1]&&b[1].length){
     body=b[1].map((ser,serIdx)=>'<h2 class="series-head">'+esc(ser[0])+'</h2><div class="tile-grid">'
@@ -1460,7 +1559,9 @@ function viewBrand(dept,si,bi){
     isCover?esc(b[0])+" Covers \u2014 Select Your Model":esc(b[0]),
     isCover?"Tap your exact model \u2014 cover only, phone not sold here. Then choose cover type and quality. Availability UNVERIFIED."
       :"Tap your model \u2014 then choose quality on the product page. Availability UNVERIFIED.")
-  +'<div class="wrap">'+body+'</div>';
+  +'<div class="wrap">'
+  +(market?'<div class="panel market-device">'+(market.src?productImage(market.src,false,dept):"")+marketSource(market)+'</div>':"")
+  +body+'</div>';
 }
 function shopFilters(params,total){
   const dept=params.get("dept"),sub=params.get("sub"),brand=params.get("brand"),quality=params.get("quality")||"";
@@ -1603,6 +1704,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
   +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
+  +ionModelSpecs(i)
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+productImage(initImg,false,dept)+exampleBadge(example)+'</span>'
@@ -1985,6 +2087,7 @@ function render(){
   else if(parts[0]==="help"){html=viewHelp();nav="help";}
   else if(parts[0]==="tools"){html=viewTools();nav="help";}
   else if(parts[0]==="showroom"){html=viewShowroom(params);nav="showroom";}
+  else if(parts[0]==="ion"){html=viewIonCatalog(params);nav="categories";}
   else if(parts[0]==="sell"){html=viewSell();nav="help";}
   else if(parts[0]==="admin"){html=viewAdmin();nav="help";}
   else if(parts[0]==="menu"){html=viewMenu();nav="home";}
@@ -2013,6 +2116,11 @@ async function shareStorePage(){
 function bindView(){
   initCarousels();
   StoreStudio.bind(document.getElementById("app"));
+  document.getElementById("ion-search")?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const fields=new FormData(event.currentTarget);
+    location.hash=ionHref(fields.get("group"),fields.get("q").trim());
+  });
   const showroomSearch=document.getElementById("showroom-search");
   showroomSearch?.addEventListener("submit",event=>{
     event.preventDefault();
