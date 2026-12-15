@@ -84,6 +84,10 @@ const PRODUCT_PHOTOS = {
     "src": "assets/product-photos/audionic-signature-s-350-neckband-00ab358d.webp",
     "variant": "Neckband"
   },
+  "Boya BY-CM3": {
+    "src": "assets/product-photos/boya-by-cm3-29ce313e.webp",
+    "variant": "USB"
+  },
   "Boya BY-DM500": {
     "src": "assets/product-photos/boya-by-dm500-c4d531c1.webp",
     "variant": "Dynamic"
@@ -91,6 +95,10 @@ const PRODUCT_PHOTOS = {
   "Boya BY-M1": {
     "src": "assets/product-photos/boya-by-m1-9889d148.webp",
     "variant": ""
+  },
+  "Boya BY-M1 Pro": {
+    "src": "assets/product-photos/boya-by-m1-pro-e32ebc62.webp",
+    "variant": "Condenser"
   },
   "Boya BY-Mini": {
     "src": "assets/product-photos/boya-by-mini-0a749d03.webp",
@@ -1120,6 +1128,210 @@ const EXAMPLE_PHOTOS = {
       "Wireless lavalier": {
         "src": "assets/product-photos/rode-wireless-me-pro-12922257.webp",
         "model": "RØDE Wireless ME (White)"
+      }
+    },
+    "DJI Hollyland Lark M1/M2": {
+      "Wireless lavalier": {
+        "src": "assets/product-photos/hollyland-lark-m2-combo-ec020bc6.webp",
+        "model": "Hollyland LARK M2 Combo"
+      }
+    },
+    "DJI Saramonic Blink": {
+      "Wireless lavalier": {
+        "src": "assets/product-photos/saramonic-blink500-prox-25ef50d1.webp",
+        "model": "Saramonic Blink500 ProX"
+      }
+    },
+    "Samson Q2U/Q9U": {
+      "USB+XLR hybrid": {
+        "src": "assets/product-photos/samson-q2u-b2cda084.webp",
+        "model": "Samson Q2U"
+      }
+    },
+    "Samson Blue Yeti": {
+      "USB": {
+        "src": "assets/product-photos/blue-yeti-usb-silver-de66a6cd.webp",
+        "model": "Blue Yeti USB (Silver)"
+      }
+    },
+    "Samson Elgato Wave:3": {
+      "USB": {
+        "src": "assets/product-photos/elgato-wave-3-0f0575e8.webp",
+        "model": "Elgato Wave:3"
+      }
+    },
+    "Samson Behringer C-1U": {
+      "USB": {
+        "src": "assets/product-photos/behringer-c-1u-f0ea8a9a.webp",
+        "model": "Behringer C-1U"
+      }
+    },
+    "Samson Zoom ZUM-2/ZDM-1": {
+      "Dynamic": {
+        "src": "assets/product-photos/zoom-zdm-1-9a30bac2.webp",
+        "model": "Zoom ZDM-1"
+      }
+    },
+    "Samson PreSonus PD-70": {
+      "Dynamic": {
+        "src": "assets/product-photos/presonus-pd-70-d702d3f0.webp",
+        "model": "PreSonus PD-70"
+      }
+    },
+    "Focusrite Scarlett — USB": {
+      "USB": {
+        "src": "assets/product-photos/focusrite-scarlett-solo-4th-gen-e618e238.webp",
+        "model": "Focusrite Scarlett Solo (4th Gen)"
+      }
+    },
+    "PreSonus — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/presonus-studio-24c-01fb33bb.webp",
+        "model": "PreSonus Studio 24c"
+      }
+    },
+    "PreSonus — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/presonus-revelator-io44-051cdc99.webp",
+        "model": "PreSonus Revelator io44"
+      }
+    },
+    "PreSonus — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/presonus-broadcast-accessory-pack-boom-arm-shown-2846eafd.webp",
+        "model": "PreSonus Broadcast Accessory Pack (boom arm shown)"
+      }
+    },
+    "PreSonus — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/presonus-apf-1-13278e25.webp",
+        "model": "PreSonus APF-1"
+      }
+    },
+    "Behringer — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/behringer-umc204hd-59064ecc.webp",
+        "model": "Behringer UMC204HD"
+      }
+    },
+    "Behringer — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/behringer-flow-8-b8f1c677.webp",
+        "model": "Behringer FLOW 8"
+      }
+    },
+    "Maono — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/maono-ps22-lite-099f7ce3.webp",
+        "model": "Maono PS22 Lite"
+      }
+    },
+    "Maono — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/maono-premium-xlr-patch-cable-adfa50af.webp",
+        "model": "Maono Premium XLR Patch Cable"
+      }
+    },
+    "Rode — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/r-de-ai-micro-two-channels-2b7a883b.webp",
+        "model": "RØDE AI-Micro (two channels)"
+      }
+    },
+    "Rode — USB": {
+      "USB": {
+        "src": "assets/product-photos/r-de-ai-1-6c3bd9f7.webp",
+        "model": "RØDE AI-1"
+      }
+    },
+    "Rode — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/r-de-sm6-pop-filter-and-suspension-mount-725b7413.webp",
+        "model": "RØDE SM6 (pop filter and suspension mount)"
+      }
+    },
+    "Rode — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/r-de-psm1-298e4985.webp",
+        "model": "RØDE PSM1"
+      }
+    },
+    "Rode — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/r-de-xlr-cable-d4e6fa3f.webp",
+        "model": "RØDE XLR Cable"
+      }
+    },
+    "Zoom — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/zoom-u-24-37148321.webp",
+        "model": "Zoom U-24"
+      }
+    },
+    "Zoom — USB": {
+      "USB": {
+        "src": "assets/product-photos/zoom-ams-22-818ba7aa.webp",
+        "model": "Zoom AMS-22"
+      }
+    },
+    "Yamaha — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/yamaha-ag06mk2-ad12a661.webp",
+        "model": "Yamaha AG06MK2"
+      }
+    },
+    "Tascam — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/tascam-us-4x4hr-fee37f21.webp",
+        "model": "Tascam US-4x4HR"
+      }
+    },
+    "Tascam — USB": {
+      "USB": {
+        "src": "assets/product-photos/tascam-us-2x2hr-3ff24aa1.webp",
+        "model": "Tascam US-2x2HR"
+      }
+    },
+    "Tascam — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/tascam-tm-am2-24b23301.webp",
+        "model": "Tascam TM-AM2"
+      }
+    },
+    "Tascam — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/tascam-tm-ag1-586b7639.webp",
+        "model": "Tascam TM-AG1"
+      }
+    },
+    "Rode — Desktop mic stand": {
+      "Desktop mic stand": {
+        "src": "assets/product-photos/r-de-ds1-9de01af3.webp",
+        "model": "RØDE DS1"
+      }
+    },
+    "Rode — Mic holder / clip": {
+      "Mic holder / clip": {
+        "src": "assets/product-photos/r-de-rm2-03d97796.webp",
+        "model": "RØDE RM2"
+      }
+    },
+    "Rode — Foam windscreen": {
+      "Foam windscreen": {
+        "src": "assets/product-photos/r-de-ws2-df0d7ed5.webp",
+        "model": "RØDE WS2"
+      }
+    },
+    "Rode — Deadcat wind muff": {
+      "Deadcat wind muff": {
+        "src": "assets/product-photos/r-de-deadcat-305e06c6.webp",
+        "model": "RØDE DeadCat"
+      }
+    },
+    "Generic — Desktop mic stand": {
+      "Desktop mic stand": {
+        "src": "assets/product-photos/on-stage-adjustable-desktop-microphone-stand-6fee4b70.webp",
+        "model": "On-Stage Adjustable Desktop Microphone Stand"
       }
     }
   },
