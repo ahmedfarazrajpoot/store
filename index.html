@@ -399,7 +399,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
   .banner-hero .banner-hero-text{grid-row:2}
 }
 </style>
-<link rel="stylesheet" href="assets/store-studio.css?v=e3d867e5ea">
+<link rel="stylesheet" href="assets/store-studio.css?v=8fa79c8a5e95">
 </head>
 <body>
 <div class="demo-strip">Demo store · Prices Rs 100–200 below market (probo.pk ref) · WhatsApp: 0323-3936795</div>
@@ -474,7 +474,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/store-studio.js?v=1aa73092c89e"></script>
+<script src="assets/store-studio.js?v=10fb1ce26171"></script>
 <script src="assets/product-photos.js?v=014dfe4b41a7"></script>
 <script>
 "use strict";
@@ -969,16 +969,15 @@ function methodPanels(){
 function deliveryLine(){
   return '<p class="delivery-line">Nationwide COD (TCS / Leopards / PostEx / M&amp;P at launch) \u00B7 Major cities: 2\u20133 working days \u00B7 Other cities: 3\u20135 working days \u00B7 Confirmed on WhatsApp before dispatch. <a href="#/policy/delivery">Delivery policy \u2192</a></p>';
 }
-function gallery(photo,caption="",id="",dept){
+function gallery(photo,caption="",{id="",name,dept,variant=""}){
   const status=caption||(!hasProductPhoto(photo)?MISSING_PHOTO_MESSAGE:"");
-  const hasModel=StoreStudio.has(id);
   return '<div class="product-media"><div class="product-img" id="gal-main">'+productImage(photo,true,dept)
     +'<p class="photo-status" id="photo-status"'+(status?'':' hidden')+'>'+esc(status)+'</p></div>'
-    +(hasModel?StoreStudio.markup(id,{product:true}):"")
     +'<div class="product-media-actions">'
-    +(hasModel?'<button class="btn btn-blue" type="button" data-studio-toggle aria-expanded="false">Open 540° view</button>':"")
+    +'<button class="btn btn-blue" type="button" data-studio-toggle aria-expanded="false">Open 540° view</button>'
     +'<button class="btn btn-ghost" type="button" data-photo-tilt aria-pressed="false" hidden>Tilt photo</button>'
-    +'<button class="btn btn-ghost" type="button" data-share-page>Share product</button></div></div>';
+    +'<button class="btn btn-ghost" type="button" data-share-page>Share product</button></div>'
+    +StoreStudio.markup(id,{product:{name,dept,variant}})+'</div>';
 }
 let modelCtx=null;
 let sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:"",qty:1};
@@ -1286,7 +1285,7 @@ function viewHome(){
   +'<div class="hero-actions"><a class="hero-shop" href="#/shop">Shop accessories</a><a class="hero-showroom" href="#/showroom">Explore 3D showroom</a></div>'
   +'<form class="hero-search" id="hero-search" role="search"><label class="sr" for="hero-q">Search accessories by model</label><input id="hero-q" type="search" placeholder="Search your model: iPhone 17 cover, Samsung S25 Ultra\u2026" autocomplete="off"><button type="submit">Search</button></form>'
   +'<div class="hero-quick"><a href="#/category/D01">Phone Covers</a><a href="#/sub/D02/16">Cables</a><a href="#/sub/D02/17">Chargers</a><a href="#/sub/D02/19">Power Banks</a><a href="#/category/D10">Headphones</a><a href="#/category/D20">Creator Kits</a></div>'
-  +'</div>'+StoreStudio.markup("t76",{hero:true})+"</div></div></section>"
+  +"</div></div></div></section>"
   +topBannersHTML()
   +'<div class="wrap">'
   +'<div class="trust"><div>Cash on Delivery<span>Pay at your door</span></div><div>Nationwide Dispatch<span>2\u20135 working days</span></div><div>7-Day Check Policy<span>Faulty / wrong item</span></div><div>WhatsApp Fit Check<span>Confirm model first</span></div></div></div>'
@@ -1294,6 +1293,9 @@ function viewHome(){
   +'<div class="sec-head"><h2>'+FLAME_SVG+'Hot Sales</h2><a href="#/deals">All hot sales \u2192</a></div>'
   +carouselHTML("car-prods","Hot Sales",hotEntries().slice(0,8).map(e=>miniCard(e,"HOT")).join("")+DEALS.slice(0,4).map(id=>miniTypeCard(byId(id),"HOT")).join(""))
   +"</div></div></section>"
+  +'<section class="block home-showroom"><div class="wrap"><div class="home-showroom-panel">'
+  +'<div class="home-showroom-heading"><h2>3D Showroom</h2><a href="#/showroom">Open showroom \u2192</a></div>'
+  +StoreStudio.markup("t76",{hero:true,picker:true})+'</div></div></section>'
   +section("Categories","#/categories","All categories \u2192","car-cats",accessoryDepts().map(catTile).join(""))
   +'<section class="block"><div class="wrap"><div class="sec-head"><h2>Best Sellers</h2><a href="#/shop">Shop all \u2192</a></div>'
   +'<div class="prod-grid">'+BEST.map(id=>card(byId(id),"TOP")).join("")+"</div>"
@@ -1546,7 +1548,7 @@ function viewModel(dept,si,bi,seri,mi,params){
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(showModelPhoto?modelPhoto:coverExample?.src||initImg,caption,"",dept)
+  +gallery(showModelPhoto?modelPhoto:coverExample?.src||initImg,caption,{name:i.name,dept,variant:sel.variant})
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
   +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
   +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
@@ -1658,7 +1660,7 @@ function viewProduct(id){
   return head("#/products?dept="+t.dept+"&sub="+encodeURIComponent(t.sub||""),"Back to "+esc(t.sub||"products"),
     '<a href="#/">Home</a> / <a href="#/category/'+t.dept+'">'+esc(deptName(t.dept))+'</a> / '+esc(t.sub||"")+" / Product","","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(example?.src,example?exampleLabel(example):"",t.id,t.dept)
+  +gallery(example?.src,example?exampleLabel(example):"",t)
   +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(t.name)+"</h1>"
   +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available \u00B7 Nationwide dispatch (2\u20135 working days)</p>'
@@ -2057,6 +2059,7 @@ document.addEventListener("click",e=>{
     const photoStatus=document.getElementById("photo-status");
     photoStatus.textContent=sel.variantExample?exampleLabel(sel.variantExample):!hasProductPhoto(sel.variantImg)?MISSING_PHOTO_MESSAGE:"";
     photoStatus.hidden=!photoStatus.textContent;
+    StoreStudio.setVariant(document.querySelector(".product-media"),sel.variant);
     const vn=document.getElementById("sel-variant-name");if(vn)vn.textContent="Selected: "+sel.variant;
     const lp=document.getElementById("live-price");if(lp)lp.innerHTML=priceHTML(sel.variantPrice,"Save vs market");
     const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(sel.variantPrice,"");

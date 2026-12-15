@@ -32,7 +32,7 @@ header.site { background:#10151c; box-shadow:0 12px 34px #10151c22; }
     linear-gradient(125deg,#151a23,#13171e 70%);
   color:#faf4e9;
 }
-.store-hero .hero-inner { align-items:center; gap:clamp(24px,5vw,68px); grid-template-columns:1.02fr 1fr; }
+.store-hero .hero-inner { align-items:center; gap:clamp(24px,5vw,68px); grid-template-columns:minmax(0,1fr); }
 .store-hero h1 {
   font-family:Georgia,"Times New Roman",serif;
   font-weight:500;
@@ -130,4 +130,27 @@ header.site { background:#10151c; box-shadow:0 12px 34px #10151c22; }
 }
 @media(prefers-reduced-motion:reduce) {
   .product-media [data-photo-active] .catalog-photo { transition:none; }
+}
+
+
+.home-showroom-panel{
+  display:grid;grid-template-columns:minmax(10rem,.65fr) minmax(0,1.35fr);align-items:center;
+  gap:clamp(18px,5vw,64px);padding:clamp(18px,4vw,42px);
+  background:radial-gradient(ellipse at 82% 16%,#49404c,#1a212e 70%);
+  color:#f8edda;border:1px solid #ac8b5763;border-radius:22px;
+}
+.home-showroom-heading h2{font:500 clamp(1.8rem,4.2vw,3.5rem)/1.05 Georgia,serif;margin:0 0 12px}
+.home-showroom-heading a{color:#f1cca0;font-weight:750}
+.home-showroom-panel .studio-stage{aspect-ratio:1.65}
+.home-showroom-panel .studio-status,.home-showroom-panel .studio-detail{color:#f3dfc3}
+.studio-detail{display:flex;min-height:38px;gap:8px;align-items:center;justify-content:space-between;margin-top:5px;color:#5b4634;font-size:.8rem;font-weight:700}
+.studio-zoom{display:flex;gap:5px;margin-left:auto}
+.studio-zoom button{width:36px;height:34px;border:1px solid #c7baaa;border-radius:7px;background:#fffaf1;color:#32261b;font-size:1.1rem;font-weight:750}
+.studio-zoom button:disabled{opacity:.6}
+.studio-note{color:#614c36;font-size:.79rem;margin:5px 0 0}
+.product-media>.studio{margin-top:14px}
+.product-media>.studio:not([hidden]){padding:10px;background:#f4efe8;border:1px solid #dfd3c4;border-radius:16px}
+@media(max-width:760px){
+  .home-showroom-panel{grid-template-columns:minmax(0,1fr)}
+  .home-showroom-panel .studio-stage{aspect-ratio:1.3}
 }
