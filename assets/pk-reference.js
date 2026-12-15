@@ -782,6 +782,63 @@ const PK_REFERENCE = {
       "label": "Acer Aspire 3 A315-24P-R6GK",
       "details": "Manufacturer reference for the Aspire 3 series.",
       "url": "https://acer-a-redemption-media.s3.ap-southeast-1.amazonaws.com/campaigns/buyers-guide/16c857-Acer-Q32024-ConsumerBuyerGuide.pdf#page=15"
+    },
+    "#/brand/D02/17/2": {
+      "label": "UGREEN CD226 100W GaN Charger",
+      "price": 13500,
+      "url": "https://mzzone.pk/products/ugreen-cd226-100w-gan-fast-charger"
+    },
+    "#/brand/D02/17/3": {
+      "label": "LDNIO A2527C 30W Foldable Charger",
+      "price": 2500,
+      "url": "https://mzzone.pk/products/ldnio-a2527c-30w-us-90-foldable-plug-fast-charger"
+    },
+    "#/brand/D02/17/4": {
+      "label": "Ronin Catalyst R-6025 20W PD Charger",
+      "price": 2195,
+      "url": "https://ronin.pk/products/catalyst-charger?variant=51089156800825"
+    },
+    "#/brand/D02/17/10": {
+      "label": "Joyroom JR-TCF07EU 30W USB-C Charger",
+      "price": 2550,
+      "url": "https://mzzone.pk/products/joyroom-jr-tcf07eu-30w-single-port-charger-black"
+    },
+    "#/brand/D02/16/2": {
+      "label": "UGREEN 90629 USB-C Link Cable · 5 m · 60W",
+      "price": 5300,
+      "url": "https://talhacomputers.pk/products/ugreen-90629-right-angle-usb-c-link-cable-5m-5gbps-60w-pd-black"
+    },
+    "#/brand/D02/16/3": {
+      "label": "LDNIO LC441C USB-C to USB-C · 1 m · 65W",
+      "price": 900,
+      "url": "https://talhacomputers.pk/products/ldnio-lc441c-usb-c-to-usb-c-cable"
+    },
+    "#/brand/D10/0/5": {
+      "label": "Audionic Airbuds 425",
+      "price": 3995,
+      "url": "https://priceoye.pk/wireless-earbuds/audionic/audionic-wireless-airbuds-425",
+      "src": "assets/product-photos/pk-ref-d10-0-5-ecc4a302d7.webp",
+      "imageSource": "https://images.priceoye.pk/audionic-wireless-airbuds-425-pakistan-priceoye-21zls.jpg"
+    },
+    "#/brand/D10/0/6": {
+      "label": "Ronin R-7090 Gaming Earbuds",
+      "price": 7499,
+      "url": "https://priceoye.pk/wireless-earbuds/ronin/ronin-r-7090-gaming-earbuds",
+      "src": "assets/product-photos/pk-ref-d10-0-6-c05cfb3783.webp",
+      "imageSource": "https://images.priceoye.pk/ronin-r-7090-gaming-earbuds-pakistan-priceoye-yoefu.jpeg"
+    },
+    "#/brand/D10/0/7": {
+      "label": "Oraimo FreePods Neo OTW-330S",
+      "price": 2245,
+      "url": "https://priceoye.pk/wireless-earbuds/oraimo/oraimo-freepods-neo-true-wireless-earbuds-otw-330s",
+      "src": "assets/product-photos/pk-ref-d10-0-7-b87c1cd07b.webp",
+      "imageSource": "https://images.priceoye.pk/oraimo-freepods-neo-true-wireless-earbuds-otw-330s-pakistan-priceoye-4oskz.jpeg"
+    },
+    "#/brand/D10/0/8": {
+      "label": "Realme Buds T110 · Bluetooth 5.4 · USB-C",
+      "price": 4899,
+      "url": "https://priceoye.pk/wireless-earbuds/realme/realme-buds-t110",
+      "status": "OutOfStock"
     }
   }
 };
