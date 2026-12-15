@@ -402,6 +402,17 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
   .ion-product h2{font-size:1rem;margin:0}
   .ion-product p{margin:0;font-size:.86rem;color:var(--muted)}
   .ion-product .product-media-actions{margin-top:auto;padding-top:6px}
+  .ion-product .ion-media,.ion-detail .ion-media{display:block;position:relative;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden}
+  .ion-detail .ion-media{margin-bottom:12px}
+  .ion-gallery{display:flex;flex-wrap:wrap;gap:8px}
+  .ion-gallery a{width:62px;height:62px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+  .ion-gallery img{display:block;width:100%;height:100%;object-fit:contain}
+  .ion-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:8px 12px;margin:12px 0;overflow-wrap:anywhere}
+  .ion-facts dt{color:var(--muted)}
+  .ion-facts dd{margin:0}
+  .ion-variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+  .ion-variant{padding:8px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+  .ion-variant .ion-media{max-width:100px}
   .ion-model-specs p{margin:0 0 6px}
   .market-ref{display:block;margin-top:7px;font-size:.73rem;line-height:1.35;color:var(--muted)}
   .market-ref strong{display:block;color:var(--ink)}
@@ -487,7 +498,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 
 <script src="assets/store-studio.js?v=829edbd5c345"></script>
 <script src="assets/product-photos.js?v=e722949df1f8"></script>
-<script src="assets/ion-reference.js?v=f99ec146f8f4"></script>
+<script src="assets/ion-reference.js?v=5f10a41f3edf"></script>
 <script src="assets/pk-reference.js?v=35f1fab1f5e2"></script>
 <script>
 "use strict";
@@ -1314,6 +1325,7 @@ function featuredMicrophones(){
 }
 const ION_SITE="https://www.ion.com.pk";
 const ION_GROUPS=["Microphones","Microphone Accessories","Headphones","Lights","Tripods & Camera Support","Accessories"];
+const ION_PRODUCTS=new Map(ION_REFERENCE.products.map(item=>[item.path.split("/")[2].toLowerCase(),item]));
 function ionHref(group="",q="",page=1){
   const params=new URLSearchParams();
   if(group)params.set("group",group);
@@ -1321,13 +1333,35 @@ function ionHref(group="",q="",page=1){
   if(page>1)params.set("page",page);
   return "#/ion"+(params.size?"?"+params:"");
 }
+function ionProductHref(item,group="",q="",page=1){
+  return ionHref(group,q,page).replace("#/ion","#/ion/"+item.path.split("/")[2]);
+}
+function ionRate(item){
+  if(!item.price)return "ION rate not published";
+  const format=price=>Number(price).toLocaleString("en-PK");
+  return "ION reference · PKR "+format(item.price)+(item.maxPrice?"–"+format(item.maxPrice):"");
+}
+function ionStock(item){
+  return {instock:"Listed in stock on ION",outofstock:"Listed out of stock on ION",onbackorder:"Listed on backorder on ION"}[item.stock]||"ION stock unconfirmed";
+}
+function ionMedia(image,priority=false){
+  return '<span class="ion-media">'+productImage(image?.[1]||image?.[0],priority,"D09")+'</span>';
+}
+function ionMatchesQuery(item,words){
+  if(!words.length)return true;
+  const searchable=tokens([item.title,item.sku,item.brand,...item.groups,...(item.variants||[]).map(v=>v.sku)].filter(Boolean).join(" "));
+  return words.every(word=>searchable.some(term=>term.startsWith(word)));
+}
 function ionModelName(info){
   return Object.hasOwn(ION_REFERENCE.matches,info.name)?info.name:info.model;
 }
 function ionModelSpecs(info){
   const match=ION_REFERENCE.matches[ionModelName(info)];
   if(!match)return "";
-  return '<div class="method-panel ion-model-specs"><h3>Model specifications</h3><p>'+esc(match.specs)+'</p>'
+  const item=ION_PRODUCTS.get(match.path.split("/")[2].toLowerCase());
+  return '<div class="method-panel ion-model-specs"><h3>Model specifications</h3>'
+    +(match.specs?'<p>'+esc(match.specs)+'</p>':"")
+    +(item?'<p>'+esc(ionRate(item))+' · '+esc(ionStock(item))+'</p><a class="mini-link" href="'+esc(ionProductHref(item))+'">View ION product details</a> ':"")
     +'<a class="mini-link" target="_blank" rel="noopener noreferrer" href="'+ION_SITE+esc(match.path)+'">Source on ION ↗</a></div>';
 }
 function viewIonCatalog(params){
@@ -1335,12 +1369,7 @@ function viewIonCatalog(params){
   const q=params.get("q")||"";
   const words=tokens(q);
   const pageSize=24;
-  const products=ION_REFERENCE.products.filter(item=>{
-    if(group&&!item.groups.includes(group))return false;
-    if(!words.length)return true;
-    const searchable=tokens(item.title+" "+(item.sku||"")+" "+item.groups.join(" "));
-    return words.every(word=>searchable.some(term=>term.startsWith(word)));
-  });
+  const products=ION_REFERENCE.products.filter(item=>(!group||item.groups.includes(group))&&ionMatchesQuery(item,words));
   const totalPages=Math.max(1,Math.ceil(products.length/pageSize));
   const page=Math.min(totalPages,Math.max(1,parseInt(params.get("page"),10)||1));
   const start=(page-1)*pageSize;
@@ -1351,21 +1380,21 @@ function viewIonCatalog(params){
   }));
   const options=ION_GROUPS.map(value=>'<option value="'+esc(value)+'"'+(group===value?" selected":"")+'>'+esc(value)+'</option>').join("");
   return head("#/categories","All Categories",'<a href="#/">Home</a> / ION Catalog Reference',"ION Catalog Reference",
-    "Browse public ION product models and PKR reference rates checked 16 Dec 2026.")
+    "Browse ION product photos, specifications and PKR reference rates checked "+esc(ION_REFERENCE.checked)+".")
     +'<div class="wrap"><form class="showroom-search" id="ion-search"><label>Search ION models<input name="q" type="search" value="'+esc(q)+'" placeholder="Model or supplier SKU"></label>'
     +'<label>Category<select name="group"><option value="">All ION categories</option>'+options+'</select></label>'
     +'<button type="submit" class="btn btn-blue">Show products</button></form>'
     +'<p class="count-line">'+(products.length?(start+1)+"–"+(start+batch.length)+" of "+products.length+" ION listings":"No matching ION listings")+'</p>'
     +'<div class="prod-grid">'+batch.map(item=>{
       const modelRoute=item.model&&routes.get(item.model);
-      return '<article class="panel ion-product"><span class="card-cat">'+esc(item.groups.join(" · "))+'</span>'
-        +'<h2>'+esc(item.title)+'</h2>'
+      const detail=esc(ionProductHref(item,group,q,page));
+      return '<article class="panel ion-product"><a href="'+detail+'" aria-label="'+esc(item.title)+'">'+ionMedia(item.images?.[0])+'</a>'
+        +'<span class="card-cat">'+esc(item.groups.join(" · "))+'</span>'
+        +'<h2><a href="'+detail+'">'+esc(item.title)+'</a></h2>'
         +(item.sku?'<p>ION SKU '+esc(item.sku)+'</p>':"")
-        +(item.specs?'<p>'+esc(item.specs)+'</p>':"")
-        +(item.price?'<p>ION reference · PKR '+Number(item.price).toLocaleString("en-PK")
-          +(item.maxPrice?'–'+Number(item.maxPrice).toLocaleString("en-PK"):"")
-          +(item.stock==="outofstock"?' · Listed out of stock':"")+'</p>':"")
+        +'<p>'+esc(ionRate(item))+'</p><p>'+esc(ionStock(item))+'</p>'
         +'<div class="product-media-actions">'
+        +'<a class="btn btn-blue" href="'+detail+'">View details</a>'
         +(modelRoute?'<a class="btn btn-blue" href="'+esc(modelRoute)+'">View in our store</a>':"")
         +'<a class="btn btn-ghost" href="'+ION_SITE+esc(item.path)+'" target="_blank" rel="noopener noreferrer">View on ION ↗</a>'
         +'</div></article>';
@@ -1375,6 +1404,34 @@ function viewIonCatalog(params){
       +'<span>Page '+page+' of '+totalPages+'</span>'
       +(page<totalPages?'<a class="btn btn-blue" href="'+esc(ionHref(group,q,page+1))+'">Next</a>':"")+'</nav>':"")
     +'</div>';
+}
+function viewIonProduct(slug,params){
+  const item=ION_PRODUCTS.get(slug.toLowerCase());
+  if(!item)return viewIonCatalog(params);
+  const back=ionHref(params.get("group")||"",params.get("q")||"",parseInt(params.get("page"),10)||1);
+  const modelEntry=item.model&&allEntries().find(entry=>ionModelName(entryInfo(entry))===item.model);
+  const facts=[["Brand",item.brand],["ION SKU",item.sku],...(item.facts||[])].filter(([,value])=>value);
+  const images=item.images||[];
+  const gallery=images.length>1?'<div class="ion-gallery" aria-label="ION product photos">'+images.map(([url,thumb],i)=>
+    '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open ION photo '+(i+1)+'"><img src="'+esc(thumb||url)+'" alt="" width="62" height="62" loading="lazy"></a>').join("")+'</div>':"";
+  return head(esc(back),"ION Catalog",'<a href="#/">Home</a> / <a href="'+esc(back)+'">ION Catalog</a>',
+    esc(item.title),esc(item.groups.join(" · ")))
+    +'<div class="wrap"><div class="product-layout ion-detail"><div>'
+    +(images.length===1?'<a href="'+esc(images[0][0])+'" target="_blank" rel="noopener noreferrer" aria-label="Open the ION product photo">'+ionMedia(images[0],true)+'</a>':ionMedia(images[0],true))
+    +gallery+'</div><div class="buy-box"><p class="price">'+esc(ionRate(item))+'</p>'
+    +(item.regularPrice?'<p>ION regular rate · PKR '+Number(item.regularPrice).toLocaleString("en-PK")+'</p>':"")
+    +'<p>'+esc(ionStock(item))+' · '+esc(ION_REFERENCE.checked)+'</p>'
+    +(item.specs?'<p>'+esc(item.specs)+'</p>':"")
+    +(facts.length?'<h2>Specifications</h2><dl class="ion-facts">'+facts.map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>').join("")+'</dl>':"")
+    +(item.variants?.length?'<h2>ION variants</h2><div class="ion-variants">'+item.variants.map(variant=>'<div class="ion-variant">'
+      +(variant.image?ionMedia(variant.image):"")+'<b>'+esc(variant.label)+'</b>'
+      +(variant.sku?'<p>ION SKU '+esc(variant.sku)+'</p>':"")
+      +'<p>'+esc(ionRate(variant))+'</p><p>'+esc(ionStock(variant))+'</p></div>').join("")+'</div>':"")
+    +'<div class="product-media-actions">'
+    +(modelEntry?'<a class="btn btn-blue" href="'+esc(modelHref(modelEntry))+'">View in our store</a>'
+      :'<button type="button" class="btn btn-wa" data-ion-inquiry="'+esc(slug)+'">Ask our store on WhatsApp</button>')
+    +'<a class="btn btn-ghost" target="_blank" rel="noopener noreferrer" href="'+ION_SITE+esc(item.path)+'">View on ION ↗</a>'
+    +'</div></div></div></div>';
 }
 function viewBanner(key){
   const b=TOP_BANNERS.find(x=>x.key===key)||TOP_BANNERS[0];
@@ -1437,7 +1494,8 @@ function viewCategories(){
   +'<h2 class="series-head">Shop by Your Device</h2><div class="cat-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'
   +selectors.map(catTile).join("")+"</div>"
   +'<h2 class="series-head">Accessory Categories</h2><div class="cat-grid">'
-  +accessoryDepts().map(catTile).join("")+"</div></div></section>";
+  +accessoryDepts().map(catTile).join("")+'</div>'
+  +'<a class="btn btn-ghost btn-big view-all" href="#/ion">Browse ION supplier catalog</a></div></section>';
 }
 
 function viewCategory(dept){
@@ -1506,11 +1564,12 @@ function viewCategory(dept){
   }else{
     body='<div class="sub-grid">'+subs.map((s,si)=>tile(s,si)).join("")+"</div>";
   }
+  const ionGroup={D07:"Tripods & Camera Support",D08:"Lights",D09:"Microphones",D10:"Headphones"}[dept];
   return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / '+esc(d.name),esc(d.name),
     "Tap a type below, then your brand and model. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.")
   +'<div class="wrap">'+body
   +'<a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+'">Shop All in '+esc(d.name)+'</a>'
-  +(dept==="D10"?'<p style="text-align:center"><a class="mini-link" href="'+esc(ionHref("Headphones"))+'">ION headphone catalog reference</a></p>':"")
+  +(ionGroup?'<p style="text-align:center"><a class="mini-link" href="'+esc(ionHref(ionGroup))+'">Browse '+esc(ionGroup)+' on the ION catalog</a></p>':"")
   +'<p style="text-align:center"><a class="mini-link" href="#/products?dept='+dept+'">See demo accessory types in this category \u2192</a></p></div>';
 }
 
@@ -1774,7 +1833,7 @@ function viewProducts(params){
   else{title="All Accessory Types";crumb='<a href="#/">Home</a> / All Accessory Types';back="#/";backLabel="Back to Home";}
   const base="#/products?"+[dept?"dept="+dept:"",sub?"sub="+encodeURIComponent(sub):"",q?"q="+encodeURIComponent(q):""].filter(Boolean).join("&");
   let h=head(back,backLabel,crumb,title,q?"Accessories for your model first \u2014 we do not sell phones or laptops.":"Tap an accessory to see details, or order in one tap.");
-  if(q){const hits=searchCatalog(q);const devices=searchDevices(q);
+  if(q){const hits=searchCatalog(q);const devices=searchDevices(q);const words=tokens(q);
     if(devices.length){
       h+='<div class="wrap"><h2 class="series-head">Your Laptop \u2014 Shop Its Accessories ('+devices.length+")</h2>"
       +'<p class="sel-note">We do not sell laptops. Tap your model to see chargers, hubs, keyboards and more for it.</p><div class="tile-grid">'
@@ -1785,6 +1844,8 @@ function viewProducts(params){
     if(hits.length)h+='<div class="prod-grid">'+hits.slice(0,48).map(x=>modelCard(x.e)).join("")+"</div>"
       +(hits.length>48?'<p class="sel-note">Showing first 48 of '+hits.length+" \u2014 add the brand or model name to narrow down.</p>":"");
     else h+='<p style="color:var(--muted)">No accessory matched. Try your exact model, e.g. iPhone 17 cover, Samsung S25 Ultra, or power bank.</p>';
+    const ionCount=words.length?ION_REFERENCE.products.filter(item=>ionMatchesQuery(item,words)).length:0;
+    if(ionCount)h+='<p><a class="mini-link" href="'+esc(ionHref("",q))+'">See '+ionCount+' supplier '+(ionCount===1?"result":"results")+' from ION</a></p>';
     h+='<h2 class="series-head">Accessory Types</h2></div>';}
   h+='<div class="wrap"><div class="toolbar"><span class="count-line">'+list.length+" products</span>"
     +'<label style="font-weight:800">Sort <select id="sort-sel" data-base="'+esc(base)+'">'
@@ -2091,7 +2152,7 @@ function render(){
   else if(parts[0]==="help"){html=viewHelp();nav="help";}
   else if(parts[0]==="tools"){html=viewTools();nav="help";}
   else if(parts[0]==="showroom"){html=viewShowroom(params);nav="showroom";}
-  else if(parts[0]==="ion"){html=viewIonCatalog(params);nav="categories";}
+  else if(parts[0]==="ion"){html=parts[1]?viewIonProduct(parts[1],params):viewIonCatalog(params);nav="categories";}
   else if(parts[0]==="sell"){html=viewSell();nav="help";}
   else if(parts[0]==="admin"){html=viewAdmin();nav="help";}
   else if(parts[0]==="menu"){html=viewMenu();nav="home";}
@@ -2247,6 +2308,13 @@ document.addEventListener("click",e=>{
     if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}
   const bannerWa=e.target.closest("[data-banner-wa]");
   if(bannerWa){openWhatsApp("Hello! I want to buy "+bannerWa.dataset.bannerWa+" products. Please confirm available models, price (TO_BE_VERIFIED), availability and delivery.");return;}
+  const ionInquiry=e.target.closest("[data-ion-inquiry]");
+  if(ionInquiry){
+    const item=ION_PRODUCTS.get(ionInquiry.dataset.ionInquiry.toLowerCase());
+    if(item)openWhatsApp("Hello! Please confirm your price, availability and delivery for "+item.title
+      +(item.sku?" (ION SKU "+item.sku+")":"")+".\nION reference: "+ION_SITE+item.path);
+    return;
+  }
   const go=e.target.closest("[data-go]");
   if(go){location.hash=go.dataset.go;return;}
   const add=e.target.closest("[data-add]");
