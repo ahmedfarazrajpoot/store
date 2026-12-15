@@ -584,11 +584,11 @@
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;",
   })[ch]);
 
-  function markup(id, {product = null, hero = false, picker = false, auto = hero} = {}) {
+  function markup(id, {product = null, hero = false, picker = false, showroom = false, auto = hero} = {}) {
     const name=product?.name||catalog[id][0];
     const productAttributes=product
       ?' data-studio-product data-studio-name="'+escapeHTML(name)+'" data-studio-dept="'+escapeHTML(product.dept)
-        +'" data-studio-variant="'+escapeHTML(product.variant||"")+'" hidden'
+        +'" data-studio-variant="'+escapeHTML(product.variant||"")+'"'+(showroom?"":" hidden")
       :"";
     const options = picker
       ? '<label class="studio-picker">Choose a model<select data-studio-select>'

@@ -399,7 +399,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
   .banner-hero .banner-hero-text{grid-row:2}
 }
 </style>
-<link rel="stylesheet" href="assets/store-studio.css?v=8fa79c8a5e95">
+<link rel="stylesheet" href="assets/store-studio.css?v=2a3f0985b58e">
 </head>
 <body>
 <div class="demo-strip">Demo store · Prices Rs 100–200 below market (probo.pk ref) · WhatsApp: 0323-3936795</div>
@@ -474,7 +474,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/store-studio.js?v=10fb1ce26171"></script>
+<script src="assets/store-studio.js?v=829edbd5c345"></script>
 <script src="assets/product-photos.js?v=8265627d3791"></script>
 <script>
 "use strict";
@@ -1537,6 +1537,26 @@ function viewNew(params){
   if(shown<list.length)h+='<a class="btn btn-blue btn-big view-all" href="#/new?n='+(shown+24)+'">Load More</a>';
   return h+"</div>";
 }
+function modelVariantMedia(info,v){
+  const example=modelVariantExample(info,v);
+  return {v,img:example?.src||entryPhoto(info,v),example};
+}
+function initialModelVariant(info,cards){
+  return cards.find(card=>info.seri<0&&card.v===info.variant)
+    ||cards.find(card=>hasProductPhoto(card.img)&&!card.example)
+    ||cards.find(card=>card.example)||cards[0];
+}
+function modelGalleryMedia(info,selected){
+  const modelPhoto=entryPhoto(info);
+  const initImg=selected?selected.img:modelPhoto;
+  const showModelPhoto=initImg===PLACEHOLDER_PHOTO&&modelPhoto!==PLACEHOLDER_PHOTO;
+  const example=selected?.example;
+  const coverExample=initImg===PLACEHOLDER_PHOTO&&!showModelPhoto?modelExample(info.name):null;
+  const examplePrefix=/^Covers - /.test(info.sub)?"Compatible cover example: ":"Example photo: ";
+  const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable."
+    :coverExample?examplePrefix+coverExample.model+". Photo for the selected type is unavailable.":"";
+  return {initImg,photo:showModelPhoto?modelPhoto:coverExample?.src||initImg,caption,example};
+}
 function viewModel(dept,si,bi,seri,mi,params){
   if(dept==="D01"&&+si===0)return viewModel("D02",+bi,0,+seri,+mi,params); /* phone model -> its cover */
   if(dept==="D03")return viewDeviceModel(dept,si,bi,seri,mi);
@@ -1546,32 +1566,20 @@ function viewModel(dept,si,bi,seri,mi,params){
   const i=entryInfo(e);
   if(!i.model)return viewCategory(dept);
   modelCtx=i;
-  const vars=i.variants&&i.variants.length?i.variants:[];
-  const varCards=vars.map(v=>{
-    const example=modelVariantExample(i,v);
-    const img=example?.src||entryPhoto(i,v);
+  const varCards=i.variants.map(v=>{
+    const media=modelVariantMedia(i,v);
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
-    return {v,img,vp,example};
+    return {...media,vp};
   });
-  const matchingType=varCards.find(card=>e.seri<0&&card.v===i.variant);
-  const verifiedType=varCards.find(card=>hasProductPhoto(card.img)&&!card.example);
-  const exampleType=varCards.find(card=>card.example);
-  const firstVar=matchingType||verifiedType||exampleType||varCards[0];
+  const firstVar=initialModelVariant(i,varCards);
   const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
-  const modelPhoto=entryPhoto(i);
-  const initImg=firstVar?firstVar.img:modelPhoto;
-  const showModelPhoto=initImg===PLACEHOLDER_PHOTO&&modelPhoto!==PLACEHOLDER_PHOTO;
-  const example=firstVar?.example;
-  const coverExample=initImg===PLACEHOLDER_PHOTO&&!showModelPhoto?modelExample(i.name):null;
-  const examplePrefix=/^Covers - /.test(i.sub)?"Compatible cover example: ":"Example photo: ";
-  const caption=example?exampleLabel(example):showModelPhoto?"Model photo. Photo for the selected type is unavailable."
-    :coverExample?examplePrefix+coverExample.model+". Photo for the selected type is unavailable.":"";
+  const {initImg,photo,caption,example}=modelGalleryMedia(i,firstVar);
   sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantExample:example,variantPrice:initPrice,qty:1};
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(showModelPhoto?modelPhoto:coverExample?.src||initImg,caption,{name:i.name,dept,variant:sel.variant})
+  +gallery(photo,caption,{name:i.name,dept,variant:sel.variant})
   +'<div class="buy-box"><span class="card-cat">'+esc(i.brand)+" \u00B7 "+esc(i.series||i.sub)+"</span><h1>"+esc(i.name)+"</h1>"
   +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
   +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
@@ -1801,12 +1809,78 @@ function viewHelp(){
   +'<a class="btn btn-ghost" href="#/guides">Read Buying Guides</a>'
   +'<a class="btn btn-ghost" href="#/tools">Setup Builder &amp; Compatibility Tools</a></div></div>';
 }
-function viewShowroom(){
+let showroomCatalog;
+function showroomProducts(){
+  if(!showroomCatalog){
+    const models=allEntries().map(entry=>({...entryInfo(entry),route:modelHref(entry)}));
+    const types=sellableTypes().map(type=>({...type,route:"#/product/"+type.id}));
+    showroomCatalog=new Map([...models,...types].map(product=>[
+      product.route,{...product,words:new Set(tokens([product.name,product.brand,product.sub,deptName(product.dept),product.keys].join(" ")))}
+    ]));
+  }
+  return showroomCatalog;
+}
+function showroomLink(params,changes){
+  const next=new URLSearchParams(params);
+  for(const [key,value] of Object.entries(changes)){
+    if(value)next.set(key,value);
+    else next.delete(key);
+  }
+  const query=next.toString();
+  return "#/showroom"+(query?"?"+query:"");
+}
+function showroomPreview(product,params){
+  const variants=product.variants||[];
+  const requested=params.get("variant");
+  const chosen=variants.includes(requested)?modelVariantMedia(product,requested)
+    :initialModelVariant(product,variants.map(v=>modelVariantMedia(product,v)));
+  const example=product.id?typeExample(product.id):null;
+  const media=product.id?{photo:example?.src,caption:example?exampleLabel(example):""}
+    :modelGalleryMedia(product,chosen);
+  const options=variants.map(variant=>'<option'+(variant===chosen?.v?" selected":"")+' value="'+esc(variant)+'">'+esc(variant)+'</option>').join("");
+  return '<div class="showroom-preview">'
+    +StoreStudio.markup(product.id||"",{product:{name:product.name,dept:product.dept,variant:chosen?.v},showroom:true,auto:true})
+    +'<div class="showroom-product"><p class="card-cat">'+esc(deptName(product.dept))+'</p><h2>'+esc(product.name)+'</h2>'
+    +'<div class="showroom-photo">'+productImage(media.photo,true,product.dept)+'</div>'
+    +(media.caption?'<p class="showroom-caption">'+esc(media.caption)+'</p>':"")
+    +(options?'<label>Variant <select id="showroom-variant">'+options+'</select></label>':"")
+    +'<a class="btn btn-blue" href="'+esc(product.route)+'">View product</a></div></div>';
+}
+function viewShowroom(params){
+  const products=showroomProducts();
+  const dept=params.get("dept")||"";
+  const query=params.get("q")||"";
+  const wanted=tokens(query);
+  const matches=[...products.values()].filter(product=>(!dept||dept===product.dept)&&wanted.every(word=>[...product.words].some(term=>term.startsWith(word))));
+  const pageSize=20;
+  const pageCount=Math.max(1,Math.ceil(matches.length/pageSize));
+  const page=Math.min(pageCount,Math.max(1,parseInt(params.get("page"),10)||1));
+  const offset=(page-1)*pageSize;
+  const visible=matches.slice(offset,offset+pageSize);
+  const selected=products.get(params.get("item"))||visible[0];
+  const options=accessoryDepts().map(d=>'<option value="'+d.id+'"'+(dept===d.id?" selected":"")+'>'+esc(d.name)+'</option>').join("");
+  const cards=visible.map(product=>{
+    const example=product.id?typeExample(product.id):listingModelExample(product);
+    const photo=example?.src||(product.id?null:entryPhoto(product));
+    return '<a class="showroom-card" href="'+esc(showroomLink(params,{item:product.route,variant:null}))+'"'
+      +(product===selected?' aria-current="true"':"")+'><span class="showroom-card-photo">'+productImage(photo,false,product.dept)
+      +(example?exampleBadge(example):"")+'</span><strong>'+esc(product.name)+'</strong></a>';
+  }).join("");
   return head("#/","Back to Home",'<a href="#/">Home</a> / 3D Showroom',"3D Showroom",
-    "Choose a model, drag to rotate, or play the 540° turn.")
-  +'<div class="wrap showroom-wrap">'+StoreStudio.markup("t76",{picker:true,auto:true})
-  +'<div class="product-media-actions"><button type="button" class="btn btn-ghost" data-share-page>Share showroom</button>'
-  +'<a class="btn btn-blue" href="#/shop">Shop accessories</a></div></div>';
+    "Browse the catalog and rotate products through 540°.")
+  +'<div class="wrap showroom-wrap">'
+  +'<form id="showroom-search" class="showroom-search"><label>Find a product<input type="search" name="q" value="'+esc(query)+'" placeholder="Search by model, brand or type"></label>'
+  +'<label>Category<select name="dept"><option value="">All categories</option>'+options+'</select></label>'
+  +'<button class="btn btn-blue" type="submit">Show products</button></form>'
+  +(selected?showroomPreview(selected,params):"")
+  +'<div class="toolbar" id="showroom-results"><span class="count-line">'+(matches.length?(offset+1)+'–'+(offset+visible.length)+' of '+matches.length+' products':'No products found')+'</span>'
+  +'<button type="button" class="btn btn-ghost" data-share-page>Share showroom</button></div>'
+  +(cards?'<div class="showroom-catalog">'+cards+'</div>':'<p class="sel-note">Try another model, brand or category.</p>')
+  +(pageCount>1?'<nav class="showroom-pages" aria-label="Showroom pages">'
+    +(page>1?'<a class="btn btn-ghost" data-showroom-page href="'+esc(showroomLink(params,{page:page-1,item:null,variant:null}))+'">Previous</a>':"")
+    +'<span>Page '+page+' of '+pageCount+'</span>'
+    +(page<pageCount?'<a class="btn btn-blue" data-showroom-page href="'+esc(showroomLink(params,{page:page+1,item:null,variant:null}))+'">Next</a>':"")+'</nav>':"")
+  +'</div>';
 }
 function viewTools(){
   const cmp=[...compare].map(id=>byId(id)).filter(Boolean);
@@ -1901,7 +1975,7 @@ function render(){
   else if(parts[0]==="guides"){html=viewGuides();nav="guides";}
   else if(parts[0]==="help"){html=viewHelp();nav="help";}
   else if(parts[0]==="tools"){html=viewTools();nav="help";}
-  else if(parts[0]==="showroom"){html=viewShowroom();nav="showroom";}
+  else if(parts[0]==="showroom"){html=viewShowroom(params);nav="showroom";}
   else if(parts[0]==="sell"){html=viewSell();nav="help";}
   else if(parts[0]==="admin"){html=viewAdmin();nav="help";}
   else if(parts[0]==="menu"){html=viewMenu();nav="home";}
@@ -1912,6 +1986,7 @@ function render(){
   document.querySelectorAll("[data-topnav]").forEach(a=>a.classList.toggle("on",a.dataset.topnav===nav));
   window.scrollTo(0,0);
   bindView();
+  if(parts[0]==="showroom"&&params.has("page")&&!params.has("item"))document.getElementById("showroom-results")?.scrollIntoView();
   syncCart();
 }
 function goSearch(q){q=(q||"").trim();location.hash=q?"#/products?q="+encodeURIComponent(q):"#/search";}
@@ -1929,6 +2004,15 @@ async function shareStorePage(){
 function bindView(){
   initCarousels();
   StoreStudio.bind(document.getElementById("app"));
+  const showroomSearch=document.getElementById("showroom-search");
+  showroomSearch?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const fields=new FormData(showroomSearch);
+    location.hash=showroomLink(new URLSearchParams(),{q:fields.get("q").trim(),dept:fields.get("dept")});
+  });
+  document.getElementById("showroom-variant")?.addEventListener("change",event=>{
+    location.hash=showroomLink(parseRoute().params,{variant:event.target.value});
+  });
   const hs=document.getElementById("hero-search");
   if(hs)hs.addEventListener("submit",e=>{e.preventDefault();goSearch(document.getElementById("hero-q").value);});
   const ps=document.getElementById("page-search");
