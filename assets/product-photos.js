@@ -1709,6 +1709,698 @@ const EXAMPLE_PHOTOS = {
         "illustration": true,
         "typeIllustration": true
       }
+    },
+    "Samsung Galaxy S24 Cover": {
+      "Clear TPU": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-0-25bd089eba.webp",
+        "model": "Nillkin Nature TPU Pro Series case · 17998",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s24-accessories/nillkin-samsung-galaxy-s24-nature-tpu-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8643/800 (6)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-0-6deb0cbbde.webp",
+        "model": "Nillkin Nature TPU Pro Magnetic case · 18002",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s24-accessories/nillkin-samsung-galaxy-s24-nature-tpu-pro-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8647/800 (6)-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S24+ Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-1-dc87cbf090.webp",
+        "model": "Nillkin Nature TPU Pro Magnetic case · 18003",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s24-plus-accessories/nillkin-samsung-galaxy-s24-plus-galaxy-s24-nature-tpu-pro-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8648/800 (3)-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S24 Ultra Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-2-728c2720c9.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17992",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s24-ultra-accessories/nillkin-samsung-galaxy-s24-ultra-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8636/800X800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-2-e2ab1a350e.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17993",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s24-ultra-accessories/nillkin-samsung-galaxy-s24-ultra-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8638/800 (6)-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S25 Cover": {
+      "Clear TPU": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-3-a105084e51.webp",
+        "model": "Nillkin Nature TPU Pro Series case · 18382",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s25-accessories/nillkin-samsung-galaxy-s25-nature-tpu-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9034/800_03-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-3-9ffba49a33.webp",
+        "model": "Nillkin Nature TPU Pro Magnetic case · 18384",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s25-accessories/nillkin-samsung-galaxy-s25-nature-tpu-pro-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9036/800_02-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S25+ Cover": {
+      "Clear TPU": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-4-870c96c273.webp",
+        "model": "Nillkin Nature TPU Pro Series case · 18373",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s25-plus-accessories/nillkin-samsung-galaxy-s25-plus-galaxy-s25-nature-tpu-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9025/800_02-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-4-532c4777fe.webp",
+        "model": "Nillkin Nature TPU Pro Magnetic case · 18375",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-s25-plus-accessories/nillkin-samsung-galaxy-s25-plus-galaxy-s25-nature-tpu-pro-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9027/800_03-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S25 Edge Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-6-400d6be38f.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18502",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-s25-edge-accessories/nillkin-samsung-galaxy-s25-edge-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9154/800_13-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-6-e74c5c1c1d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18503",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-s25-edge-accessories/nillkin-samsung-galaxy-s25-edge-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9155/800_06-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy S25 FE Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-0-7-97b4e8eea8.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18625",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung--galaxy-s25-fe-accessories/nillkin-samsung-galaxy-s25-fe-s25-fan-edition-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9277/800_06-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy A16 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-2-fe00c1fccb.webp",
+        "model": "Nillkin Super Frosted Shield Matte cover case · 18331",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a16-5g-accessories/nillkin-samsung-galaxy-a16-5g-frosted",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8981/800_12-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-2-c30e69f3fe.webp",
+        "model": "Nillkin CamShield camera cover case · 18332",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a16-5g-accessories/nillkin-samsung-galaxy-a16-5g-camshield-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8982/800_06-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy A17 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-3-9b67cfa8e8.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18633",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-a17-accessories/nillkin-samsung-galaxy-a17-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9286/800_03-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-3-c06469f050.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18638",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-a17-accessories/nillkin-samsung-galaxy-a17-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9291/800_06-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy A26 5G Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-4-b86963653a.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18456",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a26-5g-accessories/nillkin-samsung-galaxy-a26-5g-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9108/1 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-4-002c44b9ba.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18457",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a26-5g-accessories/nillkin-samsung-galaxy-a26-5g-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9109/800_06-800x800.jpg"
+      }
+    },
+    "Samsung Galaxy A56 5G Cover": {
+      "Clear TPU": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-8-df3e015617.webp",
+        "model": "Nillkin Nature TPU Pro Series case · 18469",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a56-5g-accessories/nillkin-samsung-galaxy-a56-5g-nature-tpu-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9121/800_02-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-0-0-2-8-d4e8f8a3f2.webp",
+        "model": "Nillkin Nature TPU Pro Magnetic case · 18468",
+        "source": "https://nillkin.org/smartphone-accessories/samsung-phones-accessories/samsung-galaxy-a56-5g-accessories/nillkin-samsung-galaxy-a56-5g-nature-tpu-pro-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9120/800_03-800x800.jpg"
+      }
+    },
+    "Xiaomi 14 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-0-29070ece32.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17954",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14-accessories/nillkin-xiaomi-14-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8597/800_06-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-0-0b4dd030aa.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17953",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14-accessories/nillkin-xiaomi-14-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8596/800_12-800x800.jpg"
+      }
+    },
+    "Xiaomi 14T Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-1-305908cb3e.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18321",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14t-accessories/nillkin-xiaomi-14t-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8971/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-1-bf6a52844d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18344",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14t-accessories/nillkin-xiaomi-14t-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8994/800x800 (6)-800x800.jpg"
+      }
+    },
+    "Xiaomi 14T Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-2-1c43c2f264.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18317",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14t-pro-accessories/nillkin-xiaomi-14t-pro-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8967/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-2-8e81eaf4c2.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18319",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-14t-pro-accessories/nillkin-xiaomi-14t-pro-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8969/800x800 (6)-800x800.jpg"
+      }
+    },
+    "Xiaomi 15 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-3-b33ba3adbf.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18349",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-15-accessories/nillkin-xiaomi-15-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9000/6-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-3-0af98e2d5c.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18348",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-15-accessories/nillkin-xiaomi-15-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8999/12-800x800.jpg"
+      }
+    },
+    "Xiaomi 15 Ultra Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-4-16e80b4d42.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18481",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-15-ultra-accessories/nillkin-xiaomi-15-ultra-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9133/800x800 (6)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-0-4-ba907f4cfe.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18482",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-15-ultra-accessories/nillkin-xiaomi-15-ultra-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9134/800x800 (12)-800x800.jpg"
+      }
+    },
+    "POCO X7 Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-6-c88d6f08b6.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18464",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-poco-x7-pro-accessories/nillkin-xiaomi-poco-x7-pro-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9116/1 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-6-3475ea2f05.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18465",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-poco-x7-pro-accessories/nillkin-xiaomi-poco-x7-pro-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9117/800_06-800x800.jpg"
+      }
+    },
+    "POCO F6 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-7-429fb9bb80.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18155",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-redmi-turbo-3-accessories/nillkin-xiaomi-redmi-turbo-3-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8802/800_22-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-7-62d0b5a7e7.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18156",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-redmi-turbo-3-accessories/nillkin-xiaomi-redmi-turbo-3-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8803/800_21-800x800.jpg"
+      }
+    },
+    "POCO F7 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-8-ba39f4fb92.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18570",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-poco-f7-accessories/nillkin-xiaomi-poco-f7-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9222/800_03-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-2-0-3-8-1550750780.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18568",
+        "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-poco-f7-accessories/nillkin-xiaomi-poco-f7-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9220/800_06-800x800.jpg"
+      }
+    },
+    "Infinix Note 40 Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-3-0-0-1-b91b430edf.webp",
+        "model": "Nillkin Super Frosted Shield Matte cover case · 18151",
+        "source": "https://nillkin.org/smartphone-accessories/infinix-brand-phone-accessories/infinix-note-40-pro-plus-accessories/nillkin-infinix-note-40-pro-note-40-pro-plus-5g-note-40-pro-5g-frosted",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8798/7-800x800.jpg"
+      }
+    },
+    "Oppo Find X8 Cover": {
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-6-0-2-0-9568136209.webp",
+        "model": "Nillkin Camshield Prop Magnetic Camera protective cover case · 18360",
+        "source": "https://nillkin.org/smartphone-accessories/oppo-phones-accessories/oppo-find-x8-accessories/nillkin-oppo-find-x8-camshield-prop-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9012/1 (3)-800x800.jpg"
+      }
+    },
+    "Oppo Find X8 Pro Cover": {
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-6-0-2-1-85d9d8bd57.webp",
+        "model": "Nillkin Camshield Prop Magnetic Camera protective cover case · 18362",
+        "source": "https://nillkin.org/smartphone-accessories/oppo-phones-accessories/oppo-find-x8-pro-accessories/nillkin-oppo-find-x8-pro-camshield-prop-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9014/1 (4)-800x800.jpg"
+      }
+    },
+    "Huawei Pura 70 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-0-6111414627.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18192",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-pura-70-accessories/nillkin-huawei-pura-70-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8839/800_22-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-0-cfceb1fc3a.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18166",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-pura-70-accessories/nillkin-huawei-pura-70-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8813/800_24-800x800.jpg"
+      }
+    },
+    "Huawei Mate 60 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-2-60e34d0218.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17917",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-mate-60-accessories/nillkin-huawei-mate-60-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8558/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-2-b81b6c1fd3.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17916",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-mate-60-accessories/nillkin-huawei-mate-60-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8557/800_12-800x800.jpg"
+      }
+    },
+    "Huawei Mate X6 Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-3-1b7225e3ee.webp",
+        "model": "Nillkin CarboProp Magnetic Cover version Aramid fiber armor case · 18528",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-mate-x6-accessories/nillkin-huawei-mate-x6-carboprop-magnetic-magsafe-aramid-fiber-cover-version",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9180/1 (3)-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-9-0-0-3-968e587869.webp",
+        "model": "Nillkin Frosted shield Prop Camera protective cover case · 18441",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-mate-x6-accessories/nillkin-huawei-mate-x6-frosted-shield-prop",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9093/800x800 (2)-800x800.jpg"
+      }
+    },
+    "OnePlus 11 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-0-063320f95b.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17668",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-11-accessories/nillkin-oneplus-11-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8303/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-0-d7eee4c171.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17766",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-11-accessories/nillkin-oneplus-11-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8403/800x800 (6)-800x800.jpg"
+      }
+    },
+    "OnePlus 12 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-1-5ebc6920ed.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18064",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-12-accessories/nillkin-oneplus-12-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8709/12-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-1-7f0a46c5df.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18070",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-12-accessories/nillkin-oneplus-12-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8715/12-800x800.jpg"
+      }
+    },
+    "OnePlus 13 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-2-2fb6426c2d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18353",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-13-accessories/nillkin-oneplus-13-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9004/800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-2-f10c19f4c7.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18354",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-13-accessories/nillkin-oneplus-13-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9005/800 (6)-800x800.jpg"
+      }
+    },
+    "OnePlus 13R Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-3-32a275c343.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18445",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-ace-5-pro-accessories/nillkin-oneplus-ace-5-oneplus-ace-5-pro-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9097/1600(2)_06-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-3-347465c0a7.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18443",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-ace-5-pro-accessories/nillkin-oneplus-ace-5-oneplus-ace-5-pro-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9095/800_06-800x800.jpg"
+      }
+    },
+    "OnePlus 13s Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-4-799a06fc35.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18530",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-13t-accessories/nillkin-oneplus-13t-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9182/800_06-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-0-4-63e5eb3c9e.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18529",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-13t-accessories/nillkin-oneplus-13t-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9181/800_06-800x800.jpg"
+      }
+    },
+    "OnePlus Nord 4 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-1-0-0e581a207a.webp",
+        "model": "Nillkin Super Frosted Shield Matte cover case · 18295",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-nord-4-5g-accessories/nillkin-oneplus-nord-4-5g-frosted",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8944/800_06-800x800.jpg"
+      }
+    },
+    "OnePlus Nord CE4 Lite Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-1-2-e12d6c04c5.webp",
+        "model": "Nillkin Super Frosted Shield Matte cover case · 18254",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-nord-ce4-lite-accessories/nillkin-oneplus-nord-ce4-lite-ce-4-lite-frosted",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8903/800_12-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-1-2-80688e6457.webp",
+        "model": "Nillkin CamShield camera cover case · 18240",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-nord-ce4-lite-accessories/nillkin-oneplus-nord-ce4-lite-ce-4-lite-camshield-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8889/800x800 (12)-800x800.jpg"
+      }
+    },
+    "OnePlus Nord 5 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-1-3-ce600e8f5f.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18576",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-nord-5-accessories/nillkin-oneplus-nord-5-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9228/800_03-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-11-0-1-3-544e2d7a20.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18577",
+        "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-nord-5-accessories/nillkin-oneplus-nord-5-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9229/800_06-800x800.jpg"
+      }
+    },
+    "Google Pixel 7 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-0-3c2ad91182.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17542",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7-accessproes/nillkin-google-pixel-7-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8174/800 (8)-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-0-12af530255.webp",
+        "model": "Nillkin CamShield Pro cover case · 17538",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7-accessproes/nillkin-google-pixel-7-camshield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8170/800 (9)-800x800.jpg"
+      }
+    },
+    "Google Pixel 7 Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-1-d04d7b463d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17541",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7-pro-accessories/nillkin-google-pixel-7-pro-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8173/800 (13)-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-1-195faea200.webp",
+        "model": "Nillkin CamShield Pro cover case · 17543",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7-pro-accessories/nillkin-google-pixel-7-pro-camshield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8175/800 (8)-800x800.jpg"
+      }
+    },
+    "Google Pixel 7a Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-2-e4b903f6d1.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17767",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7a-accessories/nillkin-google-pixel-7a-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8404/800x800 (12)-800x800.jpg"
+      },
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-2-a84698e4b4.webp",
+        "model": "Nillkin CamShield Pro cover case · 17762",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-7a-accessories/nillkin-google-pixel-6a-camshield-pro-1",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8399/800x800 (6)-800x800.jpg"
+      }
+    },
+    "Google Pixel 8 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-3-2a6de76eac.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17942",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8-accessories/nillkin-google-pixel-8-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8584/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-3-48c55bdd94.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17974",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8-accessories/nillkin-google-pixel-8-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8617/800x800 (6)-800x800.jpg"
+      }
+    },
+    "Google Pixel 8 Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-4-1b3646e50a.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 17772",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8-pro-accessories/nillkin-google-pixel-8-pro-frosted-shield-pro-1",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8409/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-4-7dacd5218d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 17973",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8-pro-accessories/nillkin-google-pixel-8-pro-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8616/800_12-800x800.jpg"
+      }
+    },
+    "Google Pixel 8a Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-5-a87712a723.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18104",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8a-accessories/nillkin-google-pixel-8a-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8749/800x800 (12)-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-5-8791fc6b28.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18108",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-8a-accessories/nillkin-google-pixel-8a-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8753/800x800 (6)-800x800.jpg"
+      }
+    },
+    "Google Pixel 9 Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-6-4b91ef594d.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18178",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-9-pro-accessories/nillkin-google-pixel-9-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8825/800_22-800x800.jpg"
+      },
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-6-e32e0c3f16.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18179",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-9-pro-accessories/nillkin-google-pixel-9-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8826/800_24-800x800.jpg"
+      }
+    },
+    "Google Pixel 9 Pro Cover": {
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-7-9598685cea.webp",
+        "model": "Nillkin CamShield Pro cover case · 18144",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-9-pro-accessories/nillkin-google-pixel-9-camshield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-8791/800x800 (5)-800x800.jpg"
+      }
+    },
+    "Google Pixel 10 Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-10-fd77ebbb7e.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case Clear version · 18692",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-10-accessories/nillkin-google-pixel-10-pixel-10-pro-frosted-shield-pro-magnetic-case-clear-version",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9345/800_06-800x800.jpg"
+      }
+    },
+    "Google Pixel 10 Pro Cover": {
+      "Hard PC": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-11-6db8bf44a3.webp",
+        "model": "Nillkin Super Frosted Shield Pro Matte cover case · 18653",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-10-accessories/nillkin-google-pixel-10-pixel-10-pro-frosted-shield-pro",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9306/800_06-800x800.jpg"
+      }
+    },
+    "Google Pixel 10 Pro XL Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-12-8a247e7042.webp",
+        "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18537",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-10-pro-xl-accessories/nillkin-google-pixel-10-pro-xl-frosted-shield-pro-magnetic-case",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9189/800 (6)-800x800.jpg"
+      }
+    },
+    "Google Pixel 10 Pro Fold Cover": {
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-12-0-0-13-3dad8fb71f.webp",
+        "model": "Nillkin Super Frosted Shield Prop Magnetic Transparent Lens Guard Edition Matte cover case · 18681",
+        "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-10-pro-fold-accessories/nillkin-google-pixel-10-pro-fold-frosted-shield-prop-magnetic-transparent-lens-guard-edition",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9334/1 (1)-800x800.jpg"
+      }
+    },
+    "Tecno Camon 40 Cover": {
+      "Shockproof armor": {
+        "src": "assets/product-photos/device-accessory-d02-4-0-0-1-d27ee8dcdb.webp",
+        "model": "XUNDD TECNO Camon 40 4G · 6601154920A",
+        "source": "https://www.tvcmall.com/details/xundd-for-tecno-camon-40-4g-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601154920a.html",
+        "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601154920A-1.webp?v=20250903185106"
+      }
+    },
+    "Vivo V50 Cover": {
+      "Shockproof armor": {
+        "src": "assets/product-photos/device-accessory-d02-5-0-0-4-ed21fd7b7e.webp",
+        "model": "XUNDD vivo V50 5G · 6601143857A",
+        "source": "https://www.tvcmall.com/details/xundd-for-vivo-v50-5g-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601143857a.html",
+        "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601143857A-1.webp?v=20250901165350"
+      }
+    },
+    "Realme C75 Cover": {
+      "Shockproof armor": {
+        "src": "assets/product-photos/device-accessory-d02-7-0-1-4-f091a99439.webp",
+        "model": "XUNDD realme C75 4G · 6601139585A",
+        "source": "https://www.tvcmall.com/details/xundd-for-realme-c75-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601139585a.html",
+        "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601139585A-1.webp?v=20250901165352"
+      }
+    },
+    "Nokia Skyline Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-10-0-1-2-ef013ffe38.webp",
+        "model": "HMD Skyline Silicone Case",
+        "source": "https://www.hmd.com/en_int/hmd-skyline-silicone-case",
+        "imageSource": "https://www.hmd.com/cdn/images/nsyec4mj/production/b2a923756bae1c394fa431fbd73a01840f0f98b5-1200x630.jpg?w=1200"
+      }
+    },
+    "iPhone 16 Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-7-14ad9aaf2e.webp",
+        "model": "Apple iPhone 16 Silicone Case with MagSafe · MYY63ZM/A",
+        "source": "https://www.apple.com/shop/product/myy63zm/a/iphone-16-silicone-case-with-magsafe-ultramarine",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MYY63?wid=600&hei=600&fmt=jpeg&qlt=90"
+      }
+    },
+    "iPhone 17 Pro Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-14-53d6227ede.webp",
+        "model": "Apple iPhone 17 Pro Silicone Case · MGFK4ZM/A",
+        "source": "https://www.apple.com/shop/product/mgfk4zm/a/iphone-17-pro-silicone-case-with-magsafe-black",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MGFK4?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "iPhone 17 Pro Max Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-15-218d3f0db7.webp",
+        "model": "Apple iPhone 17 Pro Max Silicone Case · MHW64ZM/A",
+        "source": "https://www.apple.com/shop/product/mhw64zm/a/iphone-17-pro-max-silicone-case-with-magsafe-bright-guava",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MHW64?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "iPhone 16e Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-11-4dcd297183.webp",
+        "model": "Apple iPhone 16e Silicone Case · MD3N4ZM/A",
+        "source": "https://www.apple.com/shop/product/md3n4zm/a/iphone-16e-silicone-case-black",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MD3N4?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "iPhone 16 Pro Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-9-96e5c494e7.webp",
+        "model": "Apple iPhone 16 Pro Silicone Case · MYYJ3ZM/A",
+        "source": "https://www.apple.com/shop/product/myyj3zm/a/iphone-16-pro-silicone-case-with-magsafe-black",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MYYJ3?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "iPhone 16 Plus Cover": {
+      "Silicone soft": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-8-d90aa3b4f4.webp",
+        "model": "Apple iPhone 16 Plus Silicone Case · MYY93ZM/A",
+        "source": "https://www.apple.com/shop/product/myy93zm/a/iphone-16-plus-silicone-case-with-magsafe-black",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MYY93?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "iPhone 17 Air Cover": {
+      "MagSafe magnetic ring": {
+        "src": "assets/product-photos/device-accessory-d02-1-0-0-13-0664160dc7.webp",
+        "model": "Apple iPhone Air Case with MagSafe · MGH34LL/A",
+        "source": "https://www.apple.com/shop/product/mgh34ll/a/iphone-air-case-with-magsafe-frost",
+        "imageSource": "https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MGH34?wid=600&hei=600&fmt=jpeg&qlt=88"
+      }
+    },
+    "Anker Soundcore Life Q20/Q30": {
+      "Over-ear Bluetooth": {
+        "src": "assets/product-photos/device-accessory-d02-18-2-0-3-042b26feb8.webp",
+        "model": "Soundcore Life Q30 A3028",
+        "source": "https://www.soundcore.com/eu/products/a3028011",
+        "imageSource": "https://cdn.shopify.com/s/files/1/0515/5553/2976/files/A3028013_product_image_01_V1.png?v=1762424260&width=600"
+      }
+    },
+    "Motorola Edge 50 Cover": {
+      "Shockproof armor": {
+        "src": "assets/product-photos/device-accessory-d02-13-0-0-5-aa212e55e3.webp",
+        "model": "Motorola Edge 50 Original Anti-Impact Case",
+        "source": "https://www.motorola.com.br/capa-protetora-original-motorola-anti-impacto-edge-50/p?idsku=1591",
+        "imageSource": "https://brmotorolanew.vtexassets.com/assets/vtex.file-manager-graphql/images/bddab9f8-4b40-4c6d-b53a-d115cbdb442c___2490997464f39d4629a1ba53d9f7954e.webp"
+      }
+    },
+    "Honor 400 Pro Cover": {
+      "Shockproof armor": {
+        "src": "assets/product-photos/device-accessory-d02-8-0-2-4-baf9e147d7.webp",
+        "model": "XUNDD Honor 400 Pro 5G (Global) · 6601159533A",
+        "source": "https://www.tvcmall.com/details/xundd-for-honor-400-pro-5g-global-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601159533a.html",
+        "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601159533A-1.webp?v=20250901171315"
+      }
+    },
+    "Honor Magic 7 Pro Cover": {
+      "Camera-protection": {
+        "src": "assets/product-photos/device-accessory-d02-8-0-0-2-aeae9602e9.webp",
+        "model": "Nillkin CamShield Prop Magnetic for Honor Magic 7 Pro",
+        "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-honor-7-pro-accessories/nillkin-huawei-honor-magic-7-pro-camshield-prop-magnetic",
+        "imageSource": "https://nillkin.org/image/cache/data/product-9022/2-800x800.jpg"
+      }
+    },
+    "Oraimo FreePods series": {
+      "TWS earbuds": {
+        "src": "assets/product-photos/pk-ref-d10-0-7-b87c1cd07b.webp",
+        "model": "Oraimo FreePods Neo OTW-330S",
+        "source": "https://priceoye.pk/wireless-earbuds/oraimo/oraimo-freepods-neo-true-wireless-earbuds-otw-330s",
+        "imageSource": "https://images.priceoye.pk/oraimo-freepods-neo-true-wireless-earbuds-otw-330s-pakistan-priceoye-4oskz.jpeg"
+      }
     }
   },
   "navigation": {
@@ -2071,6 +2763,474 @@ const EXAMPLE_PHOTOS = {
     "#/category/D10": {
       "src": "assets/product-photos/sony-wh-1000xm5-5e560936.webp",
       "model": "Sony WH-1000XM5"
+    },
+    "#/category/D01": {
+      "src": "assets/product-photos/example-s25-ultra-spigen-liquid-crystal-1b6b4dc4.webp",
+      "model": "Spigen Liquid Crystal ACS08948",
+      "example": true
+    },
+    "#/category/D03": {
+      "model": "Lenovo ThinkPad X1 Carbon Gen 12",
+      "src": "assets/product-photos/laptop-nav-lenovo-33d41371.webp",
+      "source": "https://www.lenovo.com/gb/en/p/laptops/thinkpad/thinkpadx1/thinkpad-x1-carbon-gen-12-14-inch-intel/len101t0083",
+      "imageSource": "https://p3-ofp.static.pub/fes/cms/2024/07/05/05dhzg0lrtq4i0d3wxqyjjakwmbmzr331426.png"
+    },
+    "#/brand/D02/0/0": {
+      "src": "assets/product-photos/example-s25-ultra-spigen-liquid-crystal-1b6b4dc4.webp",
+      "model": "Spigen Liquid Crystal ACS08948",
+      "example": true
+    },
+    "#/brand/D02/1/0": {
+      "src": "assets/product-photos/example-apple-silicone-case-mgf04zm-a-af910258.webp",
+      "model": "Apple Silicone Case MGF04ZM/A",
+      "example": true
+    },
+    "#/brand/D02/2/0": {
+      "src": "assets/product-photos/device-accessory-d02-2-0-0-4-ba907f4cfe.webp",
+      "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18482",
+      "source": "https://nillkin.org/smartphone-accessories/xiaomi-phones-accessories/xiaomi-15-ultra-accessories/nillkin-xiaomi-15-ultra-frosted-shield-pro-magnetic-case",
+      "imageSource": "https://nillkin.org/image/cache/data/product-9134/800x800 (12)-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/3/0": {
+      "src": "assets/product-photos/device-accessory-d02-3-0-0-1-b91b430edf.webp",
+      "model": "Nillkin Super Frosted Shield Matte cover case · 18151",
+      "source": "https://nillkin.org/smartphone-accessories/infinix-brand-phone-accessories/infinix-note-40-pro-plus-accessories/nillkin-infinix-note-40-pro-note-40-pro-plus-5g-note-40-pro-5g-frosted",
+      "imageSource": "https://nillkin.org/image/cache/data/product-8798/7-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/4/0": {
+      "src": "assets/product-photos/device-accessory-d02-4-0-0-1-d27ee8dcdb.webp",
+      "model": "XUNDD TECNO Camon 40 4G · 6601154920A",
+      "source": "https://www.tvcmall.com/details/xundd-for-tecno-camon-40-4g-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601154920a.html",
+      "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601154920A-1.webp?v=20250903185106",
+      "example": true
+    },
+    "#/brand/D02/5/0": {
+      "src": "assets/product-photos/device-accessory-d02-5-0-0-4-ed21fd7b7e.webp",
+      "model": "XUNDD vivo V50 5G · 6601143857A",
+      "source": "https://www.tvcmall.com/details/xundd-for-vivo-v50-5g-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601143857a.html",
+      "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601143857A-1.webp?v=20250901165350",
+      "example": true
+    },
+    "#/brand/D02/6/0": {
+      "src": "assets/product-photos/device-accessory-d02-6-0-2-1-85d9d8bd57.webp",
+      "model": "Nillkin Camshield Prop Magnetic Camera protective cover case · 18362",
+      "source": "https://nillkin.org/smartphone-accessories/oppo-phones-accessories/oppo-find-x8-pro-accessories/nillkin-oppo-find-x8-pro-camshield-prop-magnetic",
+      "imageSource": "https://nillkin.org/image/cache/data/product-9014/1 (4)-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/7/0": {
+      "src": "assets/product-photos/device-accessory-d02-7-0-1-4-f091a99439.webp",
+      "model": "XUNDD realme C75 4G · 6601139585A",
+      "source": "https://www.tvcmall.com/details/xundd-for-realme-c75-case-dropproof-tpu-acrylic-clear-back-phone-cover-sku6601139585a.html",
+      "imageSource": "https://img.tvcmall.com/dynamic/uploads/details/220x220_6601139585A-1.webp?v=20250901165352",
+      "example": true
+    },
+    "#/brand/D02/8/0": {
+      "src": "assets/product-photos/device-accessory-d02-8-0-0-2-aeae9602e9.webp",
+      "model": "Nillkin CamShield Prop Magnetic for Honor Magic 7 Pro",
+      "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-honor-7-pro-accessories/nillkin-huawei-honor-magic-7-pro-camshield-prop-magnetic",
+      "imageSource": "https://nillkin.org/image/cache/data/product-9022/2-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/9/0": {
+      "src": "assets/product-photos/device-accessory-d02-9-0-0-0-cfceb1fc3a.webp",
+      "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18166",
+      "source": "https://nillkin.org/smartphone-accessories/huawei-phones-accessories/huawei-pura-70-accessories/nillkin-huawei-pura-70-frosted-shield-pro-magnetic-case",
+      "imageSource": "https://nillkin.org/image/cache/data/product-8813/800_24-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/10/0": {
+      "src": "assets/product-photos/device-accessory-d02-10-0-1-2-ef013ffe38.webp",
+      "model": "HMD Skyline Silicone Case",
+      "source": "https://www.hmd.com/en_int/hmd-skyline-silicone-case",
+      "imageSource": "https://www.hmd.com/cdn/images/nsyec4mj/production/b2a923756bae1c394fa431fbd73a01840f0f98b5-1200x630.jpg?w=1200",
+      "example": true
+    },
+    "#/brand/D02/11/0": {
+      "src": "assets/product-photos/device-accessory-d02-11-0-0-2-f10c19f4c7.webp",
+      "model": "Nillkin Super Frosted Shield Pro Magnetic Matte cover case · 18354",
+      "source": "https://nillkin.org/smartphone-accessories/oneplus-accessories/oneplus-13-accessories/nillkin-oneplus-13-frosted-shield-pro-magnetic-case",
+      "imageSource": "https://nillkin.org/image/cache/data/product-9005/800 (6)-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/12/0": {
+      "src": "assets/product-photos/device-accessory-d02-12-0-0-7-9598685cea.webp",
+      "model": "Nillkin CamShield Pro cover case · 18144",
+      "source": "https://nillkin.org/smartphone-accessories/google-smartphones-accessories/google-pixel-9-pro-accessories/nillkin-google-pixel-9-camshield-pro",
+      "imageSource": "https://nillkin.org/image/cache/data/product-8791/800x800 (5)-800x800.jpg",
+      "example": true
+    },
+    "#/brand/D02/13/0": {
+      "src": "assets/product-photos/device-accessory-d02-13-0-0-5-aa212e55e3.webp",
+      "model": "Motorola Edge 50 Original Anti-Impact Case",
+      "source": "https://www.motorola.com.br/capa-protetora-original-motorola-anti-impacto-edge-50/p?idsku=1591",
+      "imageSource": "https://brmotorolanew.vtexassets.com/assets/vtex.file-manager-graphql/images/bddab9f8-4b40-4c6d-b53a-d115cbdb442c___2490997464f39d4629a1ba53d9f7954e.webp",
+      "example": true
+    },
+    "#/brand/D02/14/0": {
+      "src": "assets/product-photos/phone-case-illustration-b7c3df9c.webp",
+      "illustration": true,
+      "model": "Phone case"
+    },
+    "#/brand/D02/15/0": {
+      "src": "assets/product-photos/phone-case-illustration-b7c3df9c.webp",
+      "illustration": true,
+      "model": "Phone case"
+    },
+    "#/sub/D02/16": {
+      "src": "assets/product-photos/pk-ref-brand-d02-16-8-874d74130b.webp",
+      "model": "Xiaomi 3A USB-A to USB-C Cable (White, 1 m)",
+      "source": "https://mistore.pk/products/xiaomi-3a-usb-a-to-usb-c-cable",
+      "imageSource": "https://mistore.pk/cdn/shop/files/Xiaomi3AUSB-AtoUSB-CCable_1m..jpg?v=1756209037&width=720"
+    },
+    "#/sub/D02/17": {
+      "src": "assets/product-photos/pk-ref-brand-d02-17-9-a69ad8559c.webp",
+      "model": "Apple 20W USB-C Power Adapter (3-pin)",
+      "source": "https://www.shophive.com/apple-20w-usb-c-3-pin-power-adapter/",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/a/p/apple_20w_usb-c_3_pin_power_adapter_mhjf3.jpg"
+    },
+    "#/sub/D02/18": {
+      "src": "assets/product-photos/pk-ref-d10-0-7-b87c1cd07b.webp",
+      "model": "Oraimo FreePods Neo OTW-330S",
+      "source": "https://priceoye.pk/wireless-earbuds/oraimo/oraimo-freepods-neo-true-wireless-earbuds-otw-330s",
+      "imageSource": "https://images.priceoye.pk/oraimo-freepods-neo-true-wireless-earbuds-otw-330s-pakistan-priceoye-4oskz.jpeg"
+    },
+    "#/sub/D02/19": {
+      "src": "assets/product-photos/baseus-22-5w-ebb235ff.webp",
+      "model": "Baseus Picogo Air AM71 3C Magnetic Power Bank 5000mAh 22.5W",
+      "example": true
+    },
+    "#/sub/D02/20": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Tempered-glass screen protector"
+    },
+    "#/sub/D10/0": {
+      "src": "assets/product-photos/pk-ref-brand-d10-0-0-2eccd34284.webp",
+      "model": "Apple AirPods 4 (standard, white)",
+      "source": "https://priceoye.pk/wireless-earbuds/apple/apple-airpods-4",
+      "imageSource": "https://www.apple.com/newsroom/images/2024/09/apple-introduces-airpods-4/article/Apple-AirPods-4-with-case-240909_big.jpg.large.jpg"
+    },
+    "#/sub/D04/1": {
+      "model": "UGREEN Revodok 6-in-1 USB-C Hub",
+      "src": "assets/product-photos/laptop-nav-ugreen-77f838fb.webp",
+      "source": "https://www.ugreen.com/en-ae/products/ae-45363",
+      "imageSource": "https://www.ugreen.com/cdn/shop/files/9b1108f940e6ef95da7400e0fb48d2e0.webp?v=1766052182&width=700"
+    },
+    "#/sub/D04/0": {
+      "model": "Logitech MK270 Keyboard & Mouse",
+      "src": "assets/product-photos/laptop-nav-logitech-5937b5e6.webp",
+      "source": "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse.920-013290",
+      "imageSource": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-combo-white-gallery-01.png"
+    },
+    "#/sub/D06/0": {
+      "model": "Samsung 990 PRO SSD",
+      "src": "assets/product-photos/laptop-nav-samsung-59e959e0.webp",
+      "source": "https://semiconductor.samsung.com/consumer-storage/ssdupgrade/",
+      "imageSource": "https://image.semiconductor.samsung.com/image/samsung/p6/semiconductor/products/consumer-storage/pc-fe2-1.png?%24ORIGIN_PNG%24="
+    },
+    "#/brand/D02/16/1": {
+      "src": "assets/product-photos/baseus-usb-c-to-usb-c-60w-100w-240w-b833db55.webp",
+      "model": "Baseus FrostCore Fast Charging Data Cable USB-C to USB-C 100W",
+      "example": true
+    },
+    "#/brand/D02/16/2": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/3": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/4": {
+      "src": "assets/product-photos/ronin-3-in-1-cable-971ef5cf.webp",
+      "model": "SMASH | R-2015 - 3 in 1 Cable",
+      "example": true
+    },
+    "#/brand/D02/16/5": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/6": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/7": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/9": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/12": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/13": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/16/14": {
+      "src": "assets/product-photos/usb-c-charging-cable-illustration-11c7416a.webp",
+      "illustration": true,
+      "model": "USB-C charging cable"
+    },
+    "#/brand/D02/17/0": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/2": {
+      "src": "assets/product-photos/ugreen-45w-7ed25395.webp",
+      "model": "UGREEN Nexode Air 45W Charger Space Gray",
+      "example": true
+    },
+    "#/brand/D02/17/3": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/4": {
+      "src": "assets/product-photos/ronin-30w-6603aaf8.webp",
+      "model": "R-6015 30W max Charger",
+      "example": true
+    },
+    "#/brand/D02/17/5": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/6": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/10": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/11": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/12": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/17/13": {
+      "src": "assets/product-photos/wall-charger-illustration-cf681f29.webp",
+      "illustration": true,
+      "model": "Wall charger"
+    },
+    "#/brand/D02/18/0": {
+      "src": "assets/product-photos/apple-airpods-4-ac3e96b2.webp",
+      "model": "Apple AirPods 4"
+    },
+    "#/brand/D02/18/1": {
+      "src": "assets/product-photos/samsung-buds-fe-d4881771.webp",
+      "model": "Samsung Buds FE"
+    },
+    "#/brand/D02/18/2": {
+      "src": "assets/product-photos/anker-soundcore-r50i-c0f89ee3.webp",
+      "model": "Anker Soundcore R50i"
+    },
+    "#/brand/D02/18/3": {
+      "src": "assets/product-photos/sony-wh-1000xm5-5e560936.webp",
+      "model": "Sony WH-1000XM5"
+    },
+    "#/brand/D02/18/4": {
+      "src": "assets/product-photos/jbl-tune-510bt-4c32fa49.webp",
+      "model": "JBL Tune 510BT"
+    },
+    "#/brand/D02/18/5": {
+      "src": "assets/product-photos/audionic-airbud-550-slide-7ea70644.webp",
+      "model": "Audionic Airbud 550 Slide",
+      "example": true
+    },
+    "#/brand/D02/18/6": {
+      "src": "assets/product-photos/ronin-r-520-dynasty-ef0fcf85.webp",
+      "model": "Ronin R-520 Dynasty"
+    },
+    "#/brand/D02/18/7": {
+      "src": "assets/product-photos/pk-ref-d10-0-7-b87c1cd07b.webp",
+      "model": "Oraimo FreePods Neo OTW-330S",
+      "source": "https://priceoye.pk/wireless-earbuds/oraimo/oraimo-freepods-neo-true-wireless-earbuds-otw-330s",
+      "imageSource": "https://images.priceoye.pk/oraimo-freepods-neo-true-wireless-earbuds-otw-330s-pakistan-priceoye-4oskz.jpeg",
+      "example": true
+    },
+    "#/brand/D02/18/8": {
+      "src": "assets/product-photos/baseus-tws-earbuds-a32a67d6.webp",
+      "model": "Baseus Bass EP10 Ultra In-Ear True Wireless Earbuds",
+      "example": true
+    },
+    "#/brand/D02/19/0": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/1": {
+      "src": "assets/product-photos/baseus-22-5w-ebb235ff.webp",
+      "model": "Baseus Picogo Air AM71 3C Magnetic Power Bank 5000mAh 22.5W",
+      "example": true
+    },
+    "#/brand/D02/19/2": {
+      "src": "assets/product-photos/ugreen-5000-10000-20000-30000mah-9a89d1ab.webp",
+      "model": "UGREEN 25000mAh 200W Laptop Power Bank",
+      "example": true
+    },
+    "#/brand/D02/19/3": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/4": {
+      "src": "assets/product-photos/ronin-5000-10000-20000-30000mah-2236a97d.webp",
+      "model": "Aqua Max | R-4085 20000 mAh Power Bank",
+      "example": true
+    },
+    "#/brand/D02/19/5": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/6": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/7": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/8": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/9": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/19/10": {
+      "src": "assets/product-photos/high-capacity-power-bank-illustration-742a140c.webp",
+      "illustration": true,
+      "model": "Power bank"
+    },
+    "#/brand/D02/20/0": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D02/20/1": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D02/20/2": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D02/20/3": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D02/20/4": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D02/20/5": {
+      "src": "assets/product-photos/screen-protector-illustration-067eb090.webp",
+      "illustration": true,
+      "model": "Screen protector"
+    },
+    "#/brand/D10/0/8": {
+      "src": "assets/product-photos/baseus-tws-earbuds-a32a67d6.webp",
+      "model": "Baseus Bass EP10 Ultra In-Ear True Wireless Earbuds",
+      "example": true
+    },
+    "#/brand/D04/0/2": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true,
+      "model": "Keyboard"
+    },
+    "#/brand/D04/0/5": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true,
+      "model": "Keyboard"
+    },
+    "#/brand/D04/0/9": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true,
+      "model": "Keyboard"
+    },
+    "#/brand/D04/0/11": {
+      "src": "assets/product-photos/mechanical-keyboard-illustration-a56649aa.webp",
+      "illustration": true,
+      "model": "Keyboard"
+    },
+    "#/brand/D04/1/1": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D04/1/3": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D04/1/4": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D04/1/6": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D04/1/8": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D04/1/11": {
+      "src": "assets/product-photos/usb-c-hub-illustration-decbe90c.webp",
+      "illustration": true,
+      "model": "USB-C hub"
+    },
+    "#/brand/D06/0/5": {
+      "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+      "illustration": true,
+      "model": "NVMe SSD"
+    },
+    "#/brand/D06/0/7": {
+      "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+      "illustration": true,
+      "model": "NVMe SSD"
+    },
+    "#/brand/D06/0/9": {
+      "src": "assets/product-photos/nvme-ssd-illustration-d06422df.webp",
+      "illustration": true,
+      "model": "NVMe SSD"
     }
   },
   "audioTypeIllustrations": {

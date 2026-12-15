@@ -486,9 +486,9 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=829edbd5c345"></script>
-<script src="assets/product-photos.js?v=323c49e98fc8"></script>
+<script src="assets/product-photos.js?v=e722949df1f8"></script>
 <script src="assets/ion-reference.js?v=f99ec146f8f4"></script>
-<script src="assets/pk-reference.js?v=2fd57a2712f9"></script>
+<script src="assets/pk-reference.js?v=35f1fab1f5e2"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -878,9 +878,11 @@ function marketReference(ref){
 }
 function marketSource(ref){
   const domain=new URL(ref.url).hostname.replace(/^www\./,"");
-  return '<div><span class="card-cat">PK market reference · '+esc(PK_REFERENCE.checked)+'</span><strong class="market-source">'+esc(ref.label)+'</strong>'
+  const caption=ref.manufacturer?"Manufacturer reference":"PK market reference";
+  return '<div><span class="card-cat">'+caption+' · '+esc(PK_REFERENCE.checked)+'</span><strong class="market-source">'+esc(ref.label)+'</strong>'
     +(ref.details&&ref.details!==ref.label?'<p class="market-source">'+esc(ref.details)+'</p>':"")
-    +marketReference(ref)+'<a class="mini-link" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">View specs and listed price on '+esc(domain)+' ↗</a></div>';
+    +marketReference(ref)+'<a class="mini-link" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'
+    +(ref.price?'View specs and listed price on ':'View specs on ')+esc(domain)+' ↗</a></div>';
 }
 function imgTile(href,dept,name,title,note,brandName){
   const isProduct=href.startsWith("#/model/");
@@ -1209,9 +1211,10 @@ function viewDeviceModel(dept,si,bi,seri,mi){
   const ser=b&&b[1]?b[1][seri]:null;
   const model=ser?String(ser[1][mi]||"").replace(/\s*\((index-observed|verify)\)\s*/g,""):"";
   if(!b||!model)return viewCategory(dept);
+  const mixedBrands=b[0].includes(" / ");
   const brandShort=b[0].split(" / ")[0].replace(/\s*\(.*\)\s*$/,"");
   const reference=PK_REFERENCE.items["#/device-model/"+[dept,si,bi,seri,mi].join("/")];
-  const deviceName=(model.toLowerCase().indexOf(brandShort.toLowerCase())===0?model:brandShort+" "+model);
+  const deviceName=mixedBrands||model.toLowerCase().startsWith(brandShort.toLowerCase())?model:brandShort+" "+model;
   const picks=[
     {dept:"D02",si:17,bi:0,seri:-1,mi:7},   /* 65W GaN charger */
     {dept:"D02",si:16,bi:0,seri:-1,mi:0},   /* USB-C cable */
@@ -1222,7 +1225,7 @@ function viewDeviceModel(dept,si,bi,seri,mi){
     {dept:"D10",si:0,bi:2,seri:-1,mi:0},    /* earbuds/headphones brand pick */
     {dept:"D02",si:20,bi:1,seri:-1,mi:5}    /* desk stand / holder */
   ].filter(e=>entryInfo(e).model);
-  return head("#/device/"+dept+"/"+si+"/"+bi,"All "+esc(brandShort)+" Models",
+  return head("#/device/"+dept+"/"+si+"/"+bi,mixedBrands?"All Laptop Models":"All "+esc(brandShort)+" Models",
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / Accessories',
     "Accessories for "+esc(deviceName),
     "We do not sell this laptop \u2014 these are accessories for it. Confirm exact compatibility on WhatsApp before you pay. Prices TO_BE_VERIFIED.")
@@ -1444,7 +1447,8 @@ function viewCategory(dept){
     const tiles=coverSubs.map(si=>{
       const s=catSubs("D02")[si];const c=subCounts("D02",si);
       const brand=s[0].replace(/^Covers - /,"");
-      return '<button type="button" class="sub-tile" data-go="#/brand/D02/'+si+'/0"><span class="sub-thumb" style="'+grad("D02")+'">'+departmentIcon("D01")+'</span><span style="flex:1"><b>'+esc(brand)+' Covers</b><span>'+c.models+' models \u00B7 tap, then select your model</span></span><span class="arr">\u2192</span></button>';
+      const href="#/brand/D02/"+si+"/0";
+      return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad("D02")+'">'+navigationMedia(href,"D01")+'</span><span style="flex:1"><b>'+esc(brand)+' Covers</b><span>'+c.models+' models \u00B7 tap, then select your model</span></span><span class="arr">\u2192</span></button>';
     }).join("");
     return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / Phone Accessories',
       "Find Accessories for Your Phone",

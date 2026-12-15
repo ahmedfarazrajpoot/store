@@ -941,6 +941,31 @@ const PK_REFERENCE = {
       "details": "USB-C to USB-C, up to 60W.",
       "url": "https://pk.oraimo.com/collections/cables",
       "price": 550
+    },
+    "#/device-model/D03/0/2/1/4": {
+      "label": "Lenovo ThinkPad L14 Gen 5 (AMD)",
+      "details": "14-inch business ThinkPad with AMD Ryzen processors. See Lenovo for machine-type details.",
+      "url": "https://www.lenovo.com/us/en/p/laptops/thinkpad/thinkpadl/lenovo-thinkpad-l14-gen-5-14-inch-amd/len101t0090",
+      "imageSource": "https://p1-ofp.static.pub//fes/cms/2024/03/29/wpe6nozlm8y1wh98u9w406dcs8zy09956334.png?width=584&height=584",
+      "src": "assets/product-photos/device-laptop-2-1-4-76f67f2b50.webp",
+      "manufacturer": true
+    },
+    "#/device-model/D03/0/7/0/4": {
+      "label": "HUAWEI MateBook D 16 (2024)",
+      "details": "16-inch MateBook D series reference. See HUAWEI for ports and configuration.",
+      "url": "https://consumer.huawei.com/en/laptops/matebook-d-16-2024/",
+      "imageSource": "https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/pc/matebook-d-16-2024/images/kv/huawei-matebook-d-16-2024-kv.jpg",
+      "src": "assets/product-photos/device-laptop-7-0-4-49bfccc19a.webp",
+      "manufacturer": true
+    },
+    "#/device-model/D03/0/6/0/2": {
+      "label": "MSI Sword 16 HX (i7-14650HX / RTX 4060)",
+      "details": "Intel Core i7-14650HX, 16GB RAM, 1TB SSD, GeForce RTX 4060 8GB and 16-inch 1920 × 1200 display.",
+      "url": "https://www.shophive.com/msi-sword-16-hx-raptor-lake-i7-14650hx-16gb-1tb-ssd-gaming-laptop/",
+      "price": 390999,
+      "status": "OutOfStock",
+      "imageSource": "https://www.shophive.com/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/m/s/msi_9_2.jpg",
+      "src": "assets/product-photos/device-laptop-6-0-2-50db00e247.webp"
     }
   }
 };
