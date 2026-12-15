@@ -2981,5 +2981,91 @@ const EXAMPLE_PHOTOS = {
         "typeIllustration": true
       }
     }
+  },
+  "laptopNavigation": {
+    "#/device/D03/0/0": {
+      "model": "HP EliteBook 840 G11",
+      "src": "assets/product-photos/laptop-nav-hp-6d04791b.webp",
+      "source": "https://www.hp.com/us-en/shop/pdp/hp-elitebook-840-14-inch-g11-notebook-pc",
+      "imageSource": "https://hp.widen.net/content/tljn7watjp/webp/tljn7watjp.png?color=ffffff00&dpi=72&h=430&w=573"
+    },
+    "#/device/D03/0/1": {
+      "model": "Dell XPS 13 9345",
+      "src": "assets/product-photos/laptop-nav-dell-591137ed.webp",
+      "source": "https://www.dell.com/support/product-details/en-us/product/xps-13-9345-laptop",
+      "imageSource": "https://doi-product-assets.s3.amazonaws.com/pub/Manufacturer-Brochure/1083984401.pdf"
+    },
+    "#/device/D03/0/2": {
+      "model": "Lenovo ThinkPad X1 Carbon Gen 12",
+      "src": "assets/product-photos/laptop-nav-lenovo-33d41371.webp",
+      "source": "https://www.lenovo.com/gb/en/p/laptops/thinkpad/thinkpadx1/thinkpad-x1-carbon-gen-12-14-inch-intel/len101t0083",
+      "imageSource": "https://p3-ofp.static.pub/fes/cms/2024/07/05/05dhzg0lrtq4i0d3wxqyjjakwmbmzr331426.png"
+    },
+    "#/device/D03/0/3": {
+      "model": "Apple MacBook Air M3",
+      "src": "assets/product-photos/laptop-nav-mac-889923bd.webp",
+      "source": "https://www.apple.com/newsroom/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/",
+      "imageSource": "https://www.apple.com/newsroom/images/2024/03/apple-unveils-the-new-13-and-15-inch-macbook-air-with-the-powerful-m3-chip/article/Apple-MacBook-Air-2-up-front-240304_big.jpg.medium_2x.jpg"
+    },
+    "#/device/D03/0/4": {
+      "model": "ASUS Zenbook 14 OLED UX3405",
+      "src": "assets/product-photos/laptop-nav-asus-49853499.webp",
+      "source": "https://www.asus.com/laptops/for-students/zenbook/asus-zenbook-14-oled-ux3405/",
+      "imageSource": "https://dlcdnwebimgs.asus.com/gain/caf912a5-5bc2-4a81-ac8f-6339e488f549/w800"
+    },
+    "#/device/D03/0/5": {
+      "model": "Acer Swift Go 14 SFG14-73",
+      "src": "assets/product-photos/laptop-nav-acer-fd3a8a51.webp",
+      "source": "https://www.acer.com/jp-ja/about/news/20240522",
+      "imageSource": "https://images.acer.com/is/image/acer/20240522_02?wid=800"
+    },
+    "#/device/D03/0/6": {
+      "model": "MSI Modern 14 C13M",
+      "src": "assets/product-photos/laptop-nav-msi-82964038.webp",
+      "source": "https://jp.msi.com/news/detail/Modern-14-C13M-0527JP-144993",
+      "imageSource": "https://storage-asset.msi.com/jp/picture/image/2024_MSI_NB_JP/202411/MSI_NB_Modern_14_Classic_Black_photo01.png"
+    },
+    "#/device/D03/0/7": {
+      "model": "Microsoft Surface Laptop 7",
+      "src": "assets/product-photos/laptop-nav-surface-bd87aa2f.webp",
+      "source": "https://www.microsoft.com/en-us/p/surface-laptop-138-inch-7th-edition/8mzbmmcjzqjk",
+      "imageSource": "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/SPX1C-2000x1500-BB-A-00?qlt=90&wid=700&fmt=png"
+    },
+    "#/sub/D02/17": {
+      "model": "Anker 735 65W",
+      "src": "assets/product-photos/laptop-nav-anker-a7f216b0.webp",
+      "source": "https://www.anker.com/products/a2667",
+      "imageSource": "https://cdn.shopify.com/s/files/1/0493/9834/9974/files/A2667113_TD01_V1_1.png?v=1753949913&width=640"
+    },
+    "#/sub/D04/1": {
+      "model": "UGREEN Revodok 6-in-1 USB-C Hub",
+      "src": "assets/product-photos/laptop-nav-ugreen-77f838fb.webp",
+      "source": "https://www.ugreen.com/en-ae/products/ae-45363",
+      "imageSource": "https://www.ugreen.com/cdn/shop/files/9b1108f940e6ef95da7400e0fb48d2e0.webp?v=1766052182&width=700"
+    },
+    "#/sub/D04/0": {
+      "model": "Logitech MK270 Keyboard & Mouse",
+      "src": "assets/product-photos/laptop-nav-logitech-5937b5e6.webp",
+      "source": "https://www.logitech.com/en-us/shop/p/mk270-wireless-keyboard-mouse.920-013290",
+      "imageSource": "https://resource.logitech.com/w_544,h_466,ar_7:6,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/mk270/gallery/mk270-combo-white-gallery-01.png"
+    },
+    "#/sub/D06/0": {
+      "model": "Samsung 990 PRO SSD",
+      "src": "assets/product-photos/laptop-nav-samsung-59e959e0.webp",
+      "source": "https://semiconductor.samsung.com/consumer-storage/ssdupgrade/",
+      "imageSource": "https://image.semiconductor.samsung.com/image/samsung/p6/semiconductor/products/consumer-storage/pc-fe2-1.png?%24ORIGIN_PNG%24="
+    },
+    "#/sub/D02/16": {
+      "model": "Apple 240W USB-C Cable",
+      "src": "assets/product-photos/laptop-nav-cable-d96c3bf9.webp",
+      "source": "https://www.apple.com/shop/product/myqt3am/a/240w-usb-c-charge-cable-2-m",
+      "imageSource": "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/MU2G3?wid=600&hei=600&fmt=jpeg&qlt=90"
+    },
+    "#/sub/D10/0": {
+      "model": "Sony WH-CH520",
+      "src": "assets/product-photos/laptop-nav-sony-fad8bff0.webp",
+      "source": "https://www.sony.jp/headphone/products/WH-CH520/",
+      "imageSource": "https://www.sony.jp/products/picture/WH-CH520.jpg"
+    }
   }
 };

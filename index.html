@@ -475,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=829edbd5c345"></script>
-<script src="assets/product-photos.js?v=8265627d3791"></script>
+<script src="assets/product-photos.js?v=323c49e98fc8"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -1140,9 +1140,12 @@ function socialHTML(){
     +'<div class="share-actions"><button class="btn btn-ghost" type="button" data-share-page>Share store</button>'
     +'<button class="btn btn-wa" type="button" data-social-wa>Chat on WhatsApp</button></div></div></div></section>';
 }
-function subTileLink(dept,si,label,note){
+function subTileLink(dept,si,label,note,photo){
   const sub=catSubs(dept)[si]; if(!sub)return "";
-  return '<button type="button" class="sub-tile" data-go="#/sub/'+dept+"/"+si+'"><span class="sub-thumb" style="'+grad(dept)+'">'+navigationMedia("#/sub/"+dept+"/"+si,dept)+'</span><span style="flex:1"><b>'+esc(label||sub[0])+"</b><span>"+esc(note||"")+'</span></span><span class="arr">\u2192</span></button>';
+  const href="#/sub/"+dept+"/"+si;
+  const media=photo?productImage(photo.src,false,dept):navigationMedia(href,dept);
+  return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad(dept)+'"'
+    +(photo?' title="'+esc(photo.model)+'"':'')+'>'+media+'</span><span style="flex:1"><b>'+esc(label||sub[0])+"</b><span>"+esc(note||"")+'</span></span><span class="arr">\u2192</span></button>';
 }
 function searchDevices(q){
   /* Laptop models are selectors only: match returns accessories page, never a laptop for sale. */
@@ -1361,22 +1364,28 @@ function viewCategory(dept){
     +'<a class="btn btn-blue btn-big view-all" href="#/category/D02">Shop All Mobile Accessories</a></div>';
   }
   if(dept==="D03"){
-    const brands=catBrands("D03",0);
-    const tiles=brands.map((b,bi)=>{
-      const n=brandModels(b);
-      return '<button type="button" class="sub-tile" data-go="#/device/D03/0/'+bi+'"><span class="sub-thumb" style="'+grad("D04")+'">'+departmentIcon("D03")+'</span><span style="flex:1"><b>'+esc(b[0])+'</b><span>'+n+' models \u00B7 accessories only</span></span><span class="arr">\u2192</span></button>';
+    const photos=EXAMPLE_PHOTOS.laptopNavigation||{};
+    const tiles=catBrands("D03",0).map((b,bi)=>{
+      const href="#/device/D03/0/"+bi;
+      const photo=photos[href];
+      const media=photo?productImage(photo.src,false,"D03"):departmentIcon("D03");
+      const caption=photo&&b[0].includes(" / ")?' · Photo: '+photo.model:"";
+      return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad("D04")+'"'
+        +(photo?' title="'+esc(photo.model)+'"':'')+'>'+media+'</span><span style="flex:1"><b>'+esc(b[0])+'</b><span>'
+        +brandModels(b)+' models · accessories only'+esc(caption)+'</span></span><span class="arr">\u2192</span></button>';
     }).join("");
+    const accessoryTile=(dept,si,label,note)=>subTileLink(dept,si,label,note,photos["#/sub/"+dept+"/"+si]);
     return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / Laptop Accessories',
       "Find Accessories for Your Laptop",
       "We do not sell laptops. Choose your laptop brand and model to see chargers, hubs, keyboards, storage and more for it. Prices TO_BE_VERIFIED.")
     +'<div class="wrap"><h2 class="series-head">1. Choose Your Laptop Brand</h2><div class="sub-grid">'+tiles+"</div>"
     +'<h2 class="series-head">2. Laptop Accessories</h2><div class="sub-grid">'
-    +subTileLink("D02",17,"Laptop Chargers & Adapters","65W / 100W GaN, multi-port")
-    +subTileLink("D04",1,"Hubs, Docks & Webcams","USB-C dock, monitor, webcam")
-    +subTileLink("D04",0,"Keyboards & Mice","Wired, wireless, mechanical")
-    +subTileLink("D06",0,"SSD, USB & Memory Cards","Storage upgrades")
-    +subTileLink("D02",16,"USB-C Cables","60W / 100W / 240W")
-    +subTileLink("D10",0,"Headphones & Earbuds","For calls and classes")
+    +accessoryTile("D02",17,"Laptop Chargers & Adapters","65W / 100W GaN, multi-port")
+    +accessoryTile("D04",1,"Hubs, Docks & Webcams","USB-C dock, monitor, webcam")
+    +accessoryTile("D04",0,"Keyboards & Mice","Wired, wireless, mechanical")
+    +accessoryTile("D06",0,"SSD, USB & Memory Cards","Storage upgrades")
+    +accessoryTile("D02",16,"USB-C Cables","60W / 100W / 240W")
+    +accessoryTile("D10",0,"Headphones & Earbuds","For calls and classes")
     +"</div>"
     +'<a class="btn btn-blue btn-big view-all" href="#/category/D04">Shop Computer Accessories</a></div>';
   }
