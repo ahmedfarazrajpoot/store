@@ -1333,6 +1333,382 @@ const EXAMPLE_PHOTOS = {
         "src": "assets/product-photos/on-stage-adjustable-desktop-microphone-stand-6fee4b70.webp",
         "model": "On-Stage Adjustable Desktop Microphone Stand"
       }
+    },
+    "Focusrite Scarlett — Podcast mixer": {
+      "Podcast mixer": {
+        "src": "assets/product-photos/audio-type-mixer-7f93a039.webp",
+        "model": "Podcast mixer",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Focusrite Scarlett — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Focusrite Scarlett — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Focusrite Scarlett — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Focusrite Scarlett — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "PreSonus — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "PreSonus — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Behringer — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Behringer — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Behringer — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Behringer — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Zoom — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Zoom — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Zoom — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Zoom — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Yamaha — 1/2/4 channel": {
+      "1/2/4 channel": {
+        "src": "assets/product-photos/audio-interface-illustration-ea4b8393.webp",
+        "model": "Multi-channel audio interface",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Yamaha — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Yamaha — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Yamaha — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Yamaha — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Tascam — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Tascam — XLR cable": {
+      "XLR cable": {
+        "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+        "model": "XLR cable",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Maono — Mic holder / clip": {
+      "Mic holder / clip": {
+        "src": "assets/product-photos/audio-type-clip-d7103db8.webp",
+        "model": "Microphone holder clip",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Maono — Foam windscreen": {
+      "Foam windscreen": {
+        "src": "assets/product-photos/audio-type-foam-e01b536e.webp",
+        "model": "Foam windscreen",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Maono — Deadcat wind muff": {
+      "Deadcat wind muff": {
+        "src": "assets/product-photos/audio-type-fur-f37034d9.webp",
+        "model": "Furry wind muff",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Maono — Mic stand with boom": {
+      "Mic stand with boom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Floor microphone stand with boom",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Rode — Mic stand with boom": {
+      "Mic stand with boom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Floor microphone stand with boom",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Desktop mic stand": {
+      "Desktop mic stand": {
+        "src": "assets/product-photos/audio-type-desk-11c6d335.webp",
+        "model": "Desktop microphone stand",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Mic holder / clip": {
+      "Mic holder / clip": {
+        "src": "assets/product-photos/audio-type-clip-d7103db8.webp",
+        "model": "Microphone holder clip",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Foam windscreen": {
+      "Foam windscreen": {
+        "src": "assets/product-photos/audio-type-foam-e01b536e.webp",
+        "model": "Foam windscreen",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Deadcat wind muff": {
+      "Deadcat wind muff": {
+        "src": "assets/product-photos/audio-type-fur-f37034d9.webp",
+        "model": "Furry wind muff",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Fifine — Mic stand with boom": {
+      "Mic stand with boom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Floor microphone stand with boom",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Desktop mic stand": {
+      "Desktop mic stand": {
+        "src": "assets/product-photos/audio-type-desk-11c6d335.webp",
+        "model": "Desktop microphone stand",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Mic holder / clip": {
+      "Mic holder / clip": {
+        "src": "assets/product-photos/audio-type-clip-d7103db8.webp",
+        "model": "Microphone holder clip",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Foam windscreen": {
+      "Foam windscreen": {
+        "src": "assets/product-photos/audio-type-foam-e01b536e.webp",
+        "model": "Foam windscreen",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Deadcat wind muff": {
+      "Deadcat wind muff": {
+        "src": "assets/product-photos/audio-type-fur-f37034d9.webp",
+        "model": "Furry wind muff",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Boya — Mic stand with boom": {
+      "Mic stand with boom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Floor microphone stand with boom",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Boom arm": {
+      "Boom arm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Boom arm",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Pop filter": {
+      "Pop filter": {
+        "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+        "model": "Pop filter",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Shock mount": {
+      "Shock mount": {
+        "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+        "model": "Microphone shock mount",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Mic holder / clip": {
+      "Mic holder / clip": {
+        "src": "assets/product-photos/audio-type-clip-d7103db8.webp",
+        "model": "Microphone holder clip",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Foam windscreen": {
+      "Foam windscreen": {
+        "src": "assets/product-photos/audio-type-foam-e01b536e.webp",
+        "model": "Foam windscreen",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Deadcat wind muff": {
+      "Deadcat wind muff": {
+        "src": "assets/product-photos/audio-type-fur-f37034d9.webp",
+        "model": "Furry wind muff",
+        "illustration": true,
+        "typeIllustration": true
+      }
+    },
+    "Generic — Mic stand with boom": {
+      "Mic stand with boom": {
+        "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+        "model": "Floor microphone stand with boom",
+        "illustration": true,
+        "typeIllustration": true
+      }
     }
   },
   "navigation": {
@@ -1695,6 +2071,80 @@ const EXAMPLE_PHOTOS = {
     "#/category/D10": {
       "src": "assets/product-photos/sony-wh-1000xm5-5e560936.webp",
       "model": "Sony WH-1000XM5"
+    }
+  },
+  "audioTypeIllustrations": {
+    "1/2/4 channel": {
+      "src": "assets/product-photos/audio-interface-illustration-ea4b8393.webp",
+      "model": "Multi-channel audio interface",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "USB": {
+      "src": "assets/product-photos/audio-interface-illustration-ea4b8393.webp",
+      "model": "USB audio interface",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Podcast mixer": {
+      "src": "assets/product-photos/audio-type-mixer-7f93a039.webp",
+      "model": "Podcast mixer",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Boom arm": {
+      "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+      "model": "Boom arm",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Pop filter": {
+      "src": "assets/product-photos/pop-filter-illustration-f48a76e6.webp",
+      "model": "Pop filter",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Shock mount": {
+      "src": "assets/product-photos/audio-type-shock-c84eea8d.webp",
+      "model": "Microphone shock mount",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "XLR cable": {
+      "src": "assets/product-photos/xlr-cable-illustration-f3580d7c.webp",
+      "model": "XLR cable",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Mic holder / clip": {
+      "src": "assets/product-photos/audio-type-clip-d7103db8.webp",
+      "model": "Microphone holder clip",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Foam windscreen": {
+      "src": "assets/product-photos/audio-type-foam-e01b536e.webp",
+      "model": "Foam windscreen",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Deadcat wind muff": {
+      "src": "assets/product-photos/audio-type-fur-f37034d9.webp",
+      "model": "Furry wind muff",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Mic stand with boom": {
+      "src": "assets/product-photos/audio-type-boomstand-396d840c.webp",
+      "model": "Floor microphone stand with boom",
+      "illustration": true,
+      "typeIllustration": true
+    },
+    "Desktop mic stand": {
+      "src": "assets/product-photos/audio-type-desk-11c6d335.webp",
+      "model": "Desktop microphone stand",
+      "illustration": true,
+      "typeIllustration": true
     }
   }
 };

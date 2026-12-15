@@ -475,7 +475,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/store-studio.js?v=10fb1ce26171"></script>
-<script src="assets/product-photos.js?v=640078713965"></script>
+<script src="assets/product-photos.js?v=8906e5a5d64f"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -781,15 +781,24 @@ function modelExample(name,variant){
   if(variant===undefined)return Object.values(photos)[0];
   return Object.hasOwn(photos,variant)?photos[variant]:null;
 }
+function modelVariantExample(info,variant){
+  const example=modelExample(info.name,variant);
+  if(example||info.dept!=="D09"||![1,2].includes(info.si)||hasProductPhoto(entryPhoto(info,variant)))return example;
+  return EXAMPLE_PHOTOS.audioTypeIllustrations?.[variant]||null;
+}
 function exampleLabel(example){
+  if(example.typeIllustration)return "Type illustration: "+example.model+". Ask us to confirm the supplied brand and model.";
   if(example.packaging)return "Packaging illustration only. Ask us what is included.";
   return example.illustration
     ?"Illustration only. Ask us to confirm the supplied model."
     :"Example photo: "+example.model+". Ask us to confirm the supplied model.";
 }
+function exampleBadgeText(example){
+  if(example?.typeIllustration)return "Type illustration";
+  return example?.illustration?"Illustration":"Example photo";
+}
 function exampleBadge(example){
-  return '<span class="example-photo-badge"'+(example?"":" hidden")+'>'
-    +(example?.illustration?"Illustration":"Example photo")+'</span>';
+  return '<span class="example-photo-badge"'+(example?"":" hidden")+'>'+exampleBadgeText(example)+'</span>';
 }
 const MISSING_PHOTO_LABEL="Photo pending";
 const MISSING_PHOTO_MESSAGE="Ask us to confirm the exact item and send a photo.";
@@ -1525,7 +1534,7 @@ function viewModel(dept,si,bi,seri,mi,params){
   modelCtx=i;
   const vars=i.variants&&i.variants.length?i.variants:[];
   const varCards=vars.map(v=>{
-    const example=modelExample(i.name,v);
+    const example=modelVariantExample(i,v);
     const img=example?.src||entryPhoto(i,v);
     const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
     return {v,img,vp,example};
@@ -2055,7 +2064,7 @@ document.addEventListener("click",e=>{
     sel.variant=vPick.dataset.varPick;sel.variantImg=vPick.dataset.varImg;sel.variantPrice=+vPick.dataset.varPrice;
     document.querySelectorAll("[data-var-pick]").forEach(c=>{const on=c===vPick;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on);});
     updateProductImage(document.querySelector("#gal-main img"),sel.variantImg);
-    sel.variantExample=modelExample(modelCtx.name,sel.variant);
+    sel.variantExample=modelVariantExample(modelCtx,sel.variant);
     const photoStatus=document.getElementById("photo-status");
     photoStatus.textContent=sel.variantExample?exampleLabel(sel.variantExample):!hasProductPhoto(sel.variantImg)?MISSING_PHOTO_MESSAGE:"";
     photoStatus.hidden=!photoStatus.textContent;
@@ -2066,7 +2075,7 @@ document.addEventListener("click",e=>{
     const sn=document.getElementById("sticky-name");if(sn)sn.textContent=modelCtx.name+" \u2014 "+sel.variant;
     updateProductImage(document.querySelector(".sticky-thumb img"),sel.variantImg);
     const stickyBadge=document.querySelector(".sticky-thumb .example-photo-badge");
-    stickyBadge.textContent=sel.variantExample?.illustration?"Illustration":"Example photo";
+    stickyBadge.textContent=exampleBadgeText(sel.variantExample);
     stickyBadge.hidden=!sel.variantExample;
     return;
   }
