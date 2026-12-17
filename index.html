@@ -21,19 +21,19 @@
 html,body{overflow-x:clip}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:76px}
 a{color:var(--blue);text-decoration:none}button{font:inherit;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.demo-strip{background:#fbbf24;color:#231a00;text-align:center;font-size:13px;font-weight:700;padding:7px 12px}
+.demo-strip{background:#fbbf24;color:#231a00;text-align:center;font-size:12px;font-weight:700;padding:5px 12px}
 header.site{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-.header-row{display:flex;align-items:center;gap:14px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:20px;font-weight:800;white-space:nowrap}
-.brand strong{color:#7ab0ff}.brand small{display:block;font-size:9px;letter-spacing:.14em;color:#9fb3cc;font-weight:700}
-.logo-mark{width:38px;height:38px;flex:none}
-.search-box{flex:1;display:flex;background:#fff;border-radius:999px;overflow:hidden;min-width:0}
-.search-box input{flex:1;border:0;padding:13px 18px;font-size:16px;min-width:0;outline:none;color:var(--ink)}
-.search-box button{border:0;background:var(--blue);color:#fff;padding:0 22px;font-weight:800;font-size:15px}
-.header-actions{display:flex;gap:8px;align-items:center}
-.h-btn{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;position:relative}
-.h-btn svg{width:20px;height:20px}
-.cart-count{background:#fbbf24;color:#231a00;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 5px}
+.header-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;font-size:18px;font-weight:800;white-space:nowrap}
+.brand strong{color:#7ab0ff}.brand small{display:block;font-size:8.5px;letter-spacing:.14em;color:#9fb3cc;font-weight:700}
+.logo-mark{width:32px;height:32px;flex:none}
+.search-box{flex:0 1 320px;max-width:320px;margin-left:auto;display:flex;background:#fff;border-radius:999px;overflow:hidden;min-width:0}
+.search-box input{flex:1;border:0;padding:8px 14px;font-size:14px;min-width:0;outline:none;color:var(--ink)}
+.search-box button{border:0;background:var(--blue);color:#fff;padding:0 15px;font-weight:800;font-size:13.5px}
+.header-actions{display:flex;gap:7px;align-items:center}
+.h-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 13px;font-weight:800;font-size:13.5px;position:relative}
+.h-btn svg{width:18px;height:18px}
+.cart-count{background:#fbbf24;color:#231a00;border-radius:999px;min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 5px}
 .header-links{display:flex;gap:4px}.header-links a{color:#fff;font-weight:800;font-size:15px;padding:10px 12px;border-radius:999px}.header-links a:hover{background:rgba(255,255,255,.12)}
 main{min-height:60vh}
 .hero{background:linear-gradient(135deg,#0a1628 55%,#0b3d91);color:#fff;padding:44px 0 40px}
@@ -348,11 +348,11 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 
 
 /* ---------- Top categories: Podcast / Lights / Microphones / Tripods ---------- */
-.top-cat-nav{display:flex;align-items:center;gap:8px;padding-bottom:12px}
-.top-cat-nav a{color:#fff;font-weight:900;font-size:15px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(122,176,255,.4);white-space:nowrap}
+.top-cat-nav{display:flex;align-items:center;gap:6px;padding-bottom:9px;flex-wrap:wrap}
+.top-cat-nav a{color:#fff;font-weight:800;font-size:13.5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(122,176,255,.4);white-space:nowrap}
 .top-cat-nav a:hover{background:rgba(255,255,255,.18)}
 .top-cat-nav a.on{background:var(--blue);border-color:#7ab0ff;box-shadow:0 8px 20px rgba(0,102,255,.45)}
-.top-cat-sep{width:1px;height:24px;background:rgba(255,255,255,.28);margin:0 4px;flex:none}
+.top-cat-sep{width:1px;height:18px;background:rgba(255,255,255,.28);margin:0 2px;flex:none}
 .top-banners{padding:24px 0 2px}
 .banner-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .top-banner{position:relative;display:block;border-radius:22px;overflow:hidden;background:#0a1628;color:#fff;aspect-ratio:1/1;border:1px solid rgba(122,176,255,.4);box-shadow:0 20px 44px rgba(5,11,24,.32);transition:transform .22s ease,box-shadow .22s ease}
@@ -373,8 +373,8 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 .explore-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .explore-row a{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:900;color:var(--ink);font-size:15px}
 .explore-row a:hover{border-color:var(--blue);color:var(--blue-d)}
-#hot-sales{scroll-margin-top:176px}
-@media(max-width:899px){.top-cat-extra,.top-cat-sep{display:none}.top-cat-nav{justify-content:space-between;gap:5px;padding-bottom:10px}.top-cat-nav a{padding:8px 11px;font-size:13.5px}}
+#hot-sales{scroll-margin-top:88px}
+@media(max-width:899px){.header-actions{margin-left:auto}.top-cat-extra,.top-cat-sep{display:none}.top-cat-nav{justify-content:space-between;gap:5px;padding-bottom:8px}.top-cat-nav a{padding:7px 11px;font-size:13px}}
 @media(max-width:380px){.top-cat-nav a{padding:8px 7px;font-size:12.5px}}
 @media(max-width:760px){.top-banners{padding-top:18px}.top-banners .sec-head h2{font-size:23px}.top-banners .sec-head a{font-size:14px}.banner-grid{grid-template-columns:1fr 1fr;gap:10px}.top-banner{border-radius:18px}.top-banner-text{padding:38px 12px 12px}.top-banner-text b{font-size:21px}.top-banner-text span{font-size:12px}.top-banner-text .top-banner-cta{font-size:11.5px;padding:8px 11px;margin-top:9px}.banner-hero{min-height:308px;border-radius:20px}.banner-hero-text{padding:20px}.banner-hero-text span{font-size:14px}.banner-tiles{grid-template-columns:1fr 1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){.top-banner,.top-banner img{transition:none}.top-banner:hover{transform:none}.top-banner:hover img{transform:none}}
@@ -429,22 +429,12 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
   <div class="wrap header-row">
     <button type="button" class="h-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lbl">Menu</span></button>
     <a class="brand" href="#/"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="#0066FF"/><path d="M13 27V13h9a7 7 0 0 1 0 14h-9z" fill="none" stroke="#fff" stroke-width="3"/><circle cx="27" cy="27" r="2.6" fill="#fff"/></svg><span>Project<strong>Genesis</strong><small>ACCESSORIES · DEMO</small></span></a>
-    <form class="search-box header-search" id="header-search" role="search"><label class="sr" for="header-q">Search products</label><input id="header-q" type="search" placeholder="Search your model: iPhone 17 cover, Samsung S25 Ultra, power bank…" autocomplete="off"><button type="submit">Search</button></form>
-    <div class="header-actions" style="margin-left:auto">
+    <form class="search-box header-search" id="header-search" role="search"><label class="sr" for="header-q">Search products</label><input id="header-q" type="search" placeholder="Search model or accessory…" autocomplete="off"><button type="submit">Search</button></form>
+    <div class="header-actions">
+      <a class="h-btn" href="#/login" id="header-auth-btn" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><span class="lbl" id="header-auth-label">Login</span></a>
       <a class="h-btn" href="#/cart" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11.5a2 2 0 0 0 2 1.5h8.6a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1.4"/><circle cx="18" cy="21" r="1.4"/></svg><span class="lbl">Cart</span><span class="cart-count" data-cart-count>0</span></a>
     </div>
   </div>
-  <nav class="wrap top-cat-nav" aria-label="Top categories">
-    <a href="#/banner/podcast" data-topnav="podcast">Podcast</a>
-    <a href="#/banner/lights" data-topnav="lights">Lights</a>
-    <a href="#/banner/microphones" data-topnav="microphones">Microphones</a>
-    <a href="#/banner/tripods" data-topnav="tripods">Tripods</a>
-    <span class="top-cat-sep" aria-hidden="true"></span>
-    <a class="top-cat-extra" href="#/categories">Categories</a>
-    <a class="top-cat-extra" href="#/deals">Hot Sales</a>
-    <a class="top-cat-extra" href="#/showroom" data-topnav="showroom">3D Showroom</a>
-    <a class="top-cat-extra" href="#/help">Help</a>
-  </nav>
 </header>
 
 <main id="app" tabindex="-1"></main>
@@ -500,6 +490,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <script src="assets/product-photos.js?v=e722949df1f8"></script>
 <script src="assets/ion-reference.js?v=5f10a41f3edf"></script>
 <script src="assets/pk-reference.js?v=35f1fab1f5e2"></script>
+<script src="assets/store-fullstack.js?v=1"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -773,6 +764,7 @@ function cartSubtotal(){let s=0;cart.forEach(it=>s+=(it.price||priceFor(it.dept,
 function addToCart(key,item){
   if(!item.price)item.price=priceFor(item.dept,item.sub,item.name,sel&&sel.quality||"Mid-range");
   const ex=cart.get(key);if(ex)ex.qty+=item.qty||1;else cart.set(key,Object.assign({qty:1},item));syncCart();
+  window.StorePlatform?.onCartMutated("add",{key,item:cart.get(key)},cart);
 }
 function showAdded(item){
   const m=document.getElementById("cart-modal");if(!m)return;
@@ -1662,7 +1654,14 @@ function shopFilters(params,total){
     +'<span class="f-link">In stock <small>TO_BE_VERIFIED</small></span>'
     +'<span class="f-link">Out of stock <small>TO_BE_VERIFIED</small></span>'
     +'<p class="f-note">Real stock starts with supplier data \u2014 nothing is shown as in stock yet.</p></details>';
-  h+='<details><summary>Price</summary><p class="f-note">Prices TO_BE_VERIFIED \u2014 price filter starts with real prices.</p></details>';
+  h+='<details><summary>Live Inventory &amp; Price Filter</summary>'
+    +'<form id="live-shop-filter" style="display:grid;gap:8px;padding-top:6px">'
+    +'<input name="q" type="search" placeholder="Search DB products..." style="padding:8px;border:1px solid var(--line);border-radius:8px">'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'
+    +'<input name="minPrice" type="number" min="0" placeholder="Min Rs" style="padding:8px;border:1px solid var(--line);border-radius:8px">'
+    +'<input name="maxPrice" type="number" min="0" placeholder="Max Rs" style="padding:8px;border:1px solid var(--line);border-radius:8px"></div>'
+    +'<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" name="inStock" value="1"> In stock only</label>'
+    +'<button type="submit" class="btn btn-blue" style="padding:9px">Filter Live Catalog</button></form></details>';
   return h+"</aside>";
 }
 function viewShop(params){
@@ -1692,7 +1691,8 @@ function viewShop(params){
     +'<label style="font-weight:800">Sort <select id="sort-sel" data-base="'+esc(base)+'">'
     +'<option value="featured"'+(sort==="featured"?" selected":"")+">Featured</option>"
     +'<option value="az"'+(sort==="az"?" selected":"")+">Name A\u2013Z</option>"
-    +'<option value="za"'+(sort==="za"?" selected":"")+">Name Z\u2013A</option></select></label></div>";
+    +'<option value="za"'+(sort==="za"?" selected":"")+">Name Z\u2013A</option></select></label></div>"
+    +'<div id="live-shop-results" style="margin-bottom:14px"></div>';
   if(!page.length)h+='<div class="empty"><h2>Nothing here yet</h2><p>Try another category or brand.</p><a class="btn btn-blue" href="#/categories">Browse Categories</a></div>';
   else h+='<div class="prod-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">'+page.map(e=>modelCard(e,quality)).join("")+"</div>";
   if(shown<total){const more=new URLSearchParams(params);more.set("n",shown+24);
@@ -1920,10 +1920,11 @@ function viewCart(){
   return h+"</div>";
 }
 const PAY_INFO={
- "Cash on Delivery":{title:"Cash on Delivery \u2014 how it works",steps:["Place the order here.","We confirm your order, model and quality on WhatsApp / phone before dispatch.","Pay cash to the courier when your parcel arrives.","A small advance confirmation deposit may apply by order value (amount TO_BE_VERIFIED) \u2014 we tell you before dispatch, never after."]},
- "JazzCash":{title:"JazzCash \u2014 how it works",steps:["Place the order here.","We confirm price and availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount to our JazzCash account (number: TO_BE_VERIFIED, shared on WhatsApp at launch).","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]},
- "Easypaisa":{title:"Easypaisa \u2014 how it works",steps:["Place the order here.","We confirm price and availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount to our Easypaisa account (number: TO_BE_VERIFIED, shared on WhatsApp at launch).","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]},
- "Raast":{title:"Raast \u2014 how it works",steps:["Place the order here.","We confirm price and availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount by Raast (Raast ID: TO_BE_VERIFIED, shared on WhatsApp at launch).","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]}
+ "Cash on Delivery":{title:"Cash on Delivery \u2014 how it works",steps:["Place the order here.","We confirm your order and model on WhatsApp / phone before dispatch.","Pay cash to the courier when your parcel arrives.","A small advance confirmation deposit may apply on large orders \u2014 we tell you before dispatch."]},
+ "JazzCash":{title:"JazzCash \u2014 how it works",steps:["Place the order here.","We confirm availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount to our JazzCash account shared on WhatsApp.","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]},
+ "Easypaisa":{title:"Easypaisa \u2014 how it works",steps:["Place the order here.","We confirm availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount to our Easypaisa account shared on WhatsApp.","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]},
+ "Raast":{title:"Raast \u2014 how it works",steps:["Place the order here.","We confirm availability on WhatsApp first \u2014 do not pay before confirmation.","Send the confirmed amount by Raast ID shared on WhatsApp.","Share the payment screenshot on WhatsApp. We dispatch after payment is confirmed."]},
+ "Card (Stripe Test)":{title:"Card Payment (Stripe Test Mode)",steps:["Enter your delivery details below and submit.","You will be redirected to Stripe's secure hosted Checkout page (Test Mode).","Payment is verified server-side and via Stripe webhooks before marking your order confirmed.","No card numbers touch our servers."]}
 };
 function payInstructions(pay){
   const info=PAY_INFO[pay]||PAY_INFO["Cash on Delivery"];
@@ -1942,6 +1943,7 @@ function viewCheckout(){
   +'<a class="mini-link" href="#/cart">\u2190 Change quantity or remove items</a></div>'
   +'<form class="simple panel" id="checkout-form" novalidate><h2 style="margin:0">Delivery Details</h2>'
   +field("co-name","Full name",'autocomplete="name" placeholder="Your name" required',"Please write your full name.")
+  +'<label>Email (optional, for receipt / Stripe)<input id="co-email" type="email" autocomplete="email" placeholder="you@example.com"></label>'
   +field("co-phone","Mobile number (WhatsApp)",'type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX-XXXXXXX" required',"Please write a valid Pakistani mobile number, e.g. 0300-1234567.")
   +field("co-city","City",'autocomplete="address-level2" placeholder="e.g. Lahore" required',"Please write your city.")
   +field("co-address","Address",'autocomplete="street-address" placeholder="House / street / area" required',"Please write your complete address (house, street, area).")
@@ -2089,14 +2091,8 @@ function viewSell(){
   +"</div>";
 }
 function viewAdmin(){
-  return head("#/","Back to Home",'<a href="#/">Home</a> / Admin',"Admin (Demo)","Read-only preview. Real numbers start with the real store.")
-  +'<div class="wrap"><div class="kpi-grid">'
-  +'<div class="kpi"><b>'+allEntries().length+'</b>Accessory listings</div><div class="kpi"><b>'+catSubs("D02").slice(0,16).reduce((n,s,si)=>n+subCounts("D02",si).models,0)+'</b>Phone cover models</div>'
-  +'<div class="kpi"><b>0</b>Real orders</div><div class="kpi"><b>—</b>Revenue (unknown)</div></div>'
-  +'<div class="panel"><h2>Launch Checklist</h2><ul><li>Final brand name &amp; domain</li><li>Legal identity, NTN &amp; bank</li><li>WhatsApp number</li><li>JazzCash / Easypaisa / Raast accounts</li><li>Suppliers &amp; real products with prices</li><li>Courier account &amp; hosting</li></ul></div>'
-  +'<div class="menu-list"><a class="menu-item" href="#/sell"><span><b>Seller &amp; B2B</b><span>Applications and quotes</span></span><span class="arr">→</span></a>'
-  +'<a class="menu-item" href="#/tools"><span><b>Tools &amp; 3D Showroom</b><span>Assistant, setup builder, compare</span></span><span class="arr">→</span></a></div>'
-  +"</div>";
+  if(window.StorePlatform)return window.StorePlatform.viewAdminDashboard(head);
+  return head("#/","Back to Home",'<a href="#/">Home</a> / Admin',"Admin (Demo)","Read-only preview. Real numbers start with the real store.");
 }
 function viewMenu(){
   const items=[
@@ -2147,7 +2143,12 @@ function render(){
   else if(parts[0]==="search"){html=viewSearch();nav="search";}
   else if(parts[0]==="deals"){html=viewDeals();nav="deals";}
   else if(parts[0]==="cart"){html=viewCart();nav="cart";}
+  else if(parts[0]==="checkout"&&parts[1]==="success"){html=window.StorePlatform?window.StorePlatform.viewCheckoutSuccessPage(params,head):viewCheckout();nav="cart";}
+  else if(parts[0]==="checkout"&&parts[1]==="cancel"){html=window.StorePlatform?window.StorePlatform.viewCheckoutCancelPage(params,head):viewCheckout();nav="cart";}
   else if(parts[0]==="checkout"){html=viewCheckout();nav="cart";}
+  else if(parts[0]==="login"){html=window.StorePlatform?window.StorePlatform.viewAuthPage(params,head):viewHome();nav="home";}
+  else if(parts[0]==="account"){html=window.StorePlatform?window.StorePlatform.viewAccountPage(params,head):viewHome();nav="home";}
+  else if(parts[0]==="reset-password"){html=window.StorePlatform?window.StorePlatform.viewResetPasswordPage(head):viewHome();nav="home";}
   else if(parts[0]==="guides"){html=viewGuides();nav="guides";}
   else if(parts[0]==="help"){html=viewHelp();nav="help";}
   else if(parts[0]==="tools"){html=viewTools();nav="help";}
@@ -2181,6 +2182,9 @@ async function shareStorePage(){
 function bindView(){
   initCarousels();
   StoreStudio.bind(document.getElementById("app"));
+  window.openWhatsApp=openWhatsApp;
+  window.toast=toast;
+  window.StorePlatform?.bindDynamicView({cartMap:cart,syncFn:syncCart,renderFn:render,toastFn:toast,openWaFn:openWhatsApp});
   document.getElementById("ion-search")?.addEventListener("submit",event=>{
     event.preventDefault();
     const fields=new FormData(event.currentTarget);
@@ -2220,9 +2224,10 @@ function bindView(){
     ["co-name","co-phone","co-city","co-address"].forEach(id=>{
       const inp=document.getElementById(id);
       if(inp)inp.addEventListener("input",()=>setErr(id,false));});
-    co.addEventListener("submit",e=>{e.preventDefault();
+    co.addEventListener("submit",async e=>{e.preventDefault();
       if(!cart.size){toast("Your cart is empty");return;}
       const name=document.getElementById("co-name").value.trim();
+      const email=(document.getElementById("co-email")?.value||"").trim();
       const phoneRaw=document.getElementById("co-phone").value.trim();
       let phone=phoneRaw.replace(/[\s-]/g,"");
       if(phone.indexOf("+92")===0)phone="0"+phone.slice(3);
@@ -2237,18 +2242,30 @@ function bindView(){
         toast("Please complete the highlighted fields");return;}
       const pay=(co.querySelector('input[name="pay"]:checked')||{}).value||"Cash on Delivery";
       const btn=document.getElementById("place-order");
-      if(btn){btn.disabled=true;btn.textContent="Placing order\u2026";}
+      if(btn){btn.disabled=true;btn.textContent="Processing order\u2026";}
+      try{
+        if(window.StorePlatform){
+          const res=await window.StorePlatform.submitCheckoutOrder({
+            cartMap:cart,syncFn:syncCart,name,email,phone,city,address,pay,
+            toastFn:toast,openWaFn:openWhatsApp,payInstructionsFn:payInstructions
+          });
+          if(res&&(res.redirected||res.persisted))return;
+        }
+      }catch(err){
+        toast(err.message||"Order failed");
+        if(btn){btn.disabled=false;btn.textContent="Place Order";}
+        return;
+      }
       const ref="DEMO-"+Math.floor(1000+Math.random()*9000);
       const lines=[...cart.values()].map(it=>"- "+it.name+(it.detail?" ("+it.detail+")":"")+" x"+it.qty);
-      const info=PAY_INFO[pay]||PAY_INFO["Cash on Delivery"];
       const waText="Hello! I placed a demo order ("+ref+").\nName: "+name+"\nPhone: "+phone
-        +"\nCity: "+city+"\nAddress: "+address+"\nPayment: "+pay+"\nItems:\n"+lines.join("\n")
-        +"\nPrices: TO_BE_VERIFIED. Please confirm my order.";
+        +"\nCity: "+city+"\nAddress: "+address+"\nPayment: "+pay+"\nItems:\n"+lines.join("\n");
       cart.clear();syncCart();
+      window.StorePlatform?.onCartMutated("clear",{},cart);
       co.outerHTML='<div class="panel" id="order-done"><div class="steps" style="margin-top:0"><b>1. Cart</b> \u2192 <b>2. Details &amp; Payment</b> \u2192 <b class="on">3. Done \u2713</b></div>'
         +'<div class="success"><h2 style="margin:0 0 6px">Demo order placed! \u2713</h2>'
         +'<p style="margin:0"><b>Reference: '+ref+"</b> \u00B7 Payment: "+esc(pay)+"<br>"
-        +esc(name)+" \u00B7 "+esc(city)+" \u00B7 "+esc(phone)+"<br>No real order or payment was made.</p></div>"
+        +esc(name)+" \u00B7 "+esc(city)+" \u00B7 "+esc(phone)+"<br>Backend database not yet connected \u2014 demo confirmation shown.</p></div>"
         +'<h3>Your items</h3><ul>'+lines.map(l=>"<li>"+esc(l.replace(/^- /,""))+"</li>").join("")+"</ul>"
         +payInstructions(pay)
         +'<div style="display:grid;gap:10px;margin-top:14px">'
@@ -2261,7 +2278,7 @@ function bindView(){
       toast("Demo order placed: "+ref);});
   }
   const ccl=document.getElementById("cart-clear");
-  if(ccl)ccl.addEventListener("click",()=>{cart.clear();syncCart();render();toast("Cart cleared");});
+  if(ccl)ccl.addEventListener("click",()=>{cart.clear();syncCart();window.StorePlatform?.onCartMutated("clear",{},cart);render();toast("Cart cleared");});
   const cw=document.getElementById("cart-wa");
   if(cw)cw.addEventListener("click",()=>{
     const lines=[...cart.values()].map(it=>"- "+it.name+(it.detail?" ("+it.detail+")":"")+" x"+it.qty);
@@ -2390,11 +2407,14 @@ document.addEventListener("click",e=>{
     else if(compare.size>=3){toast("Compare holds up to 3 products");return;}
     else compare.add(id);
     render();return;}
+  const dbAdd=e.target.closest("[data-db-add]");
+  if(dbAdd){const item={productId:dbAdd.dataset.dbAdd,sku:dbAdd.dataset.dbSku,name:dbAdd.dataset.dbName,dept:"D02",sub:"",detail:"Live inventory",price:Number(dbAdd.dataset.dbPrice||0),photo:dbAdd.dataset.dbImg||"",qty:1};
+    addToCart("db:"+item.productId,item);showAdded(item);return;}
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-remove]");
-  if(inc){const it=cart.get(decodeURIComponent(inc.dataset.inc));if(it)it.qty=Math.min(99,it.qty+1);render();}
+  if(inc){const k=decodeURIComponent(inc.dataset.inc),it=cart.get(k);if(it){it.qty=Math.min(99,it.qty+1);window.StorePlatform?.onCartMutated("qty",{key:k,qty:it.qty},cart);}render();}
   if(dec){const k=decodeURIComponent(dec.dataset.dec),it=cart.get(k);
-    if(it){it.qty--;if(it.qty<=0)cart.delete(k);}render();}
-  if(rem){cart.delete(decodeURIComponent(rem.dataset.remove));render();toast("Removed from cart");}
+    if(it){it.qty--;if(it.qty<=0){cart.delete(k);window.StorePlatform?.onCartMutated("remove",{key:k},cart);}else{window.StorePlatform?.onCartMutated("qty",{key:k,qty:it.qty},cart);}}render();}
+  if(rem){const k=decodeURIComponent(rem.dataset.remove);cart.delete(k);window.StorePlatform?.onCartMutated("remove",{key:k},cart);render();toast("Removed from cart");}
 });
 document.getElementById("header-search").addEventListener("submit",e=>{e.preventDefault();goSearch(document.getElementById("header-q").value);});
 document.getElementById("added-continue").addEventListener("click",()=>{document.getElementById("cart-modal").hidden=true;});
@@ -2413,7 +2433,7 @@ document.getElementById("wa-copy").addEventListener("click",()=>{
 /* Drawer = same simple menu */
 const drawer=document.getElementById("drawer");
 document.getElementById("drawer-list").innerHTML=
-  [["#/","Home"],["#/banner/podcast","Podcast"],["#/banner/lights","Lights"],["#/banner/microphones","Microphones"],["#/banner/tripods","Tripods"],["#/category/D01","Covers by Phone Model"],["#/shop","Shop All Accessories"],["#/new","New Arrivals"],["#/deals","Hot Sales"],
+  [["#/","Home"],["#/account","My Account & Orders"],["#/banner/podcast","Podcast"],["#/banner/lights","Lights"],["#/banner/microphones","Microphones"],["#/banner/tripods","Tripods"],["#/category/D01","Covers by Phone Model"],["#/shop","Shop All Accessories"],["#/new","New Arrivals"],["#/deals","Hot Sales"],
    ["#/categories","Categories"],["#/cart","My Cart"],["#/policies","Delivery & Returns"],
    ["#/guides","Guides"],["#/help","Help & FAQ"],["#/tools","Shopping Tools"],["#/showroom","3D Showroom"],
    ["#/sell","Sell / B2B"],["#/admin","Admin"]]
@@ -2423,6 +2443,7 @@ document.getElementById("drawer-close").addEventListener("click",()=>{drawer.hid
 drawer.addEventListener("click",e=>{if(e.target===drawer||e.target.closest("a"))drawer.hidden=true;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){drawer.hidden=true;document.getElementById("wa-modal").hidden=true;document.getElementById("cart-modal").hidden=true;}});
 window.addEventListener("hashchange",render);
+if(window.StorePlatform){window.StorePlatform.bootstrap(cart,syncCart,render);}
 render();
 </script>
 </body>

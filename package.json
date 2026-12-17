@@ -1,0 +1,20 @@
+{
+  "name": "project-genesis-accessories",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ProjectGenesis Accessories full-stack e-commerce platform (Vercel Serverless + Supabase + Stripe)",
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "seed": "node scripts/seed-supabase.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "stripe": "^17.7.0",
+    "zod": "^3.24.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
