@@ -1,6 +1,14 @@
 (() => {
   "use strict";
 
+  const PLACEHOLDER_PHOTO = "assets/product-photos/placeholder.webp";
+  const validPhoto = src => Boolean(src && src !== PLACEHOLDER_PHOTO);
+  const catalogPhoto = id => {
+    const examples = typeof EXAMPLE_PHOTOS !== "undefined" ? EXAMPLE_PHOTOS : window.EXAMPLE_PHOTOS;
+    const src = examples?.types?.[id]?.src;
+    return validPhoto(src) ? src : "";
+  };
+
   const catalog = {
     t76: ["RGB ring light", "ring"],
     t78: ["Dual wireless microphone kit", "wireless"],
@@ -499,6 +507,31 @@
     return group;
   }
 
+  function createPhotoModel(T, texture) {
+    const group = new T.Group();
+    const img = texture.image || {};
+    const iw = img.naturalWidth || img.width || 1;
+    const ih = img.naturalHeight || img.height || 1;
+    const aspect = Math.max(0.55, Math.min(1.85, iw / ih));
+    const maxSide = 1.72;
+    const w = aspect >= 1 ? maxSide : maxSide * aspect;
+    const h = aspect >= 1 ? maxSide / aspect : maxSide;
+    const depth = 0.056;
+    const frameMat = new T.MeshStandardMaterial({color:0x16202e,roughness:0.35,metalness:0.55});
+    const trimMat = new T.MeshStandardMaterial({color:0xd9a441,roughness:0.28,metalness:0.82});
+    const frame = new T.Mesh(new T.BoxGeometry(w+0.09,h+0.09,depth),frameMat);
+    const trim = new T.Mesh(new T.BoxGeometry(w+0.115,h+0.115,depth*0.42),trimMat);
+    const faceGeo = new T.PlaneGeometry(w,h);
+    const faceMat = new T.MeshBasicMaterial({map:texture,toneMapped:false});
+    const front = new T.Mesh(faceGeo,faceMat);
+    front.position.z = depth/2 + 0.002;
+    const back = new T.Mesh(faceGeo,faceMat);
+    back.position.z = -(depth/2 + 0.002);
+    back.rotation.y = Math.PI;
+    group.add(trim, frame, front, back);
+    return group;
+  }
+
   function createRenderer(T, frame, lost) {
     const container = frame.querySelector("[data-studio-canvas]");
     const renderer = new T.WebGLRenderer({antialias:true,alpha:true});
@@ -525,6 +558,9 @@
     let radius=1;
     let distance=5;
     let yaw=0, pitch=0, zoom=1;
+    let modelToken=0;
+    let rendererDisposed=false;
+    const textureLoader=new T.TextureLoader();
     function paint() {
       pivot.rotation.set(pitch,T.MathUtils.degToRad(yaw),0,"YXZ");
       camera.position.set(0,distance*.18/zoom,distance/zoom);
@@ -545,31 +581,62 @@
     function disposeModel() {
       if (!model) return;
       pivot.remove(model);
+      const geos=new Set();
       const mats=new Set();
+      const texs=new Set();
       model.traverse(object=>{
         if (!object.isMesh) return;
-        object.geometry.dispose();
-        mats.add(object.material);
+        geos.add(object.geometry);
+        const items=Array.isArray(object.material)?object.material:[object.material];
+        items.forEach(mat=>{if(!mat)return;mats.add(mat);if(mat.map)texs.add(mat.map);});
       });
+      texs.forEach(tex=>tex.dispose());
       mats.forEach(mat=>mat.dispose());
+      geos.forEach(geo=>geo.dispose());
+      model=null;
+    }
+    function mountModel(next) {
+      disposeModel();
+      model=next;
+      const bounds=new T.Box3().setFromObject(model);
+      model.position.sub(bounds.getCenter(new T.Vector3()));
+      radius=bounds.getBoundingSphere(new T.Sphere()).radius;
+      pivot.add(model);
+      resize();
     }
     const observer=new ResizeObserver(resize);
     observer.observe(container);
     return {
-      setModel(kind,variant){
+      setModel(kind,variant,photo,onMode){
+        const token=++modelToken;
         disposeModel();
-        model=createModel(T,kind,variant);
-        const bounds=new T.Box3().setFromObject(model);
-        model.position.sub(bounds.getCenter(new T.Vector3()));
-        radius=bounds.getBoundingSphere(new T.Sphere()).radius;
-        pivot.add(model);
-        resize();
+        if(!validPhoto(photo)){
+          onMode?.(false);
+          mountModel(createModel(T,kind,variant));
+          return Promise.resolve();
+        }
+        return new Promise(resolve=>{
+          textureLoader.load(photo,tex=>{
+            if(rendererDisposed||token!==modelToken){tex.dispose();resolve();return;}
+            tex.colorSpace=T.SRGBColorSpace;
+            tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+            onMode?.(true);
+            mountModel(createPhotoModel(T,tex));
+            resolve();
+          },undefined,()=>{
+            if(rendererDisposed||token!==modelToken){resolve();return;}
+            onMode?.(false);
+            mountModel(createModel(T,kind,variant));
+            resolve();
+          });
+        });
       },
       show(a, tilt, z){
         yaw=a; pitch=tilt; zoom=z;
         paint();
       },
       dispose(){
+        rendererDisposed=true;
         observer.disconnect();
         disposeModel();
         renderer.domElement.removeEventListener("webglcontextlost",lost);
@@ -586,20 +653,22 @@
 
   function markup(id, {product = null, hero = false, picker = false, showroom = false, auto = hero} = {}) {
     const name=product?.name||catalog[id][0];
+    const initialPhoto=product?(validPhoto(product.photo)?product.photo:""):catalogPhoto(id);
     const productAttributes=product
       ?' data-studio-product data-studio-name="'+escapeHTML(name)+'" data-studio-dept="'+escapeHTML(product.dept)
-        +'" data-studio-variant="'+escapeHTML(product.variant||"")+'"'+(showroom?"":" hidden")
-      :"";
+        +'" data-studio-variant="'+escapeHTML(product.variant||"")+'" data-studio-photo="'+escapeHTML(initialPhoto)+'"'+(showroom?"":" hidden")
+      :' data-studio-photo="'+escapeHTML(initialPhoto)+'"';
     const options = picker
       ? '<label class="studio-picker">Choose a model<select data-studio-select>'
         +Object.entries(catalog).map(([key,[name]])=>'<option value="'+key+'"'+(key===id?" selected":"")+'>'+name+'</option>').join("")
         +'</select></label>' : "";
+    const photoActive=validPhoto(initialPhoto)||!product;
     return '<section class="studio'+(hero?' studio-hero':'')+'" data-studio="'+id+'"'+(auto?' data-studio-auto':'')+productAttributes+' aria-label="Interactive 3D viewer">'
       +options
       +'<div class="studio-stage" data-studio-stage tabindex="0" aria-label="Rotate with arrow keys or drag. Use plus and minus to zoom.">'
       +'<div class="studio-floor" aria-hidden="true"></div><div class="studio-canvas" data-studio-canvas></div>'
       +'<div class="studio-fallback" data-studio-fallback><span>'+escapeHTML(name)+'</span></div>'
-      +'<span class="studio-label">Illustrative 3D model</span></div>'
+      +'<span class="studio-label" data-studio-label>'+(photoActive?"540° product view":"Illustrative 3D model")+'</span></div>'
       +'<div class="studio-controls"><button type="button" class="studio-primary" data-studio-play>Play 540°</button>'
       +'<label class="studio-angle"><span class="sr">Rotation angle</span><input data-studio-angle type="range" min="0" max="540" step="1" value="0" aria-label="Rotation angle">'
       +'<output data-studio-output>0°</output></label>'
@@ -608,7 +677,7 @@
       +'<div class="studio-zoom" role="group" aria-label="Zoom">'
       +'<button type="button" data-studio-zoom="-1" aria-label="Zoom out">−</button>'
       +'<button type="button" data-studio-zoom="1" aria-label="Zoom in">+</button></div></div>'
-      +(product?'<p class="studio-note">The model shows the product type. Shape and details may vary.</p>':"")
+      +(product?'<p class="studio-note" data-studio-note>'+(photoActive?"Interactive 540° view of the selected product photo.":"The model shows the product type. Shape and details may vary.")+'</p>':"")
       +'<p class="studio-status" data-studio-status role="status"></p></section>';
   }
 
@@ -620,14 +689,30 @@
     const status=section.querySelector("[data-studio-status]");
     const fallback=section.querySelector("[data-studio-fallback]");
     const type=section.querySelector("[data-studio-type]");
+    const label=section.querySelector("[data-studio-label]");
+    const note=section.querySelector("[data-studio-note]");
     const zoomButtons=[...section.querySelectorAll("[data-studio-zoom]")];
     const product=section.hasAttribute("data-studio-product")
-      ?{id:section.dataset.studio,name:section.dataset.studioName,dept:section.dataset.studioDept,variant:section.dataset.studioVariant}:null;
+      ?{
+        id:section.dataset.studio,
+        name:section.dataset.studioName,
+        dept:section.dataset.studioDept,
+        variant:section.dataset.studioVariant,
+        photo:section.dataset.studioPhoto||"",
+      }:null;
     let id=section.dataset.studio, current=0, tilt=0, zoom=1, frame=0, playRequest=0;
     let kind=product?shapeFor(product):catalog[id][1];
     let drag, renderer, pending, disposed=false, observer;
+    const activePhoto=()=>product?(validPhoto(product.photo)?product.photo:""):catalogPhoto(id);
+    function setPhotoMode(isPhoto){
+      if(label)label.textContent=isPhoto?"540° product view":"Illustrative 3D model";
+      if(note)note.textContent=isPhoto
+        ?"Interactive 540° view of the selected product photo."
+        :"The model shows the product type. Shape and details may vary.";
+    }
     function showType(){
       type.textContent=product?.variant||(kind==="package"?"Package illustration":"");
+      setPhotoMode(validPhoto(activePhoto()));
     }
     showType();
     function resetView(){
@@ -665,10 +750,11 @@
     function ready(){
       if (renderer||pending) return pending;
       status.textContent="Loading 3D…";
-      pending=loadThree().then(T=>{
+      pending=loadThree().then(async T=>{
         if(disposed)return;
         renderer=createRenderer(T,stage,event=>{event.preventDefault();unavailable();});
-        renderer.setModel(kind,product?.variant);
+        await renderer.setModel(kind,product?.variant,activePhoto(),setPhotoMode);
+        if(disposed)return;
         fallback.hidden=true;
         status.textContent="";
         draw(current);
@@ -704,9 +790,12 @@
     section.querySelector("[data-studio-select]")?.addEventListener("change",event=>{
       pause();
       id=event.target.value;
+      section.dataset.studio=id;
+      section.dataset.studioPhoto=activePhoto();
       fallback.firstElementChild.textContent=catalog[id][0];
       kind=catalog[id][1];
-      renderer?.setModel(kind);
+      showType();
+      renderer?.setModel(kind,undefined,activePhoto(),setPhotoMode);
       resetView();
       ready();
     });
@@ -746,16 +835,22 @@
     return {
       open(){section.hidden=false; ready();},
       close(){pause(); section.hidden=true;},
-      setVariant(variant){
-        if(!product||product.variant===variant)return;
+      setVariant(variant,photo){
+        if(!product)return;
+        const nextPhoto=photo!==undefined?(validPhoto(photo)?photo:""):product.photo;
+        if(product.variant===variant&&product.photo===nextPhoto)return;
+        const photoChanged=product.photo!==nextPhoto;
         product.variant=variant;
+        product.photo=nextPhoto;
+        section.dataset.studioVariant=variant||"";
+        section.dataset.studioPhoto=nextPhoto;
         showType();
         pause();
         const next=shapeFor(product);
-        if(next!==kind||["case","wallCharger"].includes(next)){
+        if(photoChanged||next!==kind||["case","wallCharger"].includes(next)){
           kind=next;
-          renderer?.setModel(kind,product.variant);
-        }
+          renderer?.setModel(kind,product.variant,activePhoto(),setPhotoMode);
+        } else kind=next;
         resetView();
       },
       dispose(){disposed=true; pause(); observer?.disconnect(); renderer?.dispose();},
@@ -831,6 +926,6 @@
 
   window.StoreStudio={
     markup,bind,
-    setVariant(media,variant){productControllers.get(media)?.setVariant(variant);},
+    setVariant(media,variant,photo){productControllers.get(media)?.setVariant(variant,photo);},
   };
 })();

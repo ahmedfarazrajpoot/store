@@ -486,7 +486,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/store-studio.js?v=829edbd5c345"></script>
+<script src="assets/store-studio.js?v=540photo2"></script>
 <script src="assets/product-photos.js?v=e722949df1f8"></script>
 <script src="assets/ion-reference.js?v=5f10a41f3edf"></script>
 <script src="assets/pk-reference.js?v=35f1fab1f5e2"></script>
@@ -1033,7 +1033,7 @@ function gallery(photo,caption="",{id="",name,dept,variant=""}){
     +'<button class="btn btn-blue" type="button" data-studio-toggle aria-expanded="false">Open 540° view</button>'
     +'<button class="btn btn-ghost" type="button" data-photo-tilt aria-pressed="false" hidden>Tilt photo</button>'
     +'<button class="btn btn-ghost" type="button" data-share-page>Share product</button></div>'
-    +StoreStudio.markup(id,{product:{name,dept,variant}})+'</div>';
+    +StoreStudio.markup(id,{product:{name,dept,variant,photo}})+'</div>';
 }
 let modelCtx=null;
 let sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:"",qty:1};
@@ -2017,7 +2017,7 @@ function showroomPreview(product,params){
     :modelGalleryMedia(product,chosen);
   const options=variants.map(variant=>'<option'+(variant===chosen?.v?" selected":"")+' value="'+esc(variant)+'">'+esc(variant)+'</option>').join("");
   return '<div class="showroom-preview">'
-    +StoreStudio.markup(product.id||"",{product:{name:product.name,dept:product.dept,variant:chosen?.v},showroom:true,auto:true})
+    +StoreStudio.markup(product.id||"",{product:{name:product.name,dept:product.dept,variant:chosen?.v,photo:media.photo},showroom:true,auto:true})
     +'<div class="showroom-product"><p class="card-cat">'+esc(deptName(product.dept))+'</p><h2>'+esc(product.name)+'</h2>'
     +'<div class="showroom-photo">'+productImage(media.photo,true,product.dept)+'</div>'
     +(media.caption?'<p class="showroom-caption">'+esc(media.caption)+'</p>':"")
@@ -2372,7 +2372,7 @@ document.addEventListener("click",e=>{
     const photoStatus=document.getElementById("photo-status");
     photoStatus.textContent=sel.variantExample?exampleLabel(sel.variantExample):!hasProductPhoto(sel.variantImg)?MISSING_PHOTO_MESSAGE:"";
     photoStatus.hidden=!photoStatus.textContent;
-    StoreStudio.setVariant(document.querySelector(".product-media"),sel.variant);
+    StoreStudio.setVariant(document.querySelector(".product-media"),sel.variant,hasProductPhoto(sel.variantImg)?sel.variantImg:"");
     const vn=document.getElementById("sel-variant-name");if(vn)vn.textContent="Selected: "+sel.variant;
     const lp=document.getElementById("live-price");if(lp)lp.innerHTML=priceHTML(sel.variantPrice,"Save vs market");
     const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(sel.variantPrice,"");
