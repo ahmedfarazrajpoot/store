@@ -14,7 +14,7 @@
 <meta property="og:image:alt" content="Project Genesis storefront with the interactive RGB ring light model.">
 <meta name="twitter:card" content="summary_large_image">
 <title>Project Genesis — Podcast, Lights, Microphones, Tripods &amp; Accessories (Demo)</title>
-<meta name="description" content="Accessories store demo for Pakistan: podcast gear, lights, microphones and tripods on top, plus phone covers for iPhone, Samsung and all latest models, cables, power banks and chargers. We sell accessories, not phones. Prices to be verified.">
+<meta name="description" content="Accessories store for Pakistan: podcast gear, lights, microphones and tripods on top, plus phone covers for iPhone, Samsung and all latest models, cables, power banks and chargers. We sell accessories, not phones.">
 <style>
 :root{color-scheme:light;--ink:#0b1220;--muted:#5b6b82;--bg:#f4f6fa;--card:#fff;--line:#e2e8f2;--blue:#0066ff;--blue-d:#0052cc;--navy:#0a1628;--green:#128c4b;--green-d:#0d6e3a;--amber:#b45309;--radius:16px}
 *{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
@@ -887,19 +887,25 @@ function marketSource(ref){
     +marketReference(ref)+'<a class="mini-link" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer">'
     +(ref.price?'View specs and listed price on ':'View specs on ')+esc(domain)+' ↗</a></div>';
 }
+function displayTypeName(name){
+  return String(name||"").replace(/\s*\((?:product type(?:,\s*limited MVP)?|demo product)\)/gi,"").trim();
+}
 function imgTile(href,dept,name,title,note,brandName){
   const isProduct=href.startsWith("#/model/");
   const ref=PK_REFERENCE.items[href];
-  const inMarketReview=/^#\/(?:device-model\/D03\/|brand\/(?:D02\/(?:16|17)|D04\/[01]|D06\/0|D10\/0)\/)/.test(href);
   const media=ref?.src&&!navigationPhoto(href)?productImage(ref.src,false,dept):navigationMedia(href,dept);
   return '<button type="button" class="img-tile" data-go="'+href+'"'+(brandName?' data-brand-name="'+esc(brandName.toLowerCase())+'"':'')+'>'
   +(isProduct?'<span class="img-tile-img">'+productTileMedia(href,dept,name,title)+'</span>'
     :'<span class="img-tile-img" style="'+grad(dept)+'">'+media+'</span>')
-  +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(ref?ref.label:note||"")+"</span>"
-  +(ref?marketReference(ref):inMarketReview?'<span class="market-ref">PKR rate pending</span>':"")+"</span></button>";
+  +'<span class="img-tile-body"><b>'+esc(title)+"</b><span>"+esc(note||"")+"</span></span></button>";
 }
 function grad(dept){const g=GRAD[dept]||GRAD.D02;return "background:radial-gradient(ellipse 90% 65% at 50% 30%,rgba(255,255,255,.34),rgba(255,255,255,0) 60%),linear-gradient(160deg,"+g[0]+" 30%,"+g[1]+")";}
-function waMessage(t,extra){return "Hello! I want to order:\nProduct: "+t.name+"\nCategory: "+deptName(t.dept)+" / "+(t.sub||"")+(extra?"\n"+extra:"")+"\nPrice: TO_BE_VERIFIED. Please confirm price, availability (UNVERIFIED) and delivery. My device model is: ____ (for compatibility check).";}
+function waMessage(t,extra){
+  const clean=displayTypeName(t.name);
+  const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
+  const priceLine=extra&&/Price:/.test(extra)?"":"\nPrice: "+(p?fmtRs(p):"Ask on WhatsApp");
+  return "Hello! I want to order:\nProduct: "+clean+"\nCategory: "+deptName(t.dept)+" / "+(t.sub||"")+priceLine+(extra?"\n"+extra:"")+"\nPlease confirm availability and delivery. My device model is: ____ (for compatibility check).";
+}
 function openWhatsApp(msg){
   document.getElementById("wa-message").value=msg;
   const link=document.getElementById("wa-open");
@@ -912,11 +918,12 @@ function openWhatsApp(msg){
 }
 function card(t,tag){
   const example=typeExample(t.id);
+  const title=displayTypeName(t.name);
   const p=priceFor(t.dept,t.sub,t.name,"Mid-range");
   return '<article class="card">'
-  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag">'+tag+"</span>":"")+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(title)+'">'+(tag?'<span class="tag">'+tag+"</span>":"")+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="card-body"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span>"
-  +'<button type="button" class="card-name" data-go="#/product/'+t.id+'">'+esc(t.name)+"</button>"
+  +'<button type="button" class="card-name" data-go="#/product/'+t.id+'">'+esc(title)+"</button>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span><span class="cod">✓ Cash on Delivery</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa="'+t.id+'">WhatsApp Order</button></div></div></article>';
@@ -1056,11 +1063,11 @@ function miniCard(e,tag){const i=entryInfo(e),example=listingModelExample(i),p=p
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="'+modelHref(e)+'">View</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp</button></div></div></article>';
 }
-function miniTypeCard(t,tag){const example=typeExample(t.id),p=priceFor(t.dept,t.sub,t.name,"Mid-range");
+function miniTypeCard(t,tag){const example=typeExample(t.id),title=displayTypeName(t.name),p=priceFor(t.dept,t.sub,t.name,"Mid-range");
   return '<article class="mini-card">'
-  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(t.name)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+"</button>"
+  +'<button type="button" class="card-img" style="'+grad(t.dept)+'" data-go="#/product/'+t.id+'" aria-label="View '+esc(title)+'">'+(tag?'<span class="tag hot-tag">'+tag+"</span>":"")+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+"</button>"
   +'<div class="mini-body"><span class="card-cat">'+esc(deptName(t.dept))+" \u00B7 "+esc(t.sub||"")+"</span>"
-  +'<span class="card-name2">'+esc(t.name)+"</span>"
+  +'<span class="card-name2">'+esc(title)+"</span>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span>'
   +'<div class="card-actions"><button type="button" class="btn btn-blue" data-go="#/product/'+t.id+'">View</button>'
   +'<button type="button" class="btn btn-wa" data-wa="'+t.id+'">WhatsApp</button></div></div></article>';
@@ -1167,6 +1174,28 @@ function hotEntries(){
     .concat(brandEntries("D08",0,0,3))
     .concat(brandEntries("D10",1,0,2)).concat(chargingEntries().slice(0,1));
 }
+function pickFeatured(entries,limit=8){
+  const seen=new Set(),withPhoto=[],rest=[];
+  for(const e of entries){
+    const info=entryInfo(e);
+    if(seen.has(info.name))continue;
+    seen.add(info.name);
+    const hasImg=hasProductPhoto(listingModelExample(info)?.src||entryPhoto(info));
+    (hasImg?withPhoto:rest).push(e);
+    if(withPhoto.length>=limit)break;
+  }
+  return withPhoto.concat(rest).slice(0,limit);
+}
+function bestSellerEntries(){
+  return pickFeatured(
+    chargingEntries().slice(0,3)
+      .concat(brandEntries("D09",0,0,2))
+      .concat(brandEntries("D08",0,0,2))
+      .concat(brandEntries("D10",0,0,2))
+      .concat(latestCoverEntries().slice(0,2)),
+    8
+  );
+}
 function socialHTML(){
   return '<section class="block"><div class="wrap"><div class="store-social">'
     +'<h2>Share your next setup</h2><p>Send the store to a friend or ask us about an accessory.</p>'
@@ -1216,7 +1245,6 @@ function viewDeviceModel(dept,si,bi,seri,mi){
   if(!b||!model)return viewCategory(dept);
   const mixedBrands=b[0].includes(" / ");
   const brandShort=b[0].split(" / ")[0].replace(/\s*\(.*\)\s*$/,"");
-  const reference=PK_REFERENCE.items["#/device-model/"+[dept,si,bi,seri,mi].join("/")];
   const deviceName=mixedBrands||model.toLowerCase().startsWith(brandShort.toLowerCase())?model:brandShort+" "+model;
   const picks=[
     {dept:"D02",si:17,bi:0,seri:-1,mi:7},   /* 65W GaN charger */
@@ -1231,9 +1259,8 @@ function viewDeviceModel(dept,si,bi,seri,mi){
   return head("#/device/"+dept+"/"+si+"/"+bi,mixedBrands?"All Laptop Models":"All "+esc(brandShort)+" Models",
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / Accessories',
     "Accessories for "+esc(deviceName),
-    "We do not sell this laptop \u2014 these are accessories for it. Confirm exact compatibility on WhatsApp before you pay. Prices TO_BE_VERIFIED.")
+    "We do not sell this laptop \u2014 these are accessories for it. Confirm exact compatibility on WhatsApp before you pay.")
   +'<div class="wrap">'
-  +(reference?'<div class="panel market-device">'+(reference.src?productImage(reference.src,false,dept):"")+marketSource(reference)+'</div>':"")
   +'<div class="prod-grid">'+picks.map(e=>modelCard(e)).join("")+"</div>"
   +'<div style="display:grid;gap:10px;margin:18px 0"><button type="button" class="btn btn-wa btn-big" data-device-wa="'+esc(deviceName)+'">Ask on WhatsApp for '+esc(deviceName)+' Accessories</button>'
   +'<a class="btn btn-ghost" href="#/shop">Shop All Accessories</a></div></div>';
@@ -1248,25 +1275,25 @@ const TOP_BANNERS=[
  {key:"podcast",title:"Podcast",dept:"D09",
   tagline:"Mics, boom arms, interfaces & pop filters",
   features:"Complete podcast studio setup \u00B7 USB & XLR \u00B7 COD Available",
-  desc:"Everything for your podcast studio in one place: microphones, boom arms, pop filters, audio interfaces, green screen and lights. Tap a type, choose your brand and quality, and order in one tap. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.",
+  desc:"Everything for your podcast studio in one place: microphones, boom arms, pop filters, audio interfaces, green screen and lights. Tap a product or category below to order.",
   shopHref:"#/category/D09",shopLabel:"Shop All Podcast & Recording",
   products:["t84","t78","t79","t82","t66","t65","t67","t68"]},
  {key:"lights",title:"Lights",dept:"D08",
   tagline:"Ring lights, LED panels & softboxes",
   features:"Studio & creator lights \u00B7 RGB & bi-color \u00B7 COD Available",
-  desc:"Ring lights, LED panels, softboxes, RGB lights and green screen for podcast, YouTube, TikTok and product shoots. Tap a type, choose your brand and quality, and order in one tap. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.",
+  desc:"Ring lights, LED panels, softboxes, RGB lights and green screen for podcast, YouTube, TikTok and product shoots. Tap a product or category below to order.",
   shopHref:"#/category/D08",shopLabel:"Shop All Studio & Lighting",
   products:["t69","t70","t71","t72","t73","t74","t75","t76"]},
  {key:"microphones",title:"Microphones",dept:"D09",
   tagline:"Wireless, USB, XLR & condenser mics",
   features:"Wireless lavalier \u00B7 USB & XLR \u00B7 COD Available",
-  desc:"Wireless lavalier sets, USB condenser mics, XLR studio mics and shotgun mics for podcast and video. Choose your brand below, then your model and quality. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.",
+  desc:"Wireless lavalier sets, USB condenser mics, XLR studio mics and shotgun mics for podcast and video. Choose your brand or pick a microphone below.",
   shopHref:"#/shop?dept=D09&sub=0",shopLabel:"Shop All Microphones",
   products:["t77","t78","t79","t80","t81","t82","t83","t84"]},
  {key:"tripods",title:"Tripods",dept:"D07",
   tagline:"Camera, phone & selfie tripods, stands",
   features:"Selfie tripods \u00B7 Light & mic stands \u00B7 COD Available",
-  desc:"Camera tripods, phone tripod stands, selfie stick tripods, light stands and mic stands. Choose your brand below, then your type and quality. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.",
+  desc:"Camera tripods, phone tripod stands, selfie stick tripods, light stands and mic stands. Choose your brand or pick a product below.",
   shopHref:"#/shop?dept=D08&sub=4",shopLabel:"Shop All Tripods & Stands",
   products:["t85","t86","t89","t90","t94","t64"]}
 ];
@@ -1429,7 +1456,6 @@ function viewBanner(key){
   const b=TOP_BANNERS.find(x=>x.key===key)||TOP_BANNERS[0];
   const others=TOP_BANNERS.filter(x=>x.key!==b.key);
   const featured=b.key==="microphones"?featuredMicrophones():"";
-  const ionGroup={podcast:"Microphone Accessories",microphones:"Microphones",lights:"Lights",tripods:"Tripods & Camera Support"}[b.key];
   return head("#/","Back to Home",'<a href="#/">Home</a> / '+b.title,b.title,esc(b.desc))
   +'<div class="wrap">'
   +'<div class="banner-hero"><span class="banner-photo">'+navigationMedia("#/banner/"+b.key,b.dept)+'</span>'
@@ -1438,15 +1464,14 @@ function viewBanner(key){
   +'<h2 class="series-head">'+(b.key==="microphones"||b.key==="tripods"?"Shop by Brand":"Shop by Type")+'</h2>'
   +'<div class="banner-tiles">'+bannerTiles(b)+"</div>"
   +(featured?'<h2 class="series-head">Microphone Models</h2><div class="prod-grid" id="featured-microphones">'+featured+'</div>':"")
-  +'<h2 class="series-head">'+(featured?"Browse Microphone Types":"Top "+b.title+" Products")+'</h2>'
+  +'<h2 class="series-head">'+(featured?"More Microphone Options":"Top "+b.title+" Products")+'</h2>'
   +'<div class="prod-grid">'+b.products.map(id=>byId(id)).filter(Boolean).map(x=>card(x,featured?"":"TOP")).join("")+"</div>"
   +'<div style="display:grid;gap:10px;margin:20px 0 6px">'
   +'<a class="btn btn-blue btn-big" href="'+b.shopHref+'">'+b.shopLabel+' \u2192</a>'
   +'<button type="button" class="btn btn-wa btn-big" data-banner-wa="'+b.title+'">Ask on WhatsApp for '+b.title+'</button></div>'
   +'<h2 class="series-head">Explore More</h2><div class="explore-row">'
   +others.map(o=>'<a href="#/banner/'+o.key+'">'+o.title+' \u2192</a>').join("")
-  +'<a href="#/categories">All Categories \u2192</a>'
-  +'<a href="'+esc(ionHref(ionGroup))+'">ION catalog reference \u2192</a></div>'
+  +'<a href="#/categories">All Categories \u2192</a></div>'
   +"</div>";
 }
 
@@ -1466,14 +1491,14 @@ function viewHome(){
   +'<div class="trust"><div>Cash on Delivery<span>Pay at your door</span></div><div>Nationwide Dispatch<span>2\u20135 working days</span></div><div>7-Day Check Policy<span>Faulty / wrong item</span></div><div>WhatsApp Fit Check<span>Confirm model first</span></div></div></div>'
   +'<section class="block" id="hot-sales" style="padding-top:16px"><div class="wrap"><div class="hot-sec">'
   +'<div class="sec-head"><h2>'+FLAME_SVG+'Hot Sales</h2><a href="#/deals">All hot sales \u2192</a></div>'
-  +carouselHTML("car-prods","Hot Sales",hotEntries().slice(0,8).map(e=>miniCard(e,"HOT")).join("")+DEALS.slice(0,4).map(id=>miniTypeCard(byId(id),"HOT")).join(""))
+  +carouselHTML("car-prods","Hot Sales",hotEntries().slice(0,12).map(e=>miniCard(e,"HOT")).join(""))
   +"</div></div></section>"
   +'<section class="block home-showroom"><div class="wrap"><div class="home-showroom-panel">'
   +'<div class="home-showroom-heading"><h2>3D Showroom</h2><a href="#/showroom">Open showroom \u2192</a></div>'
   +StoreStudio.markup("t76",{hero:true,picker:true})+'</div></div></section>'
   +section("Categories","#/categories","All categories \u2192","car-cats",accessoryDepts().map(catTile).join(""))
   +'<section class="block"><div class="wrap"><div class="sec-head"><h2>Best Sellers</h2><a href="#/shop">Shop all \u2192</a></div>'
-  +'<div class="prod-grid">'+BEST.map(id=>card(byId(id),"TOP")).join("")+"</div>"
+  +'<div class="prod-grid">'+bestSellerEntries().map(e=>modelCard(e,"TOP")).join("")+"</div>"
   +'<a class="btn btn-blue btn-big view-all" href="#/shop">Shop All Accessories</a></div></section>'
   +socialHTML();
 }
@@ -1486,8 +1511,7 @@ function viewCategories(){
   +'<h2 class="series-head">Shop by Your Device</h2><div class="cat-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">'
   +selectors.map(catTile).join("")+"</div>"
   +'<h2 class="series-head">Accessory Categories</h2><div class="cat-grid">'
-  +accessoryDepts().map(catTile).join("")+'</div>'
-  +'<a class="btn btn-ghost btn-big view-all" href="#/ion">Browse ION supplier catalog</a></div></section>';
+  +accessoryDepts().map(catTile).join("")+'</div></div></section>';
 }
 
 function viewCategory(dept){
@@ -1502,7 +1526,7 @@ function viewCategory(dept){
     }).join("");
     return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / Phone Accessories',
       "Find Accessories for Your Phone",
-      "We do not sell phones. Choose your phone brand, select your exact model, and order its cover \u2014 then add protector, cable, charger or power bank. Prices TO_BE_VERIFIED.")
+      "We do not sell phones. Choose your phone brand, select your exact model, and order its cover \u2014 then add protector, cable, charger or power bank.")
     +'<div class="wrap"><h2 class="series-head">1. Choose Your Phone Brand</h2><div class="sub-grid">'+tiles+"</div>"
     +'<h2 class="series-head">2. Accessories for Any Phone</h2><div class="sub-grid">'
     +subTileLink("D02",20,"Screen Protectors & Holders","Tempered glass, privacy glass, car holder")
@@ -1520,15 +1544,15 @@ function viewCategory(dept){
       const href="#/device/D03/0/"+bi;
       const photo=photos[href];
       const media=photo?productImage(photo.src,false,"D03"):departmentIcon("D03");
-      const caption=photo&&b[0].includes(" / ")?' · Photo: '+photo.model:"";
+      const caption=photo&&b[0].includes(" / ")?' \u00B7 '+photo.model:"";
       return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad("D04")+'"'
         +(photo?' title="'+esc(photo.model)+'"':'')+'>'+media+'</span><span style="flex:1"><b>'+esc(b[0])+'</b><span>'
-        +brandModels(b)+' models · accessories only'+esc(caption)+'</span></span><span class="arr">\u2192</span></button>';
+        +brandModels(b)+' models \u00B7 accessories only'+esc(caption)+'</span></span><span class="arr">\u2192</span></button>';
     }).join("");
     const accessoryTile=(dept,si,label,note)=>subTileLink(dept,si,label,note,photos["#/sub/"+dept+"/"+si]);
     return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / Laptop Accessories',
       "Find Accessories for Your Laptop",
-      "We do not sell laptops. Choose your laptop brand and model to see chargers, hubs, keyboards, storage and more for it. Prices TO_BE_VERIFIED.")
+      "We do not sell laptops. Choose your laptop brand and model to see chargers, hubs, keyboards, storage and more for it.")
     +'<div class="wrap"><h2 class="series-head">1. Choose Your Laptop Brand</h2><div class="sub-grid">'+tiles+"</div>"
     +'<h2 class="series-head">2. Laptop Accessories</h2><div class="sub-grid">'
     +accessoryTile("D02",17,"Laptop Chargers & Adapters","65W / 100W GaN, multi-port")
@@ -1541,11 +1565,12 @@ function viewCategory(dept){
     +'<a class="btn btn-blue btn-big view-all" href="#/category/D04">Shop Computer Accessories</a></div>';
   }
   const subs=catSubs(dept);
+  if(subs.length===1)return viewSub(dept,0);
   const tile=(s,si)=>{const c=subCounts(dept,si);
     const isCover=/^Covers - /.test(s[0]);
-    const href=isCover?"#/brand/"+dept+"/"+si+"/0":"#/sub/"+dept+"/"+si;
+    const href=(isCover||c.brands===1)?"#/brand/"+dept+"/"+si+"/0":"#/sub/"+dept+"/"+si;
     const label=isCover?s[0].replace(/^Covers - /,"")+" Covers":s[0];
-    return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad(dept)+'">'+navigationMedia(href,dept)+'</span><span style="flex:1"><b>'+esc(label)+"</b><span>"+(isCover?c.models+" models \u00B7 select your model":c.brands+" brands"+(c.models?" \u00B7 "+c.models+" models":" \u00B7 types &amp; qualities"))+'</span></span><span class="arr">\u2192</span></button>';};
+    return '<button type="button" class="sub-tile" data-go="'+href+'"><span class="sub-thumb" style="'+grad(dept)+'">'+navigationMedia(href,dept)+'</span><span style="flex:1"><b>'+esc(label)+"</b><span>"+(isCover?c.models+" models \u00B7 select your model":c.brands+" brands"+(c.models?" \u00B7 "+c.models+" models":" \u00B7 tap to select"))+'</span></span><span class="arr">\u2192</span></button>';};
   let body="";
   const coverIdx=subs.map((s,si)=>si).filter(si=>/^Covers - /.test(subs[si][0]));
   if(coverIdx.length>3){
@@ -1556,40 +1581,41 @@ function viewCategory(dept){
   }else{
     body='<div class="sub-grid">'+subs.map((s,si)=>tile(s,si)).join("")+"</div>";
   }
-  const ionGroup={D07:"Tripods & Camera Support",D08:"Lights",D09:"Microphones",D10:"Headphones"}[dept];
+  const popular=pickFeatured(allEntries(dept),8);
   return head("#/categories","All Categories",'<a href="#/">Home</a> / <a href="#/categories">Categories</a> / '+esc(d.name),esc(d.name),
-    "Tap a type below, then your brand and model. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.")
+    "Pick a subcategory or choose a product directly below.")
   +'<div class="wrap">'+body
-  +'<a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+'">Shop All in '+esc(d.name)+'</a>'
-  +(ionGroup?'<p style="text-align:center"><a class="mini-link" href="'+esc(ionHref(ionGroup))+'">Browse '+esc(ionGroup)+' on the ION catalog</a></p>':"")
-  +'<p style="text-align:center"><a class="mini-link" href="#/products?dept='+dept+'">See demo accessory types in this category \u2192</a></p></div>';
+  +(popular.length?'<h2 class="series-head">Popular in '+esc(d.name)+'</h2><div class="prod-grid">'+popular.map(e=>modelCard(e)).join("")+"</div>":"")
+  +'<a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+'">Shop All in '+esc(d.name)+'</a></div>';
 }
 
 function viewSub(dept,si){
   if(isDeviceDept(dept)||isHiddenDept(dept))return viewCategory(dept);
   const subs=catSubs(dept); const s=subs[si]; if(!s)return viewCategory(dept);
-  if(/^Covers - /.test(s[0])&&catBrands(dept,si).length===1)return viewBrand(dept,si,0);
   const brands=catBrands(dept,si);
-  return head("#/category/"+dept,deptName(dept),
+  if(brands.length===1)return viewBrand(dept,si,0);
+  const singleSub=subs.length===1;
+  const popular=pickFeatured(allEntries(dept,si),8);
+  return head(singleSub?"#/categories":"#/category/"+dept,singleSub?"All Categories":deptName(dept),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+"</a> / "+esc(s[0]),
-    esc(s[0]),"Choose your brand \u2014 then your model and quality.")
+    esc(s[0]),"Choose your brand or pick a product below.")
   +'<div class="wrap">'
   +(brands.length>8?'<label class="sr" for="brand-q">Filter brands</label><input class="brand-search" id="brand-q" type="search" placeholder="Type brand name to filter\u2026" autocomplete="off">':"")
   +'<div class="tile-grid" id="brand-chips">'
   +brands.map((b,bi)=>{const n=brandModels(b);
     return imgTile("#/brand/"+dept+"/"+si+"/"+bi,dept,b[0]+" "+s[0],b[0],
-      n?n+" models \u00B7 tap to select":"Types & qualities \u00B7 tap to select",
+      n?n+" models \u00B7 tap to view":"Tap to view products",
       b[0]);}).join("")
-  +'</div><a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+"&sub="+si+'">View All with Filters</a>'
-  +'<p class="sel-note" style="text-align:center">Every product page has Budget / Mid-range / Premium and Original / Compatible / Copy (labeled COPY) options.</p></div>';
+  +'</div>'
+  +(popular.length?'<h2 class="series-head">Popular Products</h2><div class="prod-grid">'+popular.map(e=>modelCard(e)).join("")+"</div>":"")
+  +'<a class="btn btn-blue btn-big view-all" href="#/shop?dept='+dept+"&sub="+si+'">View All with Filters</a></div>';
 }
 
 function viewBrand(dept,si,bi){
   if(isDeviceDept(dept)||isHiddenDept(dept))return viewCategory(dept);
-  const s=catSubs(dept)[si]; const b=catBrands(dept,si)[bi];
+  const subs=catSubs(dept); const s=subs[si]; const brands=catBrands(dept,si); const b=brands[bi];
   if(!s||!b)return viewCategory(dept);
   const isCover=/^Covers - /.test(s[0]);
-  const market=PK_REFERENCE.items["#/brand/"+dept+"/"+si+"/"+bi];
   let body="";
   if(b[1]&&b[1].length){
     body=b[1].map((ser,serIdx)=>'<h2 class="series-head">'+esc(ser[0])+'</h2><div class="tile-grid">'
@@ -1602,90 +1628,99 @@ function viewBrand(dept,si,bi){
       }).join("")
       +"</div>").join("");
   }else{
-    body='<h2 class="series-head">Choose a Type</h2><div class="tile-grid">'
+    body='<h2 class="series-head">Choose a Product</h2><div class="tile-grid">'
       +(s[1]||[]).map((v,vi)=>{
         const entry={dept,si,bi,seri:-1,mi:vi};
         return imgTile(modelHref(entry),dept,entryInfo(entry).name,v,b[0]+" \u00B7 "+s[0]);
       }).join("")
       +"</div>";
   }
-  return head(isCover?"#/category/D01":"#/sub/"+dept+"/"+si,isCover?"All Phone Brands":"All Brands",
+  const backHref=isCover?"#/category/D01":brands.length===1?(subs.length===1?"#/categories":"#/category/"+dept):"#/sub/"+dept+"/"+si;
+  const backLabel=isCover?"All Phone Brands":brands.length===1?(subs.length===1?"All Categories":deptName(dept)):"All Brands";
+  return head(backHref,backLabel,
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / '+esc(s[0])+" / "+esc(b[0]),
     isCover?esc(b[0])+" Covers \u2014 Select Your Model":esc(b[0]),
-    isCover?"Tap your exact model \u2014 cover only, phone not sold here. Then choose cover type and quality. Availability UNVERIFIED."
-      :"Tap your model \u2014 then choose quality on the product page. Availability UNVERIFIED.")
-  +'<div class="wrap">'
-  +(market?'<div class="panel market-device">'+(market.src?productImage(market.src,false,dept):"")+marketSource(market)+'</div>':"")
-  +body+'</div>';
+    isCover?"Tap your exact phone model \u2014 cover only, phone not sold here."
+      :"Tap a product below to choose its variant and order.")
+  +'<div class="wrap">'+body+'</div>';
 }
 function shopFilters(params,total){
-  const dept=params.get("dept"),sub=params.get("sub"),brand=params.get("brand"),quality=params.get("quality")||"";
+  const dept=params.get("dept"),sub=params.get("sub"),brand=params.get("brand");
+  const q=params.get("q");
   const keep=(extra)=>{const p=new URLSearchParams();
+    if(q)p.set("q",q);
     if(dept)p.set("dept",dept); if(sub!=null&&sub!=="")p.set("sub",sub);
-    if(brand!=null&&brand!=="")p.set("brand",brand); if(quality)p.set("quality",quality);
+    if(brand!=null&&brand!=="")p.set("brand",brand);
     Object.keys(extra||{}).forEach(k=>{if(extra[k]==null)p.delete(k);else p.set(k,extra[k]);});
     const qs=p.toString(); return "#/shop"+(qs?"?"+qs:"");};
   let h='<aside class="filters" aria-label="Filters">';
   h+='<details '+(dept?"":"open")+'><summary>Categories</summary>'
-    +'<a class="f-link'+(!dept?" on":"")+'" href="#/shop">Shop All Accessories <small>'+allEntries().length+"</small></a>"
+    +'<a class="f-link'+(!dept?" on":"")+'" href="'+keep({dept:null,sub:null,brand:null})+'">Shop All Accessories <small>'+allEntries().length+"</small></a>"
     +'<a class="f-link" href="#/category/D01">Covers by Phone Model <small>select model</small></a>'
     +'<a class="f-link" href="#/category/D03">Accessories by Laptop Model <small>select model</small></a>'
     +accessoryDepts().map(dd=>{const n=allEntries(dd.id).length;
-      return '<a class="f-link'+(dept===dd.id?" on":"")+'" href="#/shop?dept='+dd.id+'">'+esc(dd.name)+" <small>"+n+"</small></a>";}).join("")
+      return '<a class="f-link'+(dept===dd.id?" on":"")+'" href="'+keep({dept:dd.id,sub:null,brand:null})+'">'+esc(dd.name)+" <small>"+n+"</small></a>";}).join("")
     +"</details>";
-  if(dept&&sub==null){
+  if(dept&&sub==null&&catSubs(dept).length>1){
     h+='<details open><summary>Types in '+esc(deptName(dept))+"</summary>"
       +catSubs(dept).map((s,si)=>'<a class="f-link" href="'+keep({sub:si,brand:null})+'">'+esc(s[0])+" <small>"+allEntries(dept,si).length+"</small></a>").join("")
       +"</details>";
   }
   if(dept&&sub!=null){
     const si=+sub;
-    h+='<details open><summary>Brand</summary>'
-      +'<a class="f-link'+(brand==null?" on":"")+'" href="'+keep({brand:null})+'">All brands <small>'+allEntries(dept,si).length+"</small></a>"
-      +catBrands(dept,si).map((b,bi)=>'<a class="f-link'+(+brand===bi?" on":"")+'" href="'+keep({brand:bi})+'">'+esc(b[0])+" <small>"+allEntries(dept,si,bi).length+"</small></a>").join("")
-      +"</details>";
+    const brands=catBrands(dept,si);
+    if(brands.length>1){
+      h+='<details open><summary>Brand</summary>'
+        +'<a class="f-link'+(brand==null?" on":"")+'" href="'+keep({brand:null})+'">All brands <small>'+allEntries(dept,si).length+"</small></a>"
+        +brands.map((b,bi)=>'<a class="f-link'+(+brand===bi?" on":"")+'" href="'+keep({brand:bi})+'">'+esc(b[0])+" <small>"+allEntries(dept,si,bi).length+"</small></a>").join("")
+        +"</details>";
+    }
   }
-  h+='<details open><summary>Quality</summary>'
-    +'<a class="f-link'+(!quality?" on":"")+'" href="'+keep({quality:null})+'">Any quality <small>'+total+"</small></a>"
-    +QUALITY_TIERS.map(q=>'<a class="f-link'+(quality===q?" on":"")+'" href="'+keep({quality:q})+'">'+q+" <small>"+total+"</small></a>").join("")
-    +'<p class="f-note">Quality is chosen on every product page (Budget / Mid-range / Premium).</p></details>';
-  h+='<details open><summary>Availability</summary>'
-    +'<span class="f-link on">Availability UNVERIFIED <small>'+total+"</small></span>"
-    +'<span class="f-link">In stock <small>TO_BE_VERIFIED</small></span>'
-    +'<span class="f-link">Out of stock <small>TO_BE_VERIFIED</small></span>'
-    +'<p class="f-note">Real stock starts with supplier data \u2014 nothing is shown as in stock yet.</p></details>';
-  h+='<details><summary>Live Inventory &amp; Price Filter</summary>'
+  h+='<details><summary>Search &amp; Price Filter</summary>'
     +'<form id="live-shop-filter" style="display:grid;gap:8px;padding-top:6px">'
-    +'<input name="q" type="search" placeholder="Search DB products..." style="padding:8px;border:1px solid var(--line);border-radius:8px">'
+    +'<input name="q" type="search" placeholder="Filter by keyword..." style="padding:8px;border:1px solid var(--line);border-radius:8px">'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'
     +'<input name="minPrice" type="number" min="0" placeholder="Min Rs" style="padding:8px;border:1px solid var(--line);border-radius:8px">'
     +'<input name="maxPrice" type="number" min="0" placeholder="Max Rs" style="padding:8px;border:1px solid var(--line);border-radius:8px"></div>'
     +'<label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" name="inStock" value="1"> In stock only</label>'
-    +'<button type="submit" class="btn btn-blue" style="padding:9px">Filter Live Catalog</button></form></details>';
+    +'<button type="submit" class="btn btn-blue" style="padding:9px">Apply Price Filter</button></form></details>';
   return h+"</aside>";
 }
 function viewShop(params){
-  const dept=params.get("dept"),sub=params.get("sub"),brand=params.get("brand"),quality=params.get("quality")||"";
+  const dept=params.get("dept"),sub=params.get("sub"),brand=params.get("brand");
+  const q=(params.get("q")||"").trim();
   if(dept&&(isDeviceDept(dept)||isHiddenDept(dept)))return viewCategory(dept);
   const sort=params.get("sort")||"featured";
   const shown=Math.max(24,+(params.get("n")||24));
-  let list=allEntries(dept||null,sub!=null?+sub:null,brand!=null?+brand:null);
+  let list=q?searchCatalog(q).map(x=>x.e):allEntries(dept||null,sub!=null?+sub:null,brand!=null?+brand:null);
+  if(q&&dept)list=list.filter(e=>e.dept===dept);
   if(sort==="az")list=list.slice().sort((a,b)=>entryInfo(a).name.localeCompare(entryInfo(b).name));
   if(sort==="za")list=list.slice().sort((a,b)=>entryInfo(b).name.localeCompare(entryInfo(a).name));
   const total=list.length;
   const page=list.slice(0,shown);
   let title="Shop All Accessories",crumb='<a href="#/">Home</a> / Shop All Accessories',back="#/",backLabel="Back to Home";
-  if(dept&&sub!=null&&brand!=null){const s=catSubs(dept)[+sub],b=catBrands(dept,+sub)[+brand];
-    title=esc(b?b[0]:"Brand");back="#/sub/"+dept+"/"+sub;backLabel="All Brands";
+  if(q){title='Results for \u201C'+esc(q)+'\u201D';crumb='<a href="#/">Home</a> / Search';back="#/search";backLabel="Search again";}
+  else if(dept&&sub!=null&&brand!=null){const s=catSubs(dept)[+sub],brands=catBrands(dept,+sub),b=brands[+brand];
+    title=esc(b?b[0]:"Brand");
+    back=brands.length===1?(catSubs(dept).length===1?"#/categories":"#/category/"+dept):"#/sub/"+dept+"/"+sub;
+    backLabel=brands.length===1?(catSubs(dept).length===1?"All Categories":deptName(dept)):"All Brands";
     crumb='<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+sub+'">'+esc(s?s[0]:"")+"</a> / "+title;}
   else if(dept&&sub!=null){const s=catSubs(dept)[+sub];title=esc(s?s[0]:"");
-    back="#/category/"+dept;backLabel=deptName(dept);
+    back=catSubs(dept).length===1?"#/categories":"#/category/"+dept;backLabel=catSubs(dept).length===1?"All Categories":deptName(dept);
     crumb='<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+"</a> / "+title;}
   else if(dept){title=esc(deptName(dept));back="#/categories";backLabel="All Categories";
     crumb='<a href="#/">Home</a> / <a href="#/categories">Categories</a> / '+title;}
   const baseParams=new URLSearchParams(params);baseParams.delete("sort");baseParams.delete("n");
   const base="#/shop"+(baseParams.toString()?"?"+baseParams.toString():"");
-  let h=head(back,backLabel,crumb,title,"Tap a model, choose quality, order in one tap. Prices TO_BE_VERIFIED \u00B7 availability UNVERIFIED.");
+  const devices=q?searchDevices(q):[];
+  const typeFallback=q&&!page.length?searchTypes(q):[];
+  let h=head(back,backLabel,crumb,title,q?"Accessories and covers matching your search \u2014 we do not sell phones or laptops.":"Filter by category, brand, or price and order in one click.");
+  if(devices.length){
+    h+='<div class="wrap"><h2 class="series-head">Your Laptop \u2014 Accessories for It ('+devices.length+")</h2>"
+      +'<p class="sel-note">We do not sell laptops. Tap your model to see compatible chargers, hubs and accessories.</p><div class="tile-grid">'
+      +devices.slice(0,8).map(dv=>imgTile("#/device-model/D03/"+dv.si+"/"+dv.bi+"/"+dv.seri+"/"+dv.mi,"D03",dv.model,dv.brand.split(" / ")[0]+" "+dv.model,"Accessories for this laptop")).join("")
+      +"</div></div>";
+  }
   h+='<div class="wrap"><div class="shop-layout">'+shopFilters(params,total)+'<div class="shop-main">'
     +'<div class="toolbar"><span class="count-line">Showing '+page.length+" of "+total+" items</span>"
     +'<label style="font-weight:800">Sort <select id="sort-sel" data-base="'+esc(base)+'">'
@@ -1693,8 +1728,13 @@ function viewShop(params){
     +'<option value="az"'+(sort==="az"?" selected":"")+">Name A\u2013Z</option>"
     +'<option value="za"'+(sort==="za"?" selected":"")+">Name Z\u2013A</option></select></label></div>"
     +'<div id="live-shop-results" style="margin-bottom:14px"></div>';
-  if(!page.length)h+='<div class="empty"><h2>Nothing here yet</h2><p>Try another category or brand.</p><a class="btn btn-blue" href="#/categories">Browse Categories</a></div>';
-  else h+='<div class="prod-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">'+page.map(e=>modelCard(e,quality)).join("")+"</div>";
+  if(page.length){
+    h+='<div class="prod-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">'+page.map(e=>modelCard(e)).join("")+"</div>";
+  }else if(typeFallback.length){
+    h+='<div class="prod-grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">'+typeFallback.slice(0,24).map(t=>card(t,"")).join("")+"</div>";
+  }else{
+    h+='<div class="empty"><h2>Nothing found</h2><p>Try a shorter keyword like iPhone 17, S25 Ultra, Shure MV7, or power bank.</p><a class="btn btn-blue" href="#/shop">Shop All Accessories</a></div>';
+  }
   if(shown<total){const more=new URLSearchParams(params);more.set("n",shown+24);
     h+='<a class="btn btn-blue btn-big view-all" href="#/shop?'+more.toString()+'">Load More ('+(total-shown)+' remaining)</a>';}
   return h+"</div></div></div>";
@@ -1704,7 +1744,7 @@ function viewNew(params){
   const list=allEntries().filter(e=>e.seri>=0&&entryInfo(e).latest);
   const page=list.slice(0,shown);
   let h=head("#/","Back to Home",'<a href="#/">Home</a> / New Arrivals',"New Arrivals",
-    "Covers and accessories for the latest phone models. Availability in Pakistan is UNVERIFIED until supplier confirms \u2014 message us on WhatsApp to check.");
+    "Covers and accessories for the latest phone models.");
   h+='<div class="wrap"><div class="toolbar"><span class="count-line">Showing '+page.length+" of "+list.length+" items</span></div>"
     +'<div class="prod-grid">'+page.map(e=>modelCard(e)).join("")+"</div>";
   if(shown<list.length)h+='<a class="btn btn-blue btn-big view-all" href="#/new?n='+(shown+24)+'">Load More</a>';
@@ -1767,7 +1807,6 @@ function viewModel(dept,si,bi,seri,mi,params){
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
   +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
-  +ionModelSpecs(i)
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+productImage(initImg,false,dept)+exampleBadge(example)+'</span>'
@@ -1821,54 +1860,21 @@ function viewPolicy(kind){
   +'<a class="btn btn-ghost" href="#/shop">Continue Shopping</a></div></div>';
 }
 function viewProducts(params){
-  const dept=params.get("dept"),sub=params.get("sub"),q=params.get("q")||"";
-  let list=q?searchTypes(q):sellableTypes().filter(t=>(!dept||t.dept===dept)&&(!sub||t.sub===sub));
-  const sort=params.get("sort")||"featured";
-  if(sort==="az")list=list.slice().sort((a,b)=>a.name.localeCompare(b.name));
-  if(sort==="za")list=list.slice().sort((a,b)=>b.name.localeCompare(a.name));
-  let title,crumb,back="#/categories",backLabel="All Categories";
-  if(q){title='Results for \u201C'+esc(q)+'\u201D';crumb='<a href="#/">Home</a> / Search';back="#/search";backLabel="Search again";}
-  else if(dept&&sub){title=esc(sub);crumb='<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+"</a> / "+esc(sub);back="#/category/"+dept;backLabel=deptName(dept);}
-  else if(dept){title=esc(deptName(dept));crumb='<a href="#/">Home</a> / <a href="#/categories">Categories</a> / '+esc(deptName(dept));}
-  else{title="All Accessory Types";crumb='<a href="#/">Home</a> / All Accessory Types';back="#/";backLabel="Back to Home";}
-  const base="#/products?"+[dept?"dept="+dept:"",sub?"sub="+encodeURIComponent(sub):"",q?"q="+encodeURIComponent(q):""].filter(Boolean).join("&");
-  let h=head(back,backLabel,crumb,title,q?"Accessories for your model first \u2014 we do not sell phones or laptops.":"Tap an accessory to see details, or order in one tap.");
-  if(q){const hits=searchCatalog(q);const devices=searchDevices(q);const words=tokens(q);
-    if(devices.length){
-      h+='<div class="wrap"><h2 class="series-head">Your Laptop \u2014 Shop Its Accessories ('+devices.length+")</h2>"
-      +'<p class="sel-note">We do not sell laptops. Tap your model to see chargers, hubs, keyboards and more for it.</p><div class="tile-grid">'
-      +devices.slice(0,12).map(dv=>imgTile("#/device-model/D03/"+dv.si+"/"+dv.bi+"/"+dv.seri+"/"+dv.mi,"D03",dv.model,dv.brand.split(" / ")[0]+" "+dv.model,"Accessories for this laptop")).join("")
-      +"</div></div>";
-    }
-    h+='<div class="wrap"><h2 class="series-head">Accessories for Your Model ('+hits.length+")</h2>";
-    if(hits.length)h+='<div class="prod-grid">'+hits.slice(0,48).map(x=>modelCard(x.e)).join("")+"</div>"
-      +(hits.length>48?'<p class="sel-note">Showing first 48 of '+hits.length+" \u2014 add the brand or model name to narrow down.</p>":"");
-    else h+='<p style="color:var(--muted)">No accessory matched. Try your exact model, e.g. iPhone 17 cover, Samsung S25 Ultra, or power bank.</p>';
-    const ionCount=words.length?ION_REFERENCE.products.filter(item=>ionMatchesQuery(item,words)).length:0;
-    if(ionCount)h+='<p><a class="mini-link" href="'+esc(ionHref("",q))+'">See '+ionCount+' supplier '+(ionCount===1?"result":"results")+' from ION</a></p>';
-    h+='<h2 class="series-head">Accessory Types</h2></div>';}
-  h+='<div class="wrap"><div class="toolbar"><span class="count-line">'+list.length+" products</span>"
-    +'<label style="font-weight:800">Sort <select id="sort-sel" data-base="'+esc(base)+'">'
-    +'<option value="featured"'+(sort==="featured"?" selected":"")+">Featured</option>"
-    +'<option value="az"'+(sort==="az"?" selected":"")+">Name A–Z</option>"
-    +'<option value="za"'+(sort==="za"?" selected":"")+">Name Z–A</option></select></label></div>";
-  if(!list.length&&!q)h+='<div class="empty"><h2>No products found</h2><p>Try a shorter word, like \u201Ccharger\u201D or \u201Ckeyboard\u201D.</p><a class="btn btn-blue" href="#/categories">Browse Categories</a></div>';
-  else if(!list.length)h+='<p style="color:var(--muted)">No product types matched.</p>';
-  else h+='<div class="prod-grid">'+list.map(t=>card(t,NEW.includes(t.id)?"NEW":"")).join("")+"</div>";
-  return h+"</div>";
+  return viewShop(params);
 }
 function viewProduct(id){
-  const t=byId(id); if(!t)return viewProducts(new URLSearchParams());
+  const t=byId(id); if(!t)return viewShop(new URLSearchParams());
   if(isDeviceDept(t.dept))return viewCategory(t.dept);
   if(isHiddenDept(t.dept)||EXCLUDED_TYPES.indexOf(t.id)>=0)return viewCategories();
   if(t.id==="t60")return viewCategory("D20");
   const example=typeExample(t.id);
+  const title=displayTypeName(t.name);
   sel={quality:"Mid-range",auth:"",variant:"",qty:1};
-  return head("#/products?dept="+t.dept+"&sub="+encodeURIComponent(t.sub||""),"Back to "+esc(t.sub||"products"),
+  return head("#/shop?dept="+t.dept,"Back to "+esc(deptName(t.dept)),
     '<a href="#/">Home</a> / <a href="#/category/'+t.dept+'">'+esc(deptName(t.dept))+'</a> / '+esc(t.sub||"")+" / Product","","")
   +'<div class="wrap"><div class="product-layout">'
-  +gallery(example?.src,example?exampleLabel(example):"",t)
-  +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(t.name)+"</h1>"
+  +gallery(example?.src,example?exampleLabel(example):"",{...t,name:title})
+  +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(title)+"</h1>"
   +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available \u00B7 Nationwide dispatch (2\u20135 working days)</p>'
   +'<ul style="margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px">'+t.verify.map(v=>"<li>"+esc(v)+"</li>").join("")+"</ul>"
@@ -1878,22 +1884,21 @@ function viewProduct(id){
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+'</span>'
-  +'<span class="sticky-title"><b>'+esc(t.name)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"")+'</span></span>'
+  +'<span class="sticky-title"><b>'+esc(title)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"")+'</span></span>'
   +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'">Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa-sel="'+t.id+'">WhatsApp</button></div></div>';
 }
 function viewSearch(){
   const popular=["iPhone 17 cover","Samsung S25 Ultra cover","power bank","charging cable","Infinix Note 50 cover","Godox light","Shure microphone","HP Pavilion"];
-  return head("#/","Back to Home",'<a href="#/">Home</a> / Search',"Search Accessories","Type your phone model \u2014 we show its cover and accessories. We do not sell phones.")
+  return head("#/","Back to Home",'<a href="#/">Home</a> / Search',"Search Accessories","Type your phone model or accessory \u2014 we show matching covers and gear.")
   +'<div class="wrap"><form class="hero-search" id="page-search" role="search" style="box-shadow:none;border:1.5px solid var(--line)"><label class="sr" for="page-q">Search products</label><input id="page-q" type="search" placeholder="e.g. iPhone 17 cover, Samsung S25 Ultra, power bank" autocomplete="off"><button type="submit">Search</button></form>'
   +'<h2 style="margin:24px 0 10px">Popular Searches</h2><div class="tile-grid">'
-  +popular.map(p=>imgTile("#/products?q="+encodeURIComponent(p),"D02",p,p,"Tap to search")).join("")
+  +popular.map(p=>imgTile("#/shop?q="+encodeURIComponent(p),"D02",p,p,"Tap to search")).join("")
   +'</div><a class="btn btn-ghost btn-big view-all" href="#/categories">Or Browse Categories</a></div>';
 }
 function viewDeals(){
-  const ids=DEALS.concat(NEW);
-  return head("#/","Back to Home",'<a href="#/">Home</a> / Sale',"Hot Sales &amp; Deals","Hot sales picks and accessory deals (demo) \u2014 sale prices TO_BE_VERIFIED at launch, no fake discounts or countdowns.")
-  +'<div class="wrap"><div class="prod-grid">'+ids.map((id,i)=>card(byId(id),i<DEALS.length?"HOT":"NEW")).join("")+"</div></div>";
+  return head("#/","Back to Home",'<a href="#/">Home</a> / Sale',"Hot Sales &amp; Deals","Popular picks at Rs 100\u2013200 below reference market rates.")
+  +'<div class="wrap"><div class="prod-grid">'+hotEntries().slice(0,16).map(e=>modelCard(e,"HOT")).join("")+"</div></div>";
 }
 function viewCart(){
   let h=head("#/shop","Continue Shopping",'<a href="#/">Home</a> / Cart',"Your Cart","");
@@ -1974,7 +1979,7 @@ function viewHelp(){
   const faqs=[
     ["Do you sell phones or laptops?","No. We sell accessories only \u2014 covers, cables, power banks, chargers, headphones, protectors, holders, lights, mics and studio accessories. Select your model and we show accessories for it."],
     ["Do you sell podcast & studio accessories?","Yes \u2014 lights, microphones, stands, tripods, green screen / chroma paper, backdrops, softboxes, pop filters, boom arms, audio interfaces, studio headphones and cables."],
-    ["How do I order?","Tap your phone brand, tap your model, choose cover type and quality, then Add to Cart or Order on WhatsApp. No account needed."],
+    ["How do I order?","Tap your category or search your model, select the variant you want, then tap Add to Cart or Order on WhatsApp. No account needed."],
     ["Is Cash on Delivery available?","Yes, COD is planned nationwide. Delivery time and charges are confirmed at launch."],
     ["Which payments will you accept?","Cash on Delivery, JazzCash, Easypaisa and Raast. Demo checkout takes no real payment."],
     ["How do I check compatibility?","Tap Order on WhatsApp on any product and send your exact device model. We confirm before you pay."],
@@ -1984,14 +1989,14 @@ function viewHelp(){
   return head("#/","Back to Home",'<a href="#/">Home</a> / Help',"Help &amp; FAQ","Quick answers. Still stuck? Message us on WhatsApp.")
   +'<div class="wrap">'+faqs.map(f=>'<details class="faq"><summary>'+f[0]+"</summary><p>"+f[1]+"</p></details>").join("")
   +'<div style="display:grid;gap:10px;margin-top:18px"><button type="button" class="btn btn-wa btn-big" id="help-wa">Ask on WhatsApp</button>'
-  +'<a class="btn btn-ghost" href="#/guides">Read Buying Guides</a>'
-  +'<a class="btn btn-ghost" href="#/tools">Setup Builder &amp; Compatibility Tools</a></div></div>';
+  +'<a class="btn btn-ghost" href="#/policies">Delivery, Returns &amp; Warranty</a>'
+  +'<a class="btn btn-blue" href="#/shop">Shop All Accessories</a></div></div>';
 }
 let showroomCatalog;
 function showroomProducts(){
   if(!showroomCatalog){
     const models=allEntries().map(entry=>({...entryInfo(entry),route:modelHref(entry)}));
-    const types=sellableTypes().map(type=>({...type,route:"#/product/"+type.id}));
+    const types=sellableTypes().map(type=>({...type,name:displayTypeName(type.name),route:"#/product/"+type.id}));
     showroomCatalog=new Map([...models,...types].map(product=>[
       product.route,{...product,words:new Set(tokens([product.name,product.brand,product.sub,deptName(product.dept),product.keys].join(" ")))}
     ]));
@@ -2094,23 +2099,25 @@ function viewAdmin(){
   if(window.StorePlatform)return window.StorePlatform.viewAdminDashboard(head);
   return head("#/","Back to Home",'<a href="#/">Home</a> / Admin',"Admin (Demo)","Read-only preview. Real numbers start with the real store.");
 }
+const MENU_ITEMS=[
+  ["#/","Home","Storefront & featured gear"],
+  ["#/shop","Shop All Accessories","Filter all products & prices"],
+  ["#/banner/podcast","Podcast","Mics, boom arms, interfaces & pop filters"],
+  ["#/banner/lights","Lights","Ring lights, LED panels & softboxes"],
+  ["#/banner/microphones","Microphones","Wireless, USB, XLR & condenser mics"],
+  ["#/banner/tripods","Tripods","Camera, phone & selfie tripods, stands"],
+  ["#/category/D01","Covers by Phone Model","iPhone, Samsung & all brands"],
+  ["#/categories","All Categories","Browse by category or device"],
+  ["#/deals","Hot Sales","Top picks & deals"],
+  ["#/showroom","3D Showroom","540° interactive product view"],
+  ["#/cart","My Cart","Review and check out"],
+  ["#/account","My Account & Orders","Login, profile & order history"],
+  ["#/help","Delivery, Returns & Help","FAQ & store policies"]
+];
 function viewMenu(){
-  const items=[
-    ["#/banner/podcast","Podcast","Mics, boom arms, interfaces & pop filters"],
-    ["#/banner/lights","Lights","Ring lights, LED panels & softboxes"],
-    ["#/banner/microphones","Microphones","Wireless, USB, XLR & condenser mics"],
-    ["#/banner/tripods","Tripods","Camera, phone & selfie tripods, stands"],
-    ["#/category/D01","Covers by Phone Model","iPhone, Samsung & all brands"],["#/shop","Shop All Accessories","Covers, cables, power & more"],
-    ["#/new","New Arrivals","Latest model covers"],["#/deals","Hot Sales","Hot picks & deals"],
-    ["#/categories","Categories","Accessory categories"],
-    ["#/products","Demo Accessory Types","Accessory types only"],["#/cart","My Cart","Review and check out"],
-    ["#/policies","Delivery & Returns","Policies in plain language"],
-    ["#/guides","Guides","Simple buying guides"],["#/help","Help & FAQ","Orders, delivery, warranty"],
-    ["#/tools","Shopping Tools","Assistant, setup builder, 3D, compare"],
-    ["#/sell","Sell / B2B","For sellers and companies"],["#/admin","Admin","Demo dashboard"]];
   return head("#/","Back to Home",'<a href="#/">Home</a> / Menu',"Menu","Everything in one simple list.")
   +'<div class="wrap"><div class="menu-list">'
-  +items.map(i=>'<a class="menu-item" href="'+i[0]+'"><span><b>'+i[1]+"</b><span>"+i[2]+'</span></span><span class="arr">→</span></a>').join("")
+  +MENU_ITEMS.map(i=>'<a class="menu-item" href="'+i[0]+'"><span><b>'+i[1]+"</b><span>"+i[2]+'</span></span><span class="arr">→</span></a>').join("")
   +'<button type="button" class="menu-item" id="menu-wa"><span><b>WhatsApp Us</b><span>Ask anything</span></span><span class="arr">→</span></button>'
   +"</div></div>";
 }
@@ -2138,7 +2145,7 @@ function render(){
   else if(parts[0]==="new"){html=viewNew(params);nav="categories";}
   else if(parts[0]==="policies"){html=viewPolicies();nav="help";}
   else if(parts[0]==="policy"){html=viewPolicy(parts[1]);nav="help";}
-  else if(parts[0]==="products"){html=viewProducts(params);nav="products";}
+  else if(parts[0]==="products"){html=viewShop(params);nav="categories";}
   else if(parts[0]==="product"){html=viewProduct(parts[1]);nav="products";}
   else if(parts[0]==="search"){html=viewSearch();nav="search";}
   else if(parts[0]==="deals"){html=viewDeals();nav="deals";}
@@ -2167,7 +2174,7 @@ function render(){
   if(parts[0]==="showroom"&&params.has("page")&&!params.has("item"))document.getElementById("showroom-results")?.scrollIntoView();
   syncCart();
 }
-function goSearch(q){q=(q||"").trim();location.hash=q?"#/products?q="+encodeURIComponent(q):"#/search";}
+function goSearch(q){q=(q||"").trim();location.hash=q?"#/shop?q="+encodeURIComponent(q):"#/search";}
 async function shareStorePage(){
   const title=document.querySelector("#app h1")?.textContent||"Project Genesis Store";
   const url=location.protocol==="file:"?"https://store-eight-ashy.vercel.app/"+location.hash:location.href;
@@ -2282,7 +2289,7 @@ function bindView(){
   const cw=document.getElementById("cart-wa");
   if(cw)cw.addEventListener("click",()=>{
     const lines=[...cart.values()].map(it=>"- "+it.name+(it.detail?" ("+it.detail+")":"")+" x"+it.qty);
-    openWhatsApp("Hello! I want to order:\n"+lines.join("\n")+"\nPrices: TO_BE_VERIFIED. Please confirm details and delivery.");});
+    openWhatsApp("Hello! I want to order:\n"+lines.join("\n")+"\nSubtotal: "+fmtRs(cartSubtotal())+"\nPlease confirm availability and delivery.");});
   const hw=document.getElementById("help-wa");
   if(hw)hw.addEventListener("click",()=>openWhatsApp("Hello! I need help choosing a product. My device model is: ____"));
   const mw=document.getElementById("menu-wa");
@@ -2324,12 +2331,11 @@ document.addEventListener("click",e=>{
   if(scrollHot){const t=document.getElementById("hot-sales");
     if(t)t.scrollIntoView({behavior:"smooth",block:"start"});return;}
   const bannerWa=e.target.closest("[data-banner-wa]");
-  if(bannerWa){openWhatsApp("Hello! I want to buy "+bannerWa.dataset.bannerWa+" products. Please confirm available models, price (TO_BE_VERIFIED), availability and delivery.");return;}
+  if(bannerWa){openWhatsApp("Hello! I want to buy "+bannerWa.dataset.bannerWa+" products. Please confirm available models, price and delivery.");return;}
   const ionInquiry=e.target.closest("[data-ion-inquiry]");
   if(ionInquiry){
     const item=ION_PRODUCTS.get(ionInquiry.dataset.ionInquiry.toLowerCase());
-    if(item)openWhatsApp("Hello! Please confirm your price, availability and delivery for "+item.title
-      +(item.sku?" (ION SKU "+item.sku+")":"")+".\nION reference: "+ION_SITE+item.path);
+    if(item)openWhatsApp("Hello! Please confirm price, availability and delivery for "+item.title);
     return;
   }
   const go=e.target.closest("[data-go]");
@@ -2337,29 +2343,29 @@ document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]");
   if(add){const id=add.dataset.add;const t=byId(id);
     const example=typeExample(id);
-    const item={name:t?t.name:"Product",dept:t?t.dept:"D02",sub:t?t.sub:"",detail:"Demo product type",qty:1,photo:example?.src,example};
+    const item={name:t?displayTypeName(t.name):"Product",dept:t?t.dept:"D02",sub:t?t.sub:"",detail:t?t.sub||"":"",qty:1,photo:example?.src,example};
     addToCart("demo:"+id,item);showAdded(item);return;}
   const tAdd=e.target.closest("[data-type-add]");
   if(tAdd){const t=byId(tAdd.dataset.typeAdd);if(!t)return;
     const example=typeExample(t.id);
-    const item={name:t.name,dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty,photo:example?.src,example};
+    const item={name:displayTypeName(t.name),dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty,photo:example?.src,example};
     addToCart("demo:"+t.id,item);showAdded(item);return;}
   const chip=e.target.closest("[data-chip]");
   if(chip){sel[chip.dataset.chip]=chip.dataset.val;
     document.querySelectorAll('[data-chip="'+chip.dataset.chip+'"]').forEach(c=>{
       const on=c.dataset.val===chip.dataset.val;c.classList.toggle("on",on);c.setAttribute("aria-pressed",on);});
-    const s=document.getElementById("sel-summary");if(s)s.textContent=modelCtx?selSummary():"Quality: "+sel.quality+" \u00B7 Qty: "+sel.qty;
+    const s=document.getElementById("sel-summary");if(s)s.textContent="Qty: "+sel.qty;
     const lp=document.getElementById("live-price");
-    if(lp){const p=modelCtx?priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
+    if(lp){const p=modelCtx?(sel.variantPrice!==undefined?sel.variantPrice:priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality)):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
       lp.innerHTML=priceHTML(p,"Save vs market");
       const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(p,"");}
     return;}
   const qtyBtn=e.target.closest("[data-qty]");
   if(qtyBtn){sel.qty=Math.min(99,Math.max(1,sel.qty+(+qtyBtn.dataset.qty)));
     const q=document.getElementById("sel-qty");if(q)q.textContent=sel.qty;
-    const s=document.getElementById("sel-summary");if(s)s.textContent=modelCtx?selSummary():"Quality: "+sel.quality+" \u00B7 Qty: "+sel.qty;
+    const s=document.getElementById("sel-summary");if(s)s.textContent="Qty: "+sel.qty;
     const lp=document.getElementById("live-price");
-    if(lp){const p=modelCtx?priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
+    if(lp){const p=modelCtx?(sel.variantPrice!==undefined?sel.variantPrice:priceFor(modelCtx.dept,modelCtx.sub,modelCtx.name,sel.quality)):priceFor(lp.dataset.tdept,lp.dataset.tsub,lp.dataset.tname,sel.quality);
       lp.innerHTML=priceHTML(p,"Save vs market");
       const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(p,"");}
     return;}
@@ -2396,7 +2402,7 @@ document.addEventListener("click",e=>{
     const keep=sel;sel={quality:"Mid-range",auth:AUTH_TIERS[0],variant:i.variants[0]||"",qty:1};
     openWhatsApp(modelWaMessage(i));sel=keep;return;}
   const devWa=e.target.closest("[data-device-wa]");
-  if(devWa){openWhatsApp("Hello! I need accessories for my "+devWa.dataset.deviceWa+". Please confirm compatible charger, hub and other accessories, price (TO_BE_VERIFIED) and delivery.");return;}
+  if(devWa){openWhatsApp("Hello! I need accessories for my "+devWa.dataset.deviceWa+". Please confirm compatible charger, hub and other accessories, price and delivery.");return;}
   const waSel=e.target.closest("[data-wa-sel]");
   if(waSel){const t=byId(waSel.dataset.waSel);if(t)openWhatsApp(waMessage(t,"Price: "+fmtRs(priceFor(t.dept,t.sub,t.name,"Mid-range"))+"\nQuantity: "+sel.qty));return;}
   const wa=e.target.closest("[data-wa]");
@@ -2432,11 +2438,7 @@ document.getElementById("wa-copy").addEventListener("click",()=>{
 });
 /* Drawer = same simple menu */
 const drawer=document.getElementById("drawer");
-document.getElementById("drawer-list").innerHTML=
-  [["#/","Home"],["#/account","My Account & Orders"],["#/banner/podcast","Podcast"],["#/banner/lights","Lights"],["#/banner/microphones","Microphones"],["#/banner/tripods","Tripods"],["#/category/D01","Covers by Phone Model"],["#/shop","Shop All Accessories"],["#/new","New Arrivals"],["#/deals","Hot Sales"],
-   ["#/categories","Categories"],["#/cart","My Cart"],["#/policies","Delivery & Returns"],
-   ["#/guides","Guides"],["#/help","Help & FAQ"],["#/tools","Shopping Tools"],["#/showroom","3D Showroom"],
-   ["#/sell","Sell / B2B"],["#/admin","Admin"]]
+document.getElementById("drawer-list").innerHTML=MENU_ITEMS
   .map(i=>'<a class="menu-item" href="'+i[0]+'"><span><b>'+i[1]+'</b></span><span class="arr">→</span></a>').join("");
 document.getElementById("menu-btn").addEventListener("click",()=>{drawer.hidden=false;});
 document.getElementById("drawer-close").addEventListener("click",()=>{drawer.hidden=true;});
