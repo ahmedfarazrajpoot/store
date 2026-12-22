@@ -182,7 +182,8 @@ footer a{color:#fff;font-weight:700}
 .shop-layout{display:grid;grid-template-columns:248px 1fr;gap:20px;align-items:start;margin-top:8px}
 .shop-layout>*,.filters,.filters details,.filters form{min-width:0;max-width:100%}
 .filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;overflow:hidden}
-.filters input,.filters button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.filters input:not([type="checkbox"]),.filters button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.filters input[type="checkbox"]{width:auto;flex:none;margin:0}
 #live-shop-filter>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px}
 .filters details{border-bottom:1px solid var(--line);padding:10px 0}
 .filters details:last-child{border-bottom:0}
