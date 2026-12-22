@@ -663,11 +663,14 @@
         +Object.entries(catalog).map(([key,[name]])=>'<option value="'+key+'"'+(key===id?" selected":"")+'>'+name+'</option>').join("")
         +'</select></label>' : "";
     const photoActive=validPhoto(initialPhoto)||!product;
+    const fallbackContent=validPhoto(initialPhoto)
+      ?'<img src="'+escapeHTML(initialPhoto)+'" alt="'+escapeHTML(name)+'">'
+      :'<span>'+escapeHTML(name)+'</span>';
     return '<section class="studio'+(hero?' studio-hero':'')+'" data-studio="'+id+'"'+(auto?' data-studio-auto':'')+productAttributes+' aria-label="Interactive 3D viewer">'
       +options
       +'<div class="studio-stage" data-studio-stage tabindex="0" aria-label="Rotate with arrow keys or drag. Use plus and minus to zoom.">'
       +'<div class="studio-floor" aria-hidden="true"></div><div class="studio-canvas" data-studio-canvas></div>'
-      +'<div class="studio-fallback" data-studio-fallback><span>'+escapeHTML(name)+'</span></div>'
+      +'<div class="studio-fallback" data-studio-fallback>'+fallbackContent+'</div>'
       +'<span class="studio-label" data-studio-label>'+(photoActive?"540° product view":"Illustrative 3D model")+'</span></div>'
       +'<div class="studio-controls"><button type="button" class="studio-primary" data-studio-play>Play 540°</button>'
       +'<label class="studio-angle"><span class="sr">Rotation angle</span><input data-studio-angle type="range" min="0" max="540" step="1" value="0" aria-label="Rotation angle">'
@@ -710,8 +713,14 @@
         ?"Interactive 540° view of the selected product photo."
         :"The model shows the product type. Shape and details may vary.";
     }
+    function syncFallback(labelText){
+      const src=activePhoto();
+      fallback.innerHTML=validPhoto(src)
+        ?'<img src="'+escapeHTML(src)+'" alt="'+escapeHTML(labelText)+'">'
+        :'<span>'+escapeHTML(labelText)+'</span>';
+    }
     function showType(){
-      type.textContent=product?.variant||(kind==="package"?"Package illustration":"");
+      type.textContent=product?.variant||(kind==="package"?"Package illustration":"Drag or use arrow keys to rotate");
       setPhotoMode(validPhoto(activePhoto()));
     }
     showType();
@@ -792,7 +801,7 @@
       id=event.target.value;
       section.dataset.studio=id;
       section.dataset.studioPhoto=activePhoto();
-      fallback.firstElementChild.textContent=catalog[id][0];
+      syncFallback(catalog[id][0]);
       kind=catalog[id][1];
       showType();
       renderer?.setModel(kind,undefined,activePhoto(),setPhotoMode);
@@ -844,6 +853,7 @@
         product.photo=nextPhoto;
         section.dataset.studioVariant=variant||"";
         section.dataset.studioPhoto=nextPhoto;
+        syncFallback(product.name);
         showType();
         pause();
         const next=shapeFor(product);

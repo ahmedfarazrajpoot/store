@@ -986,6 +986,32 @@
 
     // Live Checkout submission handler (upgrades demo checkout when API is active)
     const co = document.getElementById("checkout-form");
+    if (co) {
+      const stripeInput = co.querySelector('input[name="pay"][value="Card (Stripe Test)"]');
+      if (stripeInput && state.health.checked && !state.health.stripeConfigured) {
+        stripeInput.disabled = true;
+        if (stripeInput.checked) {
+          const cod = co.querySelector('input[name="pay"][value="Cash on Delivery"]');
+          if (cod) cod.checked = true;
+        }
+        const opt = stripeInput.closest(".pay-opt");
+        if (opt && !opt.querySelector(".stripe-note")) {
+          opt.style.opacity = "0.62";
+          opt.style.cursor = "not-allowed";
+          const note = document.createElement("small");
+          note.className = "stripe-note";
+          note.style.cssText = "display:block;font-weight:600;color:var(--muted);margin-left:auto";
+          note.textContent = "Unavailable (keys not set)";
+          opt.appendChild(note);
+        }
+      }
+      const submitBtn = document.getElementById("place-order");
+      if (submitBtn && state.health.checked) {
+        submitBtn.textContent = state.health.databaseConnected
+          ? "Place Order"
+          : "Place Order (WhatsApp / Demo)";
+      }
+    }
     if (co && state.user) {
       const n = document.getElementById("co-name");
       const em = document.getElementById("co-email");

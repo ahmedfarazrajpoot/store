@@ -784,6 +784,118 @@ const EXAMPLE_PHOTOS = {
     }
   },
   "models": {
+    "Godox Knowled series": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "Cinema COB LED monolight with control box",
+        "illustration": true
+      }
+    },
+    "Godox LED panels": {
+      "LED panel": {
+        "src": "assets/product-photos/led-fill-light-panel-with-remote-illustration-befbf58b.webp",
+        "model": "Studio LED panel light",
+        "illustration": true
+      }
+    },
+    "Godox TT685": {
+      "Strobe/flash": {
+        "src": "assets/product-photos/speedlite-flash-illustration.webp",
+        "model": "Speedlite camera flash",
+        "illustration": true
+      }
+    },
+    "Godox V1": {
+      "Strobe/flash": {
+        "src": "assets/product-photos/speedlite-flash-illustration.webp",
+        "model": "On-camera speedlite flash",
+        "illustration": true
+      }
+    },
+    "Godox V860III": {
+      "Strobe/flash": {
+        "src": "assets/product-photos/speedlite-flash-illustration.webp",
+        "model": "Lithium speedlite camera flash",
+        "illustration": true
+      }
+    },
+    "Aputure LS 60d/x": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "Focusable COB LED light head",
+        "illustration": true
+      }
+    },
+    "Aputure 600d/x Pro": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "High-output cinema COB LED with controller",
+        "illustration": true
+      }
+    },
+    "Nanlite 150B": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "Bi-color COB studio light",
+        "illustration": true
+      }
+    },
+    "Nanlite 300B": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "300W bi-color COB studio monolight",
+        "illustration": true
+      }
+    },
+    "Nanlite 720": {
+      "COB monolight": {
+        "src": "assets/product-photos/cinema-cob-monolight-illustration.webp",
+        "model": "High-power cinema COB LED monolight",
+        "illustration": true
+      }
+    },
+    "Nanlite PavoTube": {
+      "Tube/wand": {
+        "src": "assets/product-photos/rgb-led-tube-wand-illustration.webp",
+        "model": "RGBWW LED tube light",
+        "illustration": true
+      }
+    },
+    "Zhiyun Fiveray": {
+      "Tube/wand": {
+        "src": "assets/product-photos/rgb-led-tube-wand-illustration.webp",
+        "model": "Portable RGB LED stick light",
+        "illustration": true
+      }
+    },
+    "Neewer 10/12/14/18/21 inch ring light": {
+      "Ring light": {
+        "src": "assets/product-photos/ring-light-illustration-dd2b7b22.webp",
+        "model": "Studio ring light kit",
+        "illustration": true
+      }
+    },
+    "Neewer LED panel 520/800": {
+      "LED panel": {
+        "src": "assets/product-photos/led-fill-light-panel-with-remote-illustration-befbf58b.webp",
+        "model": "Bi-color studio LED panel",
+        "illustration": true
+      }
+    },
+    "Neewer RGB tube/wand": {
+      "Tube/wand": {
+        "src": "assets/product-photos/rgb-led-tube-wand-illustration.webp",
+        "model": "RGB handheld LED light wand",
+        "illustration": true
+      }
+    },
+    "Neewer softbox kit": {
+      "Softbox/octa/strip/lantern": {
+        "src": "assets/product-photos/softbox-illustration-696c5fe5.webp",
+        "model": "Studio softbox lighting kit",
+        "illustration": true
+      }
+    },
     "Samsung Galaxy S25 Ultra Cover": {
       "Clear TPU": {
         "src": "assets/product-photos/example-s25-ultra-spigen-liquid-crystal-1b6b4dc4.webp",
@@ -3309,15 +3421,29 @@ const EXAMPLE_PHOTOS = {
   },
   "catalogTypeIllustrations": {
     "scopes": {
+      "D02/covers": {
+        "Clear TPU": "coverClear",
+        "Silicone soft": "coverSilicone",
+        "Hard PC": "coverHard",
+        "Leather / wallet flip": "coverLeather",
+        "Shockproof armor": "coverArmor",
+        "MagSafe magnetic ring": "coverMagSafe",
+        "Camera-protection": "coverCam",
+        "Printed / designer": "coverPrinted",
+        "Carbon fiber texture": "coverCarbon",
+        "Transparent anti-yellow": "coverAntiYellow"
+      },
       "D02/16": {
         "USB-C to USB-C (60W/100W/240W)": "t02",
         "USB-A to USB-C": "usbAtoC",
         "USB-A to Lightning": "aLightning",
+        "USB-C to Lightning": "t100",
         "USB-C to Lightning (MFi verify)": "t100",
         "Micro-USB": "micro",
         "3-in-1 cable": "threeCable",
         "Braided nylon": "t101",
-        "Silicone soft": "nightCable"
+        "Silicone soft": "nightCable",
+        "Magnetic cable": "magCable"
       },
       "D02/17": {
         "10W": "wall",
@@ -3428,6 +3554,7 @@ const EXAMPLE_PHOTOS = {
       "D08/1": {
         "Light stand": "t31",
         "C-stand": "cstand",
+        "Boom arm": "boomArm",
         "Backdrop cloth/paper": "t62",
         "Reflector 5-in-1": "reflector",
         "Umbrella": "umbrella",
@@ -3492,6 +3619,7 @@ const EXAMPLE_PHOTOS = {
         "UPS VA ratings": "ups",
         "Inverter": "inverter",
         "Solar panel": "solar",
+        "Battery": "battery",
         "Battery - verify specs/warranty": "battery"
       },
       "D17/0": {
@@ -3499,7 +3627,8 @@ const EXAMPLE_PHOTOS = {
         "Phone holder": "t52",
         "FM transmitter": "carfm",
         "Vacuum": "carvac",
-        "Inflator": "inflator"
+        "Inflator": "inflator",
+        "Cable": "magCable"
       },
       "D18/0": {
         "Screwdriver set": "t53",
@@ -4137,6 +4266,78 @@ const EXAMPLE_PHOTOS = {
       "opening": {
         "src": "assets/product-photos/catalog-type-opening-ff22882c.webp",
         "model": "Electronics opening tools",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverClear": {
+        "src": "assets/product-photos/cover-style-clear-tpu.webp",
+        "model": "Clear TPU cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverSilicone": {
+        "src": "assets/product-photos/example-apple-silicone-case-mgf04zm-a-af910258.webp",
+        "model": "Soft silicone cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverHard": {
+        "src": "assets/product-photos/cover-style-hard-pc.webp",
+        "model": "Hard PC matte cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverLeather": {
+        "src": "assets/product-photos/cover-style-leather-wallet.webp",
+        "model": "Leather wallet flip cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverArmor": {
+        "src": "assets/product-photos/cover-style-shockproof-armor.webp",
+        "model": "Shockproof armor kickstand cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverMagSafe": {
+        "src": "assets/product-photos/cover-style-magsafe-ring.webp",
+        "model": "MagSafe magnetic ring cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverCam": {
+        "src": "assets/product-photos/cover-style-camera-protection.webp",
+        "model": "Camera lens shield cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverPrinted": {
+        "src": "assets/product-photos/cover-style-printed-designer.webp",
+        "model": "Printed designer cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverCarbon": {
+        "src": "assets/product-photos/cover-style-carbon-fiber.webp",
+        "model": "Carbon fiber texture cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "coverAntiYellow": {
+        "src": "assets/product-photos/cover-style-transparent-antiyellow.webp",
+        "model": "Transparent anti-yellow cover style",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "magCable": {
+        "src": "assets/product-photos/magnetic-usb-cable-illustration.webp",
+        "model": "Magnetic braided USB cable with tips",
+        "illustration": true,
+        "typeIllustration": true
+      },
+      "boomArm": {
+        "src": "assets/product-photos/boom-arm-illustration-13ebc095.webp",
+        "model": "Studio boom arm mount",
         "illustration": true,
         "typeIllustration": true
       }

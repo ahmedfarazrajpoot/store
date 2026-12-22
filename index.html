@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Project Genesis storefront with the interactive RGB ring light model.">
 <meta name="twitter:card" content="summary_large_image">
-<title>Project Genesis — Podcast, Lights, Microphones, Tripods &amp; Accessories (Demo)</title>
+<title>Project Genesis — Podcast, Lights, Microphones, Tripods &amp; Accessories</title>
 <meta name="description" content="Accessories store for Pakistan: podcast gear, lights, microphones and tripods on top, plus phone covers for iPhone, Samsung and all latest models, cables, power banks and chargers. We sell accessories, not phones.">
 <style>
 :root{color-scheme:light;--ink:#0b1220;--muted:#5b6b82;--bg:#f4f6fa;--card:#fff;--line:#e2e8f2;--blue:#0066ff;--blue-d:#0052cc;--navy:#0a1628;--green:#128c4b;--green-d:#0d6e3a;--amber:#b45309;--radius:16px}
@@ -180,7 +180,10 @@ footer a{color:#fff;font-weight:700}
 .model-tile .arr{color:var(--blue);font-size:20px;font-weight:900;flex:none}
 .series-head{font-size:19px;margin:22px 0 4px}
 .shop-layout{display:grid;grid-template-columns:248px 1fr;gap:20px;align-items:start;margin-top:8px}
-.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px}
+.shop-layout>*,.filters,.filters details,.filters form{min-width:0;max-width:100%}
+.filters{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:6px 16px 14px;overflow:hidden}
+.filters input,.filters button{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#live-shop-filter>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px}
 .filters details{border-bottom:1px solid var(--line);padding:10px 0}
 .filters details:last-child{border-bottom:0}
 .filters summary{font-weight:900;font-size:15.5px;cursor:pointer;padding:4px 0}
@@ -217,7 +220,7 @@ footer a{color:#fff;font-weight:700}
 .shortcut-row a.sale{background:#b91c1c}
 .shortcut-row a span{display:block;font-size:12.5px;font-weight:600;color:#c3d4ec;margin-top:2px}
 .shortcut-row a.sale span{color:#fecaca}
-.card-name2{font-weight:800;font-size:15.5px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+.card-name2{font-weight:800;font-size:15.5px;line-height:1.35;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;word-break:break-word}
 .brand-search{width:100%;padding:14px 18px;border:1.5px solid var(--line);border-radius:999px;font-size:16px;background:#fff;margin:8px 0 2px}
 
 .carousel{position:relative}
@@ -253,7 +256,7 @@ footer a{color:#fff;font-weight:700}
 @media(max-width:760px){.car-cats .cat-tile{flex-basis:42%}.car-prods .mini-card{flex-basis:64%}.car-btn{display:none}.mini-card .card-img{height:104px}}
 @media(prefers-reduced-motion:reduce){.car-track{scroll-behavior:auto}}
 @media(min-width:900px){.sticky-buy{bottom:0}}
-@media(max-width:899px){.shop-layout{grid-template-columns:1fr}.filters{order:2}.shop-main{order:1}}
+@media(max-width:899px){.shop-layout{grid-template-columns:minmax(0,1fr)}.filters{order:-1}.shop-main{order:1}}
 @media(max-width:760px){.model-grid{grid-template-columns:1fr 1fr}.sticky-title{display:none}.sticky-buy .btn{flex:1;padding:13px 8px}.shortcut-row a{font-size:14.5px;padding:13px 6px}}
 @media(min-width:900px){.hero .hero-search{display:none}body{padding-bottom:0}.bottom-nav{display:none}.toast{bottom:28px}.sheet{border-radius:22px;margin-bottom:6vh}}
 @media(max-width:899px){.header-links{display:none}.header-search{display:none}.brand{font-size:18px}.h-btn span.lbl{display:none}.h-btn{padding:10px 13px}}
@@ -424,7 +427,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <link rel="stylesheet" href="assets/store-studio.css?v=2a3f0985b58e">
 </head>
 <body>
-<div class="demo-strip">Demo store · Prices Rs 100–200 below market (probo.pk ref) · WhatsApp: 0323-3936795</div>
+<div class="demo-strip">Prices Rs 100–200+ below reference market rates · Nationwide COD · WhatsApp: 0323-3936795</div>
 <header class="site">
   <div class="wrap header-row">
     <button type="button" class="h-btn" id="menu-btn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="lbl">Menu</span></button>
@@ -440,7 +443,7 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 <main id="app" tabindex="-1"></main>
 
 <footer><div class="wrap">
-  <strong style="color:#fff;font-size:18px">ProjectGenesis</strong> <span>(temporary name · demo)</span>
+  <strong style="color:#fff;font-size:18px">ProjectGenesis</strong> <span>· Accessories Store Pakistan</span>
   <nav class="foot-links" aria-label="Footer">
     <a href="#/banner/podcast">Podcast</a><a href="#/banner/lights">Lights</a><a href="#/banner/microphones">Microphones</a><a href="#/banner/tripods">Tripods</a><a href="#/shop">Shop All Accessories</a><a href="#/categories">Categories</a><a href="#/policies">Delivery &amp; Returns</a><a href="#/help">Help &amp; FAQ</a>
   </nav>
@@ -486,11 +489,11 @@ header.site{background:rgba(8,18,36,.92);backdrop-filter:blur(14px);-webkit-back
 </div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/store-studio.js?v=540photo2"></script>
-<script src="assets/product-photos.js?v=e722949df1f8"></script>
+<script src="assets/store-studio.js?v=540photo3"></script>
+<script src="assets/product-photos.js?v=photos2"></script>
 <script src="assets/ion-reference.js?v=5f10a41f3edf"></script>
 <script src="assets/pk-reference.js?v=35f1fab1f5e2"></script>
-<script src="assets/store-fullstack.js?v=1"></script>
+<script src="assets/store-fullstack.js?v=fs2"></script>
 <script>
 "use strict";
 const DEPARTMENTS = [
@@ -704,18 +707,43 @@ function cartCount(){let n=0;cart.forEach(it=>n+=it.qty);return n;}
 function fmtRs(n){return "Rs "+Number(n||0).toLocaleString("en-PK");}
 function oldPrice(p){return p+(p>=10000?500:p>=2000?200:150);}
 function priceHTML(p,tag){if(!p)return '<span style="color:var(--amber);font-weight:800">Price: Ask on WhatsApp</span>';return '<del class="old-price">'+fmtRs(oldPrice(p))+'</del>'+fmtRs(p)+(tag?' <small>'+tag+"</small>":"");}
-/* Market-reference demo prices set Rs 100-200 below lowest found PK stores; 0 = Ask on WhatsApp. */
 function priceFor(dept,sub,name,quality){
+  const MODEL_PRICES=[
+    ["shure sm7db",179000],["shure sm7b",154500],["shure mv7+",118500],["shure mv7x",74500],["shure mv7",109500],["shure sm58",34500],
+    ["rode podmic usb",64500],["rode podmic",35800],["rode nt-usb+",54500],["rode nt1 5th gen",94500],["rode nt1-a",72500],["rode nt1",89500],
+    ["rode wireless pro",114500],["rode wireless go ii",72500],["rode wireless me",35800],["rode videomic",19500],["rodecaster",189500],
+    ["dji mic 2",54800],["dji mic mini",38500],["dji mic",49500],["lark m1/m2",29500],["saramonic blink",24500],
+    ["maono pd400x",39500],["maono pd300x",29500],["maono pd200w",23500],["maono pd200x",17700],["maono pd100x",14500],["maono pd100u",11500],["maono pd100",10500],["maono dm30",9800],["maono au-a03",8900],
+    ["fifine k688",22300],["fifine k658",19800],["fifine am8",18300],["fifine k690",16500],["fifine tank3",21500],
+    ["at2020",32800],["at2040",36500],["atr2100x",27500],
+    ["by-dm500",21800],["by-pm700",15500],["by-cm3",7900],["by-mini",8900],["by-m1 pro",4400],["by-m1",3300],
+    ["focusrite scarlett",44800],["samson q2u",24500],["blue yeti",36500],["elgato wave:3",42500],["behringer c-1u",14500],["zoom zum-2",17500],["presonus pd-70",29500],
+    ["ad600bm",119500],["ad400 pro",134500],["sl200ii",69500],["sl100d",42500],["sl60ii",39500],["sl60w",33800],["vl300",128500],["vl150",94500],["mg1200bi",245000],["knowled",195000],
+    ["v860iii",49500],["godox v1",51800],["tt685",29800],["sk400ii",31800],["sk300ii",31800],["lc500r",43800],["lr150",17800],["lr120",12800],
+    ["amaran 300c",138500],["amaran 200x",92500],["amaran 100x",69500],["amaran 60x",49800],["aputure 1200x",295000],["aputure 600d",245000],["aputure 300x",198500],["aputure 120d",148500],["aputure ls 60d",84500],["p60x",54500],["mc rgb",24500],
+    ["forza 60b",64800],["nanlite 150b",94500],["nanlite 300b",168500],["nanlite 500b",248500],["nanlite 720",295000],["fs-60b",42500],["evoke 1200b",345000],["pavotube",24500],
+    ["molus x100",78500],["molus g60",53800],["molus x60",58500],["fiveray",26500],["godox led panels",12500],["led panel 520",8500],["softbox kit",14500],
+    ["airpods max",148500],["airpods pro 2",53800],["airpods 4",33100],["buds 3 pro",38100],["buds 3",28500],["buds fe",15500],
+    ["wh-1000xm5",74800],["wf-1000xm5",62500],["wh-ch520",12800],["wf-c510",14500],
+    ["space one",26500],["life q20",16500],["r50i nc",6600],["r50i",4990],["k20i",4390],
+    ["tune 770nc",24500],["tune 510bt",9800],["live pro 2",29500],["audionic airbud",3499],["signature s-350",2199],["ronin r-",3699],["freepods",4499],["boompop",6800],
+    ["soldering station",4250],["heat gun",4800],["multimeter",1450],["opening tools",650],["screwdriver set",1450]
+  ];
+  const raw=(name||"").toLowerCase();
   const t=((sub||"")+" "+(name||"")).toLowerCase();
-  if(dept==="D18"||dept==="D19"||/\bups\b|inverter|solar panel|printer|scanner|projector|\bgrid\b|gel kit/.test(t))return 0;
+  if(dept==="D19"||dept==="D20"||/\bups\b|inverter|solar panel|printer|scanner|projector/.test(t))return 0;
   let b=799,m=1099,p=1799;
-  if(/octabox/.test(t)){b=7350;m=10800;p=21800;}
+  const exact=MODEL_PRICES.find(([k])=>raw.includes(k));
+  if(exact){m=exact[1];b=Math.round(m*0.85);p=Math.round(m*1.18);}
+  else if(/octabox/.test(t)){b=7350;m=10800;p=21800;}
   else if(/lantern/.test(t)){b=7350;m=15800;p=23800;}
   else if(/beauty dish/.test(t)){b=8850;m=13300;p=15800;}
   else if(/reflector/.test(t)){b=3350;m=5800;p=8300;}
   else if(/umbrella/.test(t)){b=3300;m=4800;p=6800;}
   else if(/strip softbox/.test(t)){b=4800;m=6800;p=9800;}
-  else if(/softbox/.test(t)){b=3300;m=4800;p=6800;}
+  else if(/softbox/.test(t)&&!/\bgrid\b|gel kit/.test(t)){b=3300;m=4800;p=6800;}
+  else if(/\bgrid\b/.test(t)){b=1450;m=1850;p=2450;}
+  else if(/gel kit/.test(t)){b=1150;m=1450;p=1950;}
   else if(/^covers - /.test((sub||"").toLowerCase())||/\bcover\b|phone case/.test(t)){
     if(/shockproof|armor|magsafe|leather|wallet/.test(t)){b=899;m=1099;p=1299;}
     else if(/hard pc|camera-protection|carbon/.test(t)){b=699;m=849;p=1099;}
@@ -725,29 +753,39 @@ function priceFor(dept,sub,name,quality){
   else if(/protector|tempered glass|ceramic matte|lens protector/.test(t)){b=200;m=399;p=799;}
   else if(/pop filter/.test(t)){b=450;m=799;p=1350;}
   else if(/xlr/.test(t)){b=749;m=1199;p=1899;}
+  else if(/magnetic cable/.test(t)){b=699;m=999;p=1399;}
   else if(/cable|hdmi|splitter|aux/.test(t)){b=499;m=749;p=1099;}
-  else if(/magsafe.*power|20000|30000/.test(t)){b=4800;m=7800;p=11800;}
-  else if(/power ?bank/.test(t)){b=1850;m=3300;p=4800;}
+  else if(/magsafe.*power|45w\/65w pd|20000|30000/.test(t)){b=7900;m=11350;p=16800;}
+  else if(/22\.5w|built-in cable|magsafe magnetic/.test(t)||/power ?bank/.test(t)){b=3800;m=5200;p=7900;}
   else if(/wireless charg|magsafe/.test(t)){b=1799;m=2799;p=4200;}
-  else if(/65w|100w|gan/.test(t)){b=3050;m=4400;p=5800;}
-  else if(/20w|25w|30w|33w|45w/.test(t)){b=1850;m=2400;p=2750;}
-  else if(/charger|adapter/.test(t)){b=699;m=1799;p=2700;}
-  else if(/vlogging kit|creator kit|bundle/.test(t)){b=1350;m=3300;p=7800;}
-  else if(/ring light/.test(t)){b=2350;m=3800;p=4800;}
-  else if(/cob|sl200|monolight|strobe/.test(t)){b=14800;m=28800;p=44800;}
+  else if(/charging station/.test(t)){b=4950;m=6450;p=8950;}
+  else if(/triple port/.test(t)){b=3650;m=4850;p=6450;}
+  else if(/100w\+ gan/.test(t)){b=7450;m=9800;p=13500;}
+  else if(/65w|100w|gan/.test(t)){b=4450;m=5750;p=7900;}
+  else if(/45w/.test(t)){b=2650;m=3450;p=4500;}
+  else if(/25w|30w|33w/.test(t)){b=1950;m=2650;p=3450;}
+  else if(/dual port/.test(t)){b=2250;m=2950;p=3950;}
+  else if(/20w/.test(t)){b=1850;m=2350;p=3200;}
+  else if(/18w/.test(t)){b=1250;m=1650;p=2250;}
+  else if(/10w/.test(t)){b=899;m=1199;p=1599;}
+  else if(/car charger/.test(t)){b=1450;m=1950;p=2750;}
+  else if(/charger|adapter/.test(t)){b=1199;m=1799;p=2700;}
+  else if(/vlogging kit|creator kit|bundle/.test(t)){b=1850;m=3800;p=7800;}
+  else if(/ring light/.test(t)){b=2350;m=3800;p=5800;}
+  else if(/cob|monolight|strobe/.test(t)){b=14800;m=28800;p=44800;}
   else if(/green screen|chroma|backdrop/.test(t)){b=1399;m=2699;p=4799;}
-  else if(/led|fill light|stick light|studio light|panel light|video light/.test(t)){b=1799;m=2700;p=3600;}
+  else if(/led|fill light|stick light|studio light|panel light|video light|tube\/wand/.test(t)){b=2450;m=4800;p=8900;}
   else if(/c-stand/.test(t)){b=11800;m=16800;p=24800;}
   else if(/neck holder|chest mount/.test(t)){b=1399;m=2399;p=3399;}
-  else if(/tripod|light stand|gimbal/.test(t)){b=1350;m=1850;p=10800;}
+  else if(/tripod|light stand|gimbal/.test(t)){b=1350;m=1950;p=10800;}
   else if(/boom arm|mic stand|boom stand/.test(t)){b=1450;m=2850;p=4800;}
-  else if(/audio interface|mixer|rodecaster/.test(t)){b=21800;m=34800;p=44800;}
-  else if(/boya|wireless lavalier|dual wireless|hollyland|dji mic/.test(t)){b=1350;m=4300;p=24800;}
-  else if(/microphone|\bmic\b/.test(t)){b=1850;m=2800;p=12800;}
-  else if(/neckband/.test(t)){b=1399;m=1899;p=3300;}
-  else if(/earbud|airpods|buds|handsfree/.test(t)){b=1299;m=2799;p=4799;}
-  else if(/headphone|headset/.test(t)){b=1799;m=3399;p=6800;}
-  else if(/speaker|soundbar/.test(t)){b=2399;m=4800;p=9800;}
+  else if(/audio interface|mixer/.test(t)){b=21800;m=34800;p=54800;}
+  else if(/wireless lavalier|dual wireless/.test(t)){b=3450;m=7900;p=24800;}
+  else if(/microphone|\bmic\b/.test(t)){b=2450;m=4800;p=14800;}
+  else if(/neckband/.test(t)){b=1399;m=2199;p=3499;}
+  else if(/earbud|airpods|buds|handsfree/.test(t)){b=1999;m=3699;p=6499;}
+  else if(/headphone|headset/.test(t)){b=2499;m=4499;p=8800;}
+  else if(/speaker|soundbar/.test(t)){b=2999;m=5400;p=11800;}
   else if(/holder|mount|stand/.test(t)){b=599;m=1099;p=1799;}
   else if(/watch strap|band/.test(t)){b=399;m=699;p=1399;}
   else if(/keyboard/.test(t)){b=1399;m=2799;p=5800;}
@@ -757,14 +795,17 @@ function priceFor(dept,sub,name,quality){
   else if(/webcam/.test(t)){b=2399;m=4800;p=9800;}
   else if(/hub|dock/.test(t)){b=1399;m=2799;p=5800;}
   else if(/controller|capture card|stream deck/.test(t)){b=2399;m=4800;p=11800;}
-  else if(/car /.test(t)||dept==="D17"){b=699;m=1399;p=2799;}
+  else if(/car /.test(t)||dept==="D17"){b=699;m=1499;p=2799;}
   return quality==="Budget"?b:quality==="Premium"?p:m;
 }
 function cartSubtotal(){let s=0;cart.forEach(it=>s+=(it.price||priceFor(it.dept,it.sub,it.name,"Mid-range"))*it.qty);return s;}
 function addToCart(key,item){
-  if(!item.price)item.price=priceFor(item.dept,item.sub,item.name,sel&&sel.quality||"Mid-range");
+  const unit=item.price!==undefined?item.price:priceFor(item.dept,item.sub,item.name,sel&&sel.quality||"Mid-range");
+  if(!unit||unit<=0){toast("Price is confirmed on WhatsApp \u2014 tap Order on WhatsApp.");return false;}
+  item.price=unit;
   const ex=cart.get(key);if(ex)ex.qty+=item.qty||1;else cart.set(key,Object.assign({qty:1},item));syncCart();
   window.StorePlatform?.onCartMutated("add",{key,item:cart.get(key)},cart);
+  return true;
 }
 function showAdded(item){
   const m=document.getElementById("cart-modal");if(!m)return;
@@ -797,15 +838,23 @@ function modelExample(name,variant){
   if(variant===undefined)return Object.values(photos)[0];
   return Object.hasOwn(photos,variant)?photos[variant]:null;
 }
+const COVER_STYLES=["MagSafe magnetic ring","Clear TPU","Shockproof armor","Carbon fiber texture","Camera-protection","Hard PC","Leather / wallet flip","Printed / designer","Silicone soft","Transparent anti-yellow"];
 function catalogTypeIllustration(info,variant){
-  if(info.seri>=0)return null;
+  const isCover=/^Covers - /.test(info.sub||"");
+  if(info.seri>=0&&!isCover)return null;
   const catalog=EXAMPLE_PHOTOS.catalogTypeIllustrations;
-  const image=catalog?.scopes[info.dept+"/"+info.si]?.[variant];
+  const scopeKey=isCover?"D02/covers":info.dept+"/"+info.si;
+  const image=catalog?.scopes[scopeKey]?.[variant];
   return image?catalog.images[image]:null;
 }
 function listingModelExample(info){
   const example=modelExample(info.name);
   if(example||hasProductPhoto(entryPhoto(info)))return example;
+  if(/^Covers - /.test(info.sub||"")){
+    const idx=Math.abs((info.si||0)*5+(info.seri||0)*3+(info.mi||0))%COVER_STYLES.length;
+    return catalogTypeIllustration(info,COVER_STYLES[idx]);
+  }
+  if(info.dept==="D09"&&[1,2].includes(info.si))return EXAMPLE_PHOTOS.audioTypeIllustrations?.[info.variant]||null;
   return catalogTypeIllustration(info,info.variant);
 }
 function modelVariantExample(info,variant){
@@ -925,7 +974,7 @@ function card(t,tag){
   +'<div class="card-body"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span>"
   +'<button type="button" class="card-name" data-go="#/product/'+t.id+'">'+esc(title)+"</button>"
   +'<span class="price">'+priceHTML(p,"Save")+'</span><span class="cod">✓ Cash on Delivery</span>'
-  +'<div class="card-actions"><button type="button" class="btn btn-blue" data-add="'+t.id+'">Add to Cart</button>'
+  +'<div class="card-actions">'+(p?'<button type="button" class="btn btn-blue" data-add="'+t.id+'">Add to Cart</button>':'<button type="button" class="btn btn-blue" data-go="#/product/'+t.id+'">View Product</button>')
   +'<button type="button" class="btn btn-wa" data-wa="'+t.id+'">WhatsApp Order</button></div></div></article>';
 }
 function catTile(d){
@@ -959,16 +1008,30 @@ function deptCounts(dept){let models=0;const uniq=new Set();
   catSubs(dept).forEach((s,si)=>{models+=subCounts(dept,si).models;
     catBrands(dept,si).forEach(b=>uniq.add(b[0].split(" / ")[0].replace(/\s*\(.*\)\s*$/,"").split(" ")[0].toLowerCase()));});
   return {brands:uniq.size,models,subs:catSubs(dept).length};}
+function cleanCatalogText(s){
+  return String(s||"")
+    .replace(/\s*\((?:index-observed|verify|import verify|MFi verify|SIM\/PTA verify|grade [A-C\/]+|brief)\)/gi,"")
+    .replace(/\s*-\s*(?:models verify per supplier|verify specs\/warranty)/gi,"")
+    .trim();
+}
+function isVariantNote(v){
+  return /^(?:Length:|Fast charge:|Colors:|Grade A\/B\/C|Condition grade|Warranty days|Compatibility written)/i.test(String(v||"").trim());
+}
+function formatVariantTitle(i,v){
+  return (!v||i.seri<0||i.name.endsWith(" \u2014 "+v))?i.name:i.name+" \u2014 "+v;
+}
 function entryInfo(e){ /* e={dept,si,bi,seri,mi} seri=-1 => variant type */
   const sub=catSubs(e.dept)[e.si]||["",[],[]];
-  const brand=(catBrands(e.dept,e.si)[e.bi]||[""])[0];
-  const brandShort=brand.split(" / ")[0].replace(/\s*\(.*\)\s*$/,"");
+  const rawBrand=(catBrands(e.dept,e.si)[e.bi]||[""])[0];
+  const brand=cleanCatalogText(rawBrand);
+  const brandShort=cleanCatalogText(rawBrand.split(" / ")[0]);
   let series="",model="",variant="",latest=false;
   if(e.seri>=0){const ser=(catBrands(e.dept,e.si)[e.bi][1]||[])[e.seri]||["",[]];
-    series=ser[0];model=ser[1][e.mi]||"";
-    latest=/index-observed/.test(model);
-    model=model.replace(/\s*\(index-observed\)\s*/,"").replace(/\s*\(verify\)\s*/,"");}
-  else{variant=(sub[1]||[])[e.mi]||"";model=variant;}
+    series=cleanCatalogText(ser[0]);
+    const rawModel=ser[1][e.mi]||"";
+    latest=/index-observed/.test(rawModel);
+    model=cleanCatalogText(rawModel);}
+  else{variant=cleanCatalogText((sub[1]||[])[e.mi]||"");model=variant;}
   let name;
   if(/^Covers - /.test(sub[0])){
     if(series==="iPhone")name="iPhone "+model+" Cover";
@@ -979,8 +1042,8 @@ function entryInfo(e){ /* e={dept,si,bi,seri,mi} seri=-1 => variant type */
   }
   else if(e.seri>=0)name=model.toLowerCase().indexOf(brandShort.toLowerCase())===0?model:brandShort+" "+model;
   else name=brandShort+" \u2014 "+variant;
-  return {dept:e.dept,si:e.si,bi:e.bi,seri:e.seri,mi:e.mi,sub:sub[0],variants:sub[1]||[],
-    brand,brandShort,series,model,variant,name,latest};
+  return {dept:e.dept,si:e.si,bi:e.bi,seri:e.seri,mi:e.mi,sub:cleanCatalogText(sub[0]),variants:(sub[1]||[]).filter(v=>!isVariantNote(v)),
+    variantNotes:(sub[1]||[]).filter(isVariantNote),brand,brandShort,series,model,variant,name,latest};
 }
 function modelHref(e,quality){return "#/model/"+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+(quality?"?quality="+encodeURIComponent(quality):"");}
 function allEntries(dept,si,bi){const out=[];
@@ -990,7 +1053,7 @@ function allEntries(dept,si,bi){const out=[];
     catBrands(dp,sIdx).forEach((b,bIdx)=>{
       if(bi!=null&&dp===dept&&si!=null&&sIdx===si&&bIdx!==bi)return;
       if(b[1]&&b[1].length)b[1].forEach((ser,serIdx)=>ser[1].forEach((m,mIdx)=>out.push({dept:dp,si:sIdx,bi:bIdx,seri:serIdx,mi:mIdx})));
-      else (s[1]||[]).forEach((v,vIdx)=>out.push({dept:dp,si:sIdx,bi:bIdx,seri:-1,mi:vIdx}));
+      else (s[1]||[]).forEach((v,vIdx)=>{if(!isVariantNote(v))out.push({dept:dp,si:sIdx,bi:bIdx,seri:-1,mi:vIdx});});
     });});}
   return out;}
 let catalogIndex=null;
@@ -1018,16 +1081,10 @@ function modelCard(e,quality){const i=entryInfo(e),example=listingModelExample(i
   +'<button type="button" class="btn btn-wa" data-model-wa-quick="'+e.dept+"/"+e.si+"/"+e.bi+"/"+e.seri+"/"+e.mi+'">WhatsApp Order</button></div></div></article>';
 }
 function methodPanels(){
-  return '<div class="method-panel"><h3>Buy More, Save More</h3>'
-  +'<div class="tier-row"><span>Buy 3 or more</span><span>Discount TO_BE_VERIFIED</span></div>'
-  +'<div class="tier-row"><span>Buy 6 or more</span><span>Discount TO_BE_VERIFIED</span></div>'
-  +'<div class="tier-row"><span>Buy 10 or more</span><span>Discount TO_BE_VERIFIED</span></div>'
-  +'<p class="sel-note">Quantity discount is an owner decision \u2014 confirmed on WhatsApp before you pay. No discount is promised yet.</p></div>'
-  +'<div class="method-panel"><h3>Cash on Delivery \u2014 How Confirmation Works</h3><ul>'
-  +'<li>Order on WhatsApp or check out \u2014 we confirm your order, model and quality on WhatsApp/phone before dispatch.</li>'
-  +'<li>A small advance confirmation deposit may apply on COD orders, by order value. Amount: <b>TO_BE_VERIFIED</b> (owner decision).</li>'
-  +'<li>Advance can be sent by JazzCash / Easypaisa / Raast and the screenshot shared on WhatsApp.</li>'
-  +'<li>Dispatch only after confirmation and stock check. <a href="#/policies">Delivery &amp; returns policy \u2192</a></li></ul></div>';
+  return '<div class="method-panel"><h3>Cash on Delivery \u2014 How Confirmation Works</h3><ul>'
+  +'<li>Order on WhatsApp or check out \u2014 we confirm your order, selected model and variant on WhatsApp before dispatch.</li>'
+  +'<li>Cash on Delivery available nationwide; JazzCash, Easypaisa and Raast options are also supported.</li>'
+  +'<li>Dispatch starts after confirmation. <a href="#/policies">Delivery &amp; returns policy \u2192</a></li></ul></div>';
 }
 function deliveryLine(){
   return '<p class="delivery-line">Nationwide COD (TCS / Leopards / PostEx / M&amp;P at launch) \u00B7 Major cities: 2\u20133 working days \u00B7 Other cities: 3\u20135 working days \u00B7 Confirmed on WhatsApp before dispatch. <a href="#/policy/delivery">Delivery policy \u2192</a></p>';
@@ -1188,9 +1245,9 @@ function pickFeatured(entries,limit=8){
 }
 function bestSellerEntries(){
   return pickFeatured(
-    chargingEntries().slice(0,3)
+    [{dept:"D02",si:19,bi:0,seri:-1,mi:1},{dept:"D02",si:16,bi:0,seri:-1,mi:6},{dept:"D02",si:17,bi:0,seri:-1,mi:7},{dept:"D08",si:0,bi:0,seri:0,mi:0}]
+      .filter(e=>entryInfo(e).model)
       .concat(brandEntries("D09",0,0,2))
-      .concat(brandEntries("D08",0,0,2))
       .concat(brandEntries("D10",0,0,2))
       .concat(latestCoverEntries().slice(0,2)),
     8
@@ -1654,7 +1711,7 @@ function shopFilters(params,total){
     Object.keys(extra||{}).forEach(k=>{if(extra[k]==null)p.delete(k);else p.set(k,extra[k]);});
     const qs=p.toString(); return "#/shop"+(qs?"?"+qs:"");};
   let h='<aside class="filters" aria-label="Filters">';
-  h+='<details '+(dept?"":"open")+'><summary>Categories</summary>'
+  h+='<details '+(!dept&&window.innerWidth>=900?"open":"")+'><summary>Categories</summary>'
     +'<a class="f-link'+(!dept?" on":"")+'" href="'+keep({dept:null,sub:null,brand:null})+'">Shop All Accessories <small>'+allEntries().length+"</small></a>"
     +'<a class="f-link" href="#/category/D01">Covers by Phone Model <small>select model</small></a>'
     +'<a class="f-link" href="#/category/D03">Accessories by Laptop Model <small>select model</small></a>'
@@ -1781,13 +1838,14 @@ function viewModel(dept,si,bi,seri,mi,params){
   modelCtx=i;
   const varCards=i.variants.map(v=>{
     const media=modelVariantMedia(i,v);
-    const vp=priceFor(i.dept,i.sub,i.model+" "+v,"Mid-range");
+    const vp=priceFor(i.dept,i.sub,(i.seri>=0?i.name:i.brandShort)+" "+v,"Mid-range");
     return {...media,vp};
   });
   const firstVar=initialModelVariant(i,varCards);
   const initPrice=firstVar?firstVar.vp:priceFor(i.dept,i.sub,i.name,"Mid-range");
   const {initImg,photo,caption,example}=modelGalleryMedia(i,firstVar);
   sel={quality:"Mid-range",auth:"",variant:firstVar?firstVar.v:"",variantImg:initImg,variantExample:example,variantPrice:initPrice,qty:1};
+  const fitLabel=i.name.replace(/\s*Cover$/i,"");
   return head("#/brand/"+dept+"/"+si+"/"+bi,"Back to "+esc(i.brandShort),
     '<a href="#/">Home</a> / <a href="#/category/'+dept+'">'+esc(deptName(dept))+'</a> / <a href="#/sub/'+dept+"/"+si+'">'+esc(i.sub)+'</a> / <a href="#/brand/'+dept+"/"+si+"/"+bi+'">'+esc(i.brandShort)+"</a> / Model",
     "","")
@@ -1797,65 +1855,62 @@ function viewModel(dept,si,bi,seri,mi,params){
   +(firstVar?'<p style="margin:2px 0 6px;font-weight:800;color:var(--blue-d)" id="sel-variant-name">Selected: '+esc(firstVar.v)+"</p>":"")
   +'<p class="price" id="live-price" style="font-size:22px">'+priceHTML(initPrice,"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery \u00B7 Confirmed on WhatsApp before dispatch</p>'
-  +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(i.model)+'.</p>':"")
+  +(/^Covers - /.test(i.sub)?'<p class="delivery-line"><b>Cover only</b> \u2014 phone is not included. Exact fit for '+esc(fitLabel)+'.</p>':"")
   +(varCards.length?'<p class="sel-label">Choose Variant / Type</p><div class="var-grid" role="group" aria-label="Product variants">'
     +varCards.map(vc=>'<button type="button" class="var-card'+(vc===firstVar?" on":"")+'" data-var-pick="'+esc(vc.v)+'" data-var-img="'+esc(vc.img)+'" data-var-price="'+vc.vp+'" aria-pressed="'+(vc===firstVar)+'">'
       +'<span class="var-img" style="'+grad(dept)+'">'+productImage(vc.img,false,dept)+(vc.example?exampleBadge(vc.example):"")+'</span>'
       +'<b>'+esc(vc.v)+'</b>'
       +'<span class="vp'+(vc.vp?"":" ask")+'">'+(vc.vp?fmtRs(vc.vp):"Ask on WhatsApp")+"</span></button>").join("")
     +"</div>":"")
+  +(i.variantNotes?.length?'<p class="sel-note" style="margin-top:6px">'+i.variantNotes.map(n=>esc(n)).join(" \u00B7 ")+"</p>":"")
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
-  +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add>Add to Cart</button>'
+  +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-model-add'+(initPrice?"":" hidden")+'>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-model-wa>Order on WhatsApp</button></div>'
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(dept)+'">'+productImage(initImg,false,dept)+exampleBadge(example)+'</span>'
-  +'<span class="sticky-title"><b id="sticky-name">'+esc(i.name+(firstVar?" \u2014 "+firstVar.v:""))+'</b><span id="sticky-price">'+priceHTML(initPrice,"")+'</span></span>'
-  +'<button type="button" class="btn btn-blue" data-model-add>Add to Cart</button>'
+  +'<span class="sticky-title"><b id="sticky-name">'+esc(formatVariantTitle(i,firstVar?.v))+'</b><span id="sticky-price">'+priceHTML(initPrice,"")+'</span></span>'
+  +'<button type="button" class="btn btn-blue" data-model-add'+(initPrice?"":" hidden")+'>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-model-wa>WhatsApp</button></div></div>';
 }
 function viewPolicies(){
-  const items=[["#/policy/delivery","Delivery Policy","Delivery time, charges, COD advance deposit"],
-    ["#/policy/returns","Returns & Exchange","Check window, unboxing video, how claims work"],
-    ["#/policy/warranty","Warranty Policy","Check warranty and product warranty terms"]];
+  const items=[["#/policy/delivery","Delivery Policy","Delivery time, charges & COD confirmation"],
+    ["#/policy/returns","Returns & Exchange","7-day check window & unboxing video policy"],
+    ["#/policy/warranty","Warranty Policy","Product & check warranty terms"]];
   return head("#/help","Help",'<a href="#/">Home</a> / Policies',"Delivery, Returns &amp; Warranty",
-    "Plain-language policies. Items marked owner to confirm become final at launch.")
+    "Plain-language policies for orders, delivery, returns, and warranty.")
   +'<div class="wrap"><div class="menu-list">'
   +items.map(x=>'<a class="menu-item" href="'+x[0]+'"><span><b>'+x[1]+"</b><span>"+x[2]+'</span></span><span class="arr">\u2192</span></a>').join("")
   +'</div><div class="summary-box"><b>Summary:</b> order confirmed on WhatsApp before dispatch \u00B7 COD nationwide \u00B7 '
-  +'check-warranty window planned (7 days, owner to confirm) \u00B7 keep a complete unboxing video for any claim \u00B7 '
-  +'delivery time, charges and COD advance deposit: TO_BE_VERIFIED.</div></div>';
+  +'7-day check-warranty window \u00B7 keep a complete unboxing video for any claim.</div></div>';
 }
 function viewPolicy(kind){
   const pages={
    delivery:["Delivery Policy",[
-     ["How ordering works","Order on WhatsApp or check out. We confirm product, model, quality, price and address on WhatsApp/phone before dispatch. No dispatch without confirmation."],
-     ["Cash on Delivery & advance deposit","COD is planned nationwide. A small advance confirmation deposit may apply by order value (amount TO_BE_VERIFIED, owner decision), sent by JazzCash / Easypaisa / Raast with the screenshot shared on WhatsApp. Terms for refused parcels are set by the owner before launch."],
-     ["Delivery time","Estimated delivery days by city/province: TO_BE_VERIFIED. The estimate for your order is confirmed on WhatsApp before dispatch."],
-     ["Delivery charges","Flat fee and any free-delivery threshold: TO_BE_VERIFIED (owner decision). Charges are shown before you confirm \u2014 no surprise fees."],
-     ["Tracking","Tracking number is shared on WhatsApp/SMS after dispatch (courier accounts at launch)."],
-     ["Cancellation","Free cancellation before dispatch is planned (owner to confirm). After courier handover, the returns policy applies."]]],
+     ["How ordering works","Order on WhatsApp or check out online. We confirm your product, model, variant, price and delivery address on WhatsApp before dispatch."],
+     ["Cash on Delivery & online transfers","Cash on Delivery is available nationwide. JazzCash, Easypaisa and Raast advance/transfer options are confirmed cleanly on WhatsApp before dispatch."],
+     ["Delivery time","Major cities: 2\u20133 working days. Other cities across Pakistan: 3\u20135 working days after confirmation."],
+     ["Delivery charges","Delivery charges depend on city and parcel weight and are shared clearly on WhatsApp before dispatch."],
+     ["Tracking","Courier tracking details are shared on WhatsApp/SMS right after dispatch."],
+     ["Cancellation","Free cancellation is available before courier handover."]]],
    returns:["Returns & Exchange",[
-     ["Check window","A 7-day inspection / check-warranty window from delivery is planned \u2014 owner to confirm the final days before launch."],
-     ["What is covered","Manufacturing defect, technical fault, missing item, wrong product, or transit damage \u2014 reported inside the check window (owner to confirm)."],
-     ["Unboxing video","Please record a complete unboxing video before opening the parcel and keep it until you have checked the product. A complete unboxing video is planned as required evidence for claims (owner to confirm) \u2014 this protects you and us."],
-     ["Change of mind","Colour/size/compatibility preference returns are not planned. Send your exact device model on WhatsApp before ordering and we confirm compatibility."],
-     ["How to claim","Message us on WhatsApp with your order details and unboxing video. Inspection time, return shipping and refund/exchange form (store credit or refund) are owner decisions, published before launch."],
-     ["Condition","Returned items should be in original condition with accessories and packaging."]]],
+     ["Check window","A 7-day inspection / check-warranty window from delivery applies to faulty or wrong items."],
+     ["What is covered","Manufacturing defect, technical fault, missing item, wrong product, or transit damage reported inside the check window."],
+     ["Unboxing video","Please record a complete continuous unboxing video before opening the parcel \u2014 this protects both you and us for any claim."],
+     ["Compatibility","Send your exact device model on WhatsApp before ordering if unsure so we confirm 100% compatibility first."],
+     ["How to claim","Message us on WhatsApp with your order reference and unboxing video."],
+     ["Condition","Returned items must be in original condition with packaging and included accessories."]]],
    warranty:["Warranty Policy",[
-     ["Check warranty","A 7-day check-warranty window from delivery is planned (owner to confirm) for defects found on first check. Keep your complete unboxing video."],
-     ["Product warranty","Warranty length and type (brand warranty, seller warranty, or no warranty) are written per product once real products are listed. Nothing is claimed until terms are real."],
-     ["Original, compatible and copy","Original, Compatible, Copy (always labeled COPY), Refurbished and Used are labeled on every product page. Copy is never sold as original."],
-     ["Covers & compatibility","We sell covers and accessories only, not phones or laptops. Exact model fit is confirmed on WhatsApp before dispatch."],
-     ["Refurbished / used accessories","Grade and condition are written per unit before you pay."],
-     ["Care warnings","Product-specific care notes (for example, charging guidance for microphones and lights) are confirmed with your order."]]]};
+     ["Check warranty","7-day check warranty applies from delivery for defects found on first inspection."],
+     ["Product warranty","Official brand or seller warranty duration varies by product/brand and is confirmed on WhatsApp with your order."],
+     ["Covers & compatibility","We sell covers and accessories only, not phones or laptops."],
+     ["Care warnings","Use only compatible PD/QC chargers for studio lights, microphones and power banks."]]]};
   const p=pages[kind]||pages.delivery;
   return head("#/policies","All Policies",'<a href="#/">Home</a> / <a href="#/policies">Policies</a> / '+p[0],p[0],
-    "Demo policy page \u2014 final terms are owner decisions at launch. Nothing here is a live promise yet.")
+    "Store policy terms \u2014 ask on WhatsApp anytime if you need help.")
   +'<div class="wrap">'
   +p[1].map(x=>'<div class="panel"><h2>'+x[0]+"</h2><p style=\"margin:0\">"+x[1]+"</p></div>").join("")
-  +'<div class="summary-box"><b>In short:</b> confirm on WhatsApp before dispatch \u00B7 record a complete unboxing video \u00B7 '
-  +'report any fault inside the check window (7 days, owner to confirm) \u00B7 delivery charges, times and COD advance deposit: TO_BE_VERIFIED.</div>'
+  +'<div class="summary-box"><b>In short:</b> order confirmed on WhatsApp before dispatch \u00B7 record a complete unboxing video \u00B7 7-day check window for faults or wrong items.</div>'
   +'<div style="display:grid;gap:10px;margin:16px 0"><button type="button" class="btn btn-wa btn-big" id="policy-wa">Ask on WhatsApp</button>'
   +'<a class="btn btn-ghost" href="#/shop">Continue Shopping</a></div></div>';
 }
@@ -1869,23 +1924,24 @@ function viewProduct(id){
   if(t.id==="t60")return viewCategory("D20");
   const example=typeExample(t.id);
   const title=displayTypeName(t.name);
+  const vp=priceFor(t.dept,t.sub,t.name,"Mid-range");
   sel={quality:"Mid-range",auth:"",variant:"",qty:1};
   return head("#/shop?dept="+t.dept,"Back to "+esc(deptName(t.dept)),
     '<a href="#/">Home</a> / <a href="#/category/'+t.dept+'">'+esc(deptName(t.dept))+'</a> / '+esc(t.sub||"")+" / Product","","")
   +'<div class="wrap"><div class="product-layout">'
   +gallery(example?.src,example?exampleLabel(example):"",{...t,name:title})
   +'<div class="buy-box"><span class="card-cat">'+esc(deptName(t.dept))+" · "+esc(t.sub||"")+"</span><h1>"+esc(title)+"</h1>"
-  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"Save vs market")+'</p>'
+  +'<p class="price" id="live-price" data-tdept="'+t.dept+'" data-tsub="'+esc(t.sub||"")+'" data-tname="'+esc(t.name)+'" style="font-size:22px">'+priceHTML(vp,"Save vs market")+'</p>'
   +'<p class="cod" style="font-size:14px">\u2713 Cash on Delivery available \u00B7 Nationwide dispatch (2\u20135 working days)</p>'
   +'<ul style="margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:14.5px">'+t.verify.map(v=>"<li>"+esc(v)+"</li>").join("")+"</ul>"
   +'<p class="sel-label">Quantity</p><span class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">\u2212</button><b id="sel-qty">1</b><button type="button" data-qty="1" aria-label="Increase quantity">+</button></span>'
-  +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-type-add="'+t.id+'">Add to Cart</button>'
+  +'<div class="buy-actions"><button type="button" class="btn btn-blue btn-big" data-type-add="'+t.id+'"'+(vp?"":" hidden")+'>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa btn-big" data-wa-sel="'+t.id+'">Order on WhatsApp</button></div>'
   +"</div></div>"
   +'<div style="height:84px"></div></div>'
   +'<div class="sticky-buy"><div class="sticky-in"><span class="sticky-thumb" style="'+grad(t.dept)+'">'+productImage(example?.src,false,t.dept)+(example?exampleBadge(example):"")+'</span>'
-  +'<span class="sticky-title"><b>'+esc(title)+'</b><span id="sticky-price">'+priceHTML(priceFor(t.dept,t.sub,t.name,"Mid-range"),"")+'</span></span>'
-  +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'">Add to Cart</button>'
+  +'<span class="sticky-title"><b>'+esc(title)+'</b><span id="sticky-price">'+priceHTML(vp,"")+'</span></span>'
+  +'<button type="button" class="btn btn-blue" data-type-add="'+t.id+'"'+(vp?"":" hidden")+'>Add to Cart</button>'
   +'<button type="button" class="btn btn-wa" data-wa-sel="'+t.id+'">WhatsApp</button></div></div>';
 }
 function viewSearch(){
@@ -1909,7 +1965,7 @@ function viewCart(){
     cart.forEach((it,key)=>{const unit=it.price||priceFor(it.dept,it.sub,it.name,"Mid-range");
       h+='<div class="cart-item"><span class="cart-thumb" style="'+grad(it.dept)+'">'+productImage(it.photo,false,it.dept)+'</span>'
       +'<div style="flex:1;min-width:0"><b>'+esc(it.name)+'</b><br><span class="card-cat">'+esc(deptName(it.dept))+(it.sub?" \u00B7 "+esc(it.sub):"")+'</span>'
-      +(it.detail?'<br><span class="card-cat">'+esc(it.detail)+"</span>":"")
+      +(it.detail&&!it.name.includes(it.detail)&&it.detail!==it.sub?'<br><span class="card-cat">'+esc(it.detail)+"</span>":"")
       +(it.example||!hasProductPhoto(it.photo)?'<small class="example-photo-note">'+esc(it.example?exampleLabel(it.example):MISSING_PHOTO_LABEL)+'</small>':"")
       +'<br><span class="price">'+priceHTML(unit,"Save")+'</span></div>'
       +'<div class="cart-item-actions"><span class="qty"><button type="button" data-dec="'+encodeURIComponent(key)+'" aria-label="Decrease quantity">\u2212</button><b>'+it.qty+'</b><button type="button" data-inc="'+encodeURIComponent(key)+'" aria-label="Increase quantity">+</button></span>'
@@ -1940,7 +1996,7 @@ function payInstructions(pay){
 function viewCheckout(){
   if(!cart.size)return head("#/cart","Back to Cart",'<a href="#/">Home</a> / Checkout',"Checkout","")
     +'<div class="wrap"><div class="empty"><h2>Cart is empty</h2><p>Add a product first, then check out.</p><a class="btn btn-blue" href="#/shop">Shop All Accessories</a></div></div>';
-  const items=[...cart.values()].map(it=>"<li>"+esc(it.name)+(it.detail?" \u2014 "+esc(it.detail):"")+" \u00D7 "+it.qty+"</li>").join("");
+  const items=[...cart.values()].map(it=>"<li>"+esc(it.name)+(it.detail&&!it.name.includes(it.detail)?" \u2014 "+esc(it.detail):"")+" \u00D7 "+it.qty+"</li>").join("");
   const field=(id,label,attrs,err)=>'<label>'+label+'<input id="'+id+'" aria-label="'+label+'" '+attrs+' aria-describedby="err-'+id+'"><span class="field-error" id="err-'+id+'" hidden>'+err+"</span></label>";
   return head("#/cart","Back to Cart",'<a href="#/">Home</a> / <a href="#/cart">Cart</a> / Checkout',"Checkout","Demo checkout \u2014 no real payment is taken. Order is confirmed on WhatsApp before dispatch.")
   +'<div class="wrap" style="max-width:760px"><div class="steps"><b>1. Cart</b> \u2192 <b class="on">2. Details &amp; Payment</b> \u2192 <b>3. Done</b></div>'
@@ -2165,6 +2221,9 @@ function render(){
   else if(parts[0]==="admin"){html=viewAdmin();nav="help";}
   else if(parts[0]==="menu"){html=viewMenu();nav="home";}
   else{html=viewHome();nav="home";}
+  document.getElementById("cart-modal").hidden=true;
+  document.getElementById("wa-modal").hidden=true;
+  document.getElementById("drawer").hidden=true;
   app.innerHTML=html;
   document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===nav));
   document.querySelectorAll("[data-bnav]").forEach(a=>a.classList.toggle("on",a.dataset.bnav===nav));
@@ -2344,12 +2403,12 @@ document.addEventListener("click",e=>{
   if(add){const id=add.dataset.add;const t=byId(id);
     const example=typeExample(id);
     const item={name:t?displayTypeName(t.name):"Product",dept:t?t.dept:"D02",sub:t?t.sub:"",detail:t?t.sub||"":"",qty:1,photo:example?.src,example};
-    addToCart("demo:"+id,item);showAdded(item);return;}
+    if(addToCart("demo:"+id,item))showAdded(item);return;}
   const tAdd=e.target.closest("[data-type-add]");
   if(tAdd){const t=byId(tAdd.dataset.typeAdd);if(!t)return;
     const example=typeExample(t.id);
     const item={name:displayTypeName(t.name),dept:t.dept,sub:t.sub,detail:t.sub||"",qty:sel.qty,photo:example?.src,example};
-    addToCart("demo:"+t.id,item);showAdded(item);return;}
+    if(addToCart("demo:"+t.id,item))showAdded(item);return;}
   const chip=e.target.closest("[data-chip]");
   if(chip){sel[chip.dataset.chip]=chip.dataset.val;
     document.querySelectorAll('[data-chip="'+chip.dataset.chip+'"]').forEach(c=>{
@@ -2382,7 +2441,8 @@ document.addEventListener("click",e=>{
     const vn=document.getElementById("sel-variant-name");if(vn)vn.textContent="Selected: "+sel.variant;
     const lp=document.getElementById("live-price");if(lp)lp.innerHTML=priceHTML(sel.variantPrice,"Save vs market");
     const sp=document.getElementById("sticky-price");if(sp)sp.innerHTML=priceHTML(sel.variantPrice,"");
-    const sn=document.getElementById("sticky-name");if(sn)sn.textContent=modelCtx.name+" \u2014 "+sel.variant;
+    const sn=document.getElementById("sticky-name");if(sn)sn.textContent=formatVariantTitle(modelCtx,sel.variant);
+    document.querySelectorAll("[data-model-add]").forEach(btn=>{btn.hidden=!sel.variantPrice;});
     updateProductImage(document.querySelector(".sticky-thumb img"),sel.variantImg);
     const stickyBadge=document.querySelector(".sticky-thumb .example-photo-badge");
     stickyBadge.textContent=exampleBadgeText(sel.variantExample);
@@ -2391,9 +2451,10 @@ document.addEventListener("click",e=>{
   }
   const mAdd=e.target.closest("[data-model-add]");
   if(mAdd&&modelCtx){const i=modelCtx;
-    const item={name:i.name+(sel.variant?" \u2014 "+sel.variant:""),dept:i.dept,sub:i.sub,detail:sel.variant||i.sub,price:sel.variantPrice,qty:sel.qty,photo:sel.variantImg,example:sel.variantExample};
-    addToCart("model:"+i.dept+"/"+i.si+"/"+i.bi+"/"+i.seri+"/"+i.mi+"|"+sel.variant,item);
-    showAdded(item);return;}
+    const item={name:formatVariantTitle(i,sel.variant),dept:i.dept,sub:i.sub,detail:sel.variant||i.sub,price:sel.variantPrice,qty:sel.qty,photo:sel.variantImg,example:sel.variantExample};
+    if(addToCart("model:"+i.dept+"/"+i.si+"/"+i.bi+"/"+i.seri+"/"+i.mi+"|"+sel.variant,item))
+      showAdded(item);
+    return;}
   const mWa=e.target.closest("[data-model-wa]");
   if(mWa&&modelCtx){openWhatsApp(modelWaMessage(modelCtx));return;}
   const mWaQ=e.target.closest("[data-model-wa-quick]");
@@ -2415,7 +2476,7 @@ document.addEventListener("click",e=>{
     render();return;}
   const dbAdd=e.target.closest("[data-db-add]");
   if(dbAdd){const item={productId:dbAdd.dataset.dbAdd,sku:dbAdd.dataset.dbSku,name:dbAdd.dataset.dbName,dept:"D02",sub:"",detail:"Live inventory",price:Number(dbAdd.dataset.dbPrice||0),photo:dbAdd.dataset.dbImg||"",qty:1};
-    addToCart("db:"+item.productId,item);showAdded(item);return;}
+    if(addToCart("db:"+item.productId,item))showAdded(item);return;}
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-remove]");
   if(inc){const k=decodeURIComponent(inc.dataset.inc),it=cart.get(k);if(it){it.qty=Math.min(99,it.qty+1);window.StorePlatform?.onCartMutated("qty",{key:k,qty:it.qty},cart);}render();}
   if(dec){const k=decodeURIComponent(dec.dataset.dec),it=cart.get(k);
